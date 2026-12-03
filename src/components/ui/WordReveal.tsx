@@ -19,12 +19,10 @@ const WordReveal: React.FC<WordRevealProps> = ({ text, className = '', delay = 0
   const words = text.split(' ');
   return (
     <span className={className}>
-      {/* screen readers get the sentence once; the animated word spans are hidden from them */}
-      <span className="sr-only">{text}</span>
+      {/* the words stay real text (one copy), so crawlers and screen readers read the heading once */}
       {words.map((word, i) => (
         <span
           key={`${triggerKey ?? ''}-${i}`}
-          aria-hidden="true"
           style={{
             display: 'inline-block',
             overflow: 'hidden',
