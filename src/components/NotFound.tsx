@@ -2,12 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import Seo from './Seo';
 
 const NotFound: React.FC = () => {
-  const { language } = useLanguage();
-  const t = translations[language].meta.notFound;
+  const t = useLanguage().t.meta.notFound;
 
   return (
     <section className="surface-ink flex min-h-[70vh] items-center justify-center px-5 py-24 text-center">

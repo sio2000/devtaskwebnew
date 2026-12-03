@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { FaCloud, FaDatabase, FaLock, FaServer, FaCheckCircle, FaChartLine } from 'react-icons/fa';
 import { SiPostgresql, SiMysql, SiMongodb, SiFirebase, SiSupabase, SiAmazon, SiGooglecloud } from 'react-icons/si';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 // import cloudLottie from '../assets/lottie-cloud.json';
 const cloudLottie = {};
@@ -49,8 +48,7 @@ const clientIcons = [
 ];
 
 export default function DatabaseCloudInfrastructurePage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const isMobile = useIsMobile();
   
   useEffect(() => { AOS.init({ duration: 900, once: true }); }, []);
@@ -85,7 +83,7 @@ export default function DatabaseCloudInfrastructurePage() {
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden pb-10 select-none">
         {/* Background image + overlay */}
         <div className="absolute inset-0 z-0">
-          <img src={databaseImg} alt="Database Background" className="w-full h-full object-cover object-center opacity-60" style={{mixBlendMode:'multiply'}} />
+          <img fetchPriority="high" decoding="async" src={databaseImg} alt="" className="hidden h-full w-full object-cover object-center opacity-60 md:block" style={{mixBlendMode:'multiply'}} />
           <div className="absolute inset-0 bg-gradient-to-br from-blue-400/70 via-purple-400/60 to-teal-400/60" />
           <div className="absolute top-0 left-0 w-1/2 h-1/2 bg-gradient-to-br from-blue-400 via-purple-400 to-teal-400 opacity-40 rounded-full blur-3xl" style={{filter:'blur(80px)'}}></div>
           <div className="absolute bottom-0 right-0 w-1/3 h-1/3 bg-gradient-to-tr from-teal-400 via-blue-300 to-purple-400 opacity-30 rounded-full blur-2xl" style={{filter:'blur(60px)'}}></div>
@@ -113,7 +111,7 @@ export default function DatabaseCloudInfrastructurePage() {
         </motion.div>
         {/* Hero Content */}
         <motion.div className="relative z-20 max-w-3xl mx-auto px-4 py-32 text-center flex flex-col items-center">
-          <motion.h1 className="text-4xl md:text-5xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-gray-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'Poppins', 'Roboto', 'Inter', sans-serif" }}>
+          <motion.h1 className="text-4xl md:text-5xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-gray-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'Poppins', 'Roboto', 'Inter', sans-serif" }}>
             {t.services.pages.databaseCloudInfrastructure.hero.title}
           </motion.h1>
           <motion.p className="text-xl md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl mx-auto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
@@ -166,7 +164,7 @@ export default function DatabaseCloudInfrastructurePage() {
           />
           {/* Εικόνα/Γραφικό Cloud */}
           <div className="flex-shrink-0 flex items-center justify-center w-full md:w-1/3 mb-8 md:mb-0">
-            <img src={cloudImg} alt="Cloud Design" className="w-40 h-40 md:w-56 md:h-56 object-contain rounded-2xl shadow-xl bg-white/[0.045]" />
+            <img loading="lazy" decoding="async" src={cloudImg} alt="Cloud Design" className="w-40 h-40 md:w-56 md:h-56 object-contain rounded-2xl shadow-xl bg-white/[0.045]" />
           </div>
           {/* Περιεχόμενο */}
           <div className="relative z-10 flex-1 flex flex-col items-center md:items-start text-center md:text-left">
@@ -304,7 +302,7 @@ export default function DatabaseCloudInfrastructurePage() {
                 transition={{ duration: 0.8 }}
               />
               <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-iris/20 to-gray-100 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-white/15">{c.icon}</div>
-              <h4 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{c.title}</h4>
+              <h3 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{c.title}</h3>
             </motion.div>
           ))}
         </motion.div>

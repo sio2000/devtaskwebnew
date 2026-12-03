@@ -2,7 +2,6 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FaInstagram, FaFacebook, FaTiktok, FaLinkedin, FaYoutube, FaTwitter, FaPinterest, FaRegLightbulb, FaRegImages, FaBullhorn, FaUsers, FaChartBar, FaRobot, FaChevronRight, FaChevronLeft, FaCheckCircle, FaRocket, FaChartLine, FaMagic, FaVideo, FaSnapchat, FaWhatsapp, FaTelegram, FaDiscord, FaTwitch, FaReddit } from 'react-icons/fa';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 // import socialLottie from '../assets/lottie-socialmedia.json';
 const socialLottie = {};
@@ -70,8 +69,7 @@ const trendIcons = [
 ];
 
 export default function SocialMediaManagementPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
   const [currentSample, setCurrentSample] = useState(0);
   const [modalImg, setModalImg] = useState<string | null>(null);
@@ -159,7 +157,7 @@ export default function SocialMediaManagementPage() {
         </motion.div>
         {/* Hero Content */}
         <motion.div className="relative z-20 max-w-3xl mx-auto px-4 py-32 text-center flex flex-col items-center">
-          <motion.h1 className="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+          <motion.h1 className="text-5xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-pink-600 to-blue-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
             {typed}
           </motion.h1>
           <motion.p className="text-xl md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl mx-auto" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
@@ -223,7 +221,7 @@ export default function SocialMediaManagementPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-pink-100 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-pink-200 group-hover:border-blue-300">{s.icon}</div>
-                <h4 className="relative z-10 text-xl font-bold text-pink-300 mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-600 group-hover:to-blue-600 transition-all duration-300 tracking-tight">{s.title}</h4>
+                <h3 className="relative z-10 text-xl font-bold text-pink-300 mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-pink-600 group-hover:to-blue-600 transition-all duration-300 tracking-tight">{s.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-6 text-base leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
@@ -316,7 +314,7 @@ export default function SocialMediaManagementPage() {
               <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full border-4 border-pink-200/40 bg-gradient-to-br from-pink-500/20 to-iris/10 shadow-inner">
                 <FaChartBar className="text-purple-300 text-4xl" aria-hidden="true" />
               </div>
-              <h4 className="text-xl font-bold text-purple-300 mb-2">{t.services.pages.socialMediaManagement.logoTransformations.promiseTitle}</h4>
+              <h3 className="text-xl font-bold text-purple-300 mb-2">{t.services.pages.socialMediaManagement.logoTransformations.promiseTitle}</h3>
               <p className="text-paper-dim max-w-md mx-auto">{t.services.pages.socialMediaManagement.logoTransformations.promiseDesc}</p>
             </div>
           </div>
@@ -337,11 +335,11 @@ export default function SocialMediaManagementPage() {
             return (
               <motion.div key={idx} className="bg-ink-800 rounded-3xl shadow-xl border border-white/10/40 overflow-hidden group hover:shadow-2xl transition-all duration-300 cursor-pointer relative" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: idx * 0.1 }} viewport={{ once: true }} onClick={() => setModalImg(logo.img)}>
                 <div className="p-6">
-                  <h4 className="text-lg font-bold text-purple-300 mb-3">{logo.title}</h4>
+                  <h3 className="text-lg font-bold text-purple-300 mb-3">{logo.title}</h3>
                   <p className="text-paper-dim text-sm mb-4">{logo.desc}</p>
                 </div>
                 <div className="relative overflow-hidden">
-                  <img src={logo.img} alt={logo.title} className={`w-full h-64 object-contain bg-gradient-to-br ${gradientClasses[idx]} p-4 group-hover:scale-110 transition-transform duration-500`} />
+                  <img loading="lazy" decoding="async" src={logo.img} alt={logo.title} className={`w-full h-64 object-contain bg-gradient-to-br ${gradientClasses[idx]} p-4 group-hover:scale-110 transition-transform duration-500`} />
                   {/* Fullscreen indicator */}
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                     <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/[0.05] rounded-full p-3 shadow-lg">
@@ -369,7 +367,7 @@ export default function SocialMediaManagementPage() {
                 aria-label={t.services.pages.socialMediaManagement.logoTransformations.closeModal}
                 onClick={() => setModalImg(null)}
               >✕</button>
-              <img
+              <img loading="lazy" decoding="async"
                 src={modalImg}
                 alt="Logo Full Size"
                 className="max-h-[80vh] max-w-[90vw] rounded-2xl shadow-2xl border-4 border-white object-contain"
@@ -388,7 +386,7 @@ export default function SocialMediaManagementPage() {
           {trends.map((trend, idx) => (
             <motion.div key={trend.title} className="bg-white/[0.05] rounded-3xl shadow-xl border border-white/10 p-10 flex flex-col items-center text-center hover:shadow-2xl transition-all duration-300" initial={{ opacity: 0, y: 40, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} whileHover={{ scale: 1.08 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.07 }}>
               {trend.icon}
-              <h4 className="text-xl font-bold text-paper mb-2">{trend.title}</h4>
+              <h3 className="text-xl font-bold text-paper mb-2">{trend.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{trend.desc}</p>
             </motion.div>
           ))}
@@ -400,7 +398,7 @@ export default function SocialMediaManagementPage() {
         <motion.h2 className="text-3xl md:text-4xl font-extrabold text-pink-700 mb-12 text-center bg-gradient-to-r from-pink-500 to-blue-500 bg-clip-text text-transparent drop-shadow-lg">{t.services.pages.socialMediaManagement.workflow.title}</motion.h2>
         <motion.div className="flex flex-col md:flex-row md:flex-wrap justify-center items-center gap-10" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}>
           {workflow.map((step, idx) => (
-            <motion.div key={step.title} className="flex flex-col items-center bg-white/[0.045] backdrop-blur-lg rounded-2xl shadow-xl border border-pink-100/40 p-10 group hover:shadow-2xl transition-all duration-300 relative overflow-hidden min-w-[180px]" initial={{ opacity: 0, y: 40, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} whileHover={{ scale: 1.08 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.07 }}><div className="mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-pink-100 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-pink-200 group-hover:border-blue-300">{step.icon}</div><h4 className="text-base font-bold text-pink-300 mb-2 group-hover:text-pink-500 transition-colors duration-300 tracking-tight">{step.title}</h4><p className="text-paper-dim mb-4 text-sm leading-relaxed">{step.desc}</p>{idx < workflow.length - 1 && <div className="w-1 h-10 bg-gradient-to-b from-pink-300 to-iris/15 mx-auto my-2 rounded-full" />}</motion.div>
+            <motion.div key={step.title} className="flex flex-col items-center bg-white/[0.045] backdrop-blur-lg rounded-2xl shadow-xl border border-pink-100/40 p-10 group hover:shadow-2xl transition-all duration-300 relative overflow-hidden min-w-[180px]" initial={{ opacity: 0, y: 40, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} whileHover={{ scale: 1.08 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: idx * 0.07 }}><div className="mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-pink-100 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-pink-200 group-hover:border-blue-300">{step.icon}</div><h3 className="text-base font-bold text-pink-300 mb-2 group-hover:text-pink-500 transition-colors duration-300 tracking-tight">{step.title}</h3><p className="text-paper-dim mb-4 text-sm leading-relaxed">{step.desc}</p>{idx < workflow.length - 1 && <div className="w-1 h-10 bg-gradient-to-b from-pink-300 to-iris/15 mx-auto my-2 rounded-full" />}</motion.div>
           ))}
         </motion.div>
       </section>

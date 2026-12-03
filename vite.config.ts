@@ -10,6 +10,8 @@ export default defineConfig({
   },
   build: {
     cssCodeSplit: true,
+    // scripts/prerender-meta.mjs reads it to modulepreload each route's lazy chunks
+    manifest: true,
     minify: 'terser',
     terserOptions: {
       compress: {
@@ -17,29 +19,8 @@ export default defineConfig({
         drop_debugger: true,
       },
     },
-    rollupOptions: {
-      output: {
-        // Only split recharts (lazy /admin). Avoid splitting React/framer-motion into
-        // separate chunks — that created a circular import (react-vendor ↔ vendor)
-        // and crashed the app with "Cannot read properties of undefined (reading 'useState')".
-        manualChunks(id) {
-          if (
-            id.includes('node_modules/recharts') ||
-            id.includes('node_modules/recharts-scale') ||
-            id.includes('node_modules/react-smooth') ||
-            id.includes('node_modules/victory-vendor') ||
-            id.includes('node_modules/d3-') ||
-            id.includes('node_modules/internmap') ||
-            id.includes('node_modules/es-toolkit') ||
-            id.includes('node_modules/decimal.js-light') ||
-            id.includes('node_modules/eventemitter3') ||
-            id.includes('node_modules/tiny-invariant')
-          ) {
-            return 'charts-vendor';
-          }
-        },
-      },
-    },
+    // No manualChunks: a forced "charts-vendor" chunk pulled react-dom into it and made every page
+    // download recharts. Rollup's own splitting keeps recharts inside the lazy /admin chunk.
     chunkSizeWarningLimit: 1000,
     sourcemap: false, // Disable sourcemaps in production for smaller bundle
   },

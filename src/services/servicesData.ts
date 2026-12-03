@@ -1,5 +1,5 @@
 import { IconType } from 'react-icons';
-import { FaGlobe, FaMobileAlt, FaRobot, FaUsers, FaVideo, FaSearch, FaPalette, FaDatabase, FaBrain, FaShoppingCart, FaGamepad } from 'react-icons/fa';
+import { FaGlobe, FaMobileAlt, FaRobot, FaUsers, FaVideo, FaSearch, FaPalette, FaDatabase, FaBrain, FaShoppingCart, FaGamepad, FaLayerGroup } from 'react-icons/fa';
 
 export interface Service {
   slug: string;
@@ -341,6 +341,30 @@ export const servicesData: Service[] = [
     },
     visual: 'ecommerce.jpg',
     ctaText: { el: 'Ξεκινήστε το E-Shop σας σήμερα' },
+  },
+  {
+    slug: 'saas-development',
+    title: {
+      el: 'Ανάπτυξη SaaS & Web Εφαρμογών',
+      en: 'SaaS & Web App Development',
+      fr: 'Développement SaaS & Applications Web'
+    },
+    shortDescription: {
+      el: 'Πλατφόρμες με λογαριασμούς χρηστών, συνδρομές και πληρωμές.',
+      en: 'Platforms with user accounts, subscriptions and payments.',
+      fr: 'Plateformes avec comptes utilisateurs, abonnements et paiements.'
+    },
+    description: {
+      el: 'Σχεδιάζουμε και αναπτύσσουμε SaaS πλατφόρμες και web εφαρμογές, από την πρώτη έκδοση μέχρι την πρώτη πληρωμή.',
+      en: 'We design and build SaaS platforms and web apps, from the first version to the first payment.',
+      fr: 'Nous concevons et développons des plateformes SaaS et des applications web, de la première version au premier paiement.'
+    },
+    icon: FaLayerGroup,
+    breadcrumbs: {
+      el: ['Υπηρεσίες', 'Ανάπτυξη SaaS'],
+      en: ['Services', 'SaaS Development'],
+      fr: ['Services', 'Développement SaaS']
+    },
   },
   {
     slug: 'game-development',

@@ -219,7 +219,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
                 { url: app.web, label: 'Website', Icon: FaGlobe },
               ].filter((s) => s.url);
               return (
-                <article
+                <div
                   key={app.key}
                   id={`app-panel-${app.key}`}
                   role="tabpanel"
@@ -274,7 +274,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
                       </a>
                     ))}
                   </div>
-                </article>
+                </div>
               );
             })}
           </div>

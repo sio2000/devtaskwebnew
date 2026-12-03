@@ -2,7 +2,6 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FaSearch, FaChartLine, FaCogs, FaTags, FaGoogle, FaChartBar, FaClipboardCheck, FaStar, FaCheckCircle, FaRocket, FaRegFileAlt, FaUserTie, FaRegEnvelope } from 'react-icons/fa';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 // import seoLottie from '../assets/lottie-seo.json';
 const seoLottie = {};
@@ -46,8 +45,7 @@ const workflowIcons = [
 ];
 
 export default function SEOWebsiteOptimizationPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const isMobile = useIsMobile();
   const [typed, setTyped] = useState('');
 
@@ -247,7 +245,7 @@ export default function SEOWebsiteOptimizationPage() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 py-24 w-full flex flex-col md:flex-row items-center justify-between gap-10">
           {/* Left: Text */}
           <motion.div className="flex-1 flex flex-col items-start md:items-start text-left" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-yellow-500 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-yellow-500 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
               <span className="sr-only">{t.services.pages.seoWebsiteOptimization.hero.title}</span>
               <span aria-hidden="true">{typed}</span>
             </motion.h1>
@@ -317,7 +315,7 @@ export default function SEOWebsiteOptimizationPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-iris/20 to-ink-800 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-blue-300">{s.icon}</div>
-                <h4 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{s.title}</h4>
+                <h3 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{s.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-6 text-base leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
@@ -463,7 +461,7 @@ export default function SEOWebsiteOptimizationPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-iris/20 to-ink-800 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-blue-300">{step.icon}</div>
-                <h4 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{step.title}</h4>
+                <h3 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{step.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-4 text-sm leading-relaxed">{step.desc}</p>
                 {idx < workflow.length - 1 && <div className="relative z-10 w-1 h-10 bg-gradient-to-b from-iris/30 to-iris/15 mx-auto my-2 rounded-full" />}
               </motion.div>

@@ -3,10 +3,7 @@ import { ChevronDown, CheckCircle, ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
-import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaInstagram, FaFacebook, FaTiktok, FaYoutube, FaPaperPlane } from 'react-icons/fa';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaInstagram, FaFacebook, FaTiktok, FaYoutube, FaPaperPlane, FaGoogle, FaLinkedin } from 'react-icons/fa';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 import { getAttribution, trackAction } from '../utils/analytics';
@@ -25,8 +22,7 @@ type ContactProps = {
 };
 
 const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
   const [errors, setErrors] = useState({ name: false, email: false, phone: false, message: false });
   const [loading, setLoading] = useState(false);
@@ -81,7 +77,6 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
       if (!response.ok) throw new Error('Submission failed');
       trackAction('contact_submit');
       setSuccess(true);
-      toast.success(t.contact.success);
       setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
     } catch {
       openMailtoFallback();
@@ -98,6 +93,8 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
     { icon: FaFacebook, value: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61594834146080', tile: 'bg-[#1877F2] text-white' },
     { icon: FaTiktok, value: 'TikTok', href: 'https://www.tiktok.com/@devtaskhub', tile: 'bg-white text-black' },
     { icon: FaYoutube, value: 'YouTube', href: 'https://www.youtube.com/@Devtaskhub', tile: 'bg-[#FF0000] text-white' },
+    { icon: FaLinkedin, value: 'LinkedIn', href: 'https://www.linkedin.com/company/devtaskhub/', tile: 'bg-[#0A66C2] text-white' },
+    { icon: FaGoogle, value: language === 'el' ? 'Google: κριτικές' : language === 'fr' ? 'Google : avis' : 'Google reviews', href: 'https://www.google.com/maps?cid=11768498020634389953', tile: 'bg-white text-[#4285F4]' },
     { icon: FaMapMarkerAlt, value: 'Θεσσαλονίκη, Ελλάδα', href: null, tile: basicTile },
   ];
 
@@ -121,6 +118,21 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
         <Reveal className="mb-14 text-center">
           <p className="mx-auto max-w-2xl whitespace-pre-line text-lg text-paper-dim">{t.contact.description}</p>
         </Reveal>
+
+        {standalone && (
+          <Reveal className="mx-auto mb-14 max-w-3xl rounded-2xl border border-[var(--line)] bg-white/[0.02] p-6 sm:p-8">
+            <h2 className="font-display text-xl font-semibold text-paper">{t.contact.next.title}</h2>
+            <ol className="mt-4 space-y-3">
+              {t.contact.next.items.map((item, i) => (
+                <li key={i} className="flex gap-3 leading-relaxed text-paper-dim">
+                  <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.06] font-mono text-xs text-iris-bright">{i + 1}</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-5 text-sm text-paper-muted">{t.contact.next.hours}</p>
+          </Reveal>
+        )}
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.4fr_1fr]">
           {/* Form */}
@@ -285,7 +297,6 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
           </Reveal>
         </div>
       </div>
-      <ToastContainer position="bottom-right" theme="dark" />
     </section>
   );
 };

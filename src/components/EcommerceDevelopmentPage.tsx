@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { FaShoppingCart, FaMobileAlt, FaCogs, FaSyncAlt, FaCreditCard, FaBoxes, FaSearch, FaStore, FaLaptop, FaUsers, FaGlobe, FaLanguage, FaChevronLeft, FaChevronRight, FaCheckCircle, FaRocket, FaChartLine } from 'react-icons/fa';
 import { SiWoocommerce, SiShopify, SiMagento, SiLaravel, SiNextdotjs, SiStripe, SiPaypal, SiVuedotjs, SiGraphql, SiContentful } from 'react-icons/si';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { siteProjects } from '../data/work';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { ArrowRight } from 'lucide-react';
@@ -18,7 +17,7 @@ import AOS from 'aos';
 import 'aos/dist/aos.css';
 // Εισαγωγές εικόνων/εικονιδίων αν χρειάζεται
 import cartImg from '../assets/apps.webp';
-import appsImg from '../assets/e-shop.jpg';
+import appsImg from '../assets/e-shop.webp';
 
 function playSound(src: string) {
   if (!src) return;
@@ -84,8 +83,7 @@ const techTabsIcons = [
 ];
 
 export default function EcommerceDevelopmentPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
   const [typed, setTyped] = useState('');
   const [currentTab, setCurrentTab] = useState(0);
@@ -158,7 +156,6 @@ export default function EcommerceDevelopmentPage() {
               {e.hero.cta}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
-            <img src={appsImg} alt="Eshop Hero" className="mt-8 aspect-[2/1] w-full rounded-2xl border border-[var(--line-strong)] object-cover" />
           </div>
         </section>
 
@@ -323,7 +320,7 @@ export default function EcommerceDevelopmentPage() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 py-24 w-full flex flex-col md:flex-row items-center justify-between gap-10">
           {/* Left: Text */}
           <motion.div className="flex-1 flex flex-col items-start md:items-start text-left" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
               {t.services.pages.ecommerceDevelopment.hero.title}
             </motion.h1>
             <motion.p className="text-lg md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
@@ -408,7 +405,7 @@ export default function EcommerceDevelopmentPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300">{o.icon}</div>
-                <h4 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{o.title}</h4>
+                <h3 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{o.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-6 text-base leading-relaxed">{o.desc}</p>
               </motion.div>
             ))}
@@ -497,7 +494,7 @@ export default function EcommerceDevelopmentPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300">{u.icon}</div>
-                <h4 className="relative z-10 text-lg font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{u.title}</h4>
+                <h3 className="relative z-10 text-lg font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{u.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-6 text-base leading-relaxed">{u.desc}</p>
               </motion.div>
             ))}
@@ -540,7 +537,7 @@ export default function EcommerceDevelopmentPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-4 flex items-center justify-center w-12 h-12 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300">{u.icon}</div>
-                <h4 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{u.title}</h4>
+                <h3 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{u.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-4 text-sm leading-relaxed">{u.desc}</p>
               </motion.div>
             ))}
@@ -572,7 +569,7 @@ export default function EcommerceDevelopmentPage() {
         <div className="relative z-10">
           <motion.h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-12 text-center gradient-text-premium" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>{t.services.pages.ecommerceDevelopment.portfolio.title}</motion.h2>
           <div className="relative flex items-center justify-center">
-            <button className="absolute left-0 z-10 p-3 bg-white/[0.045] backdrop-blur-lg rounded-full shadow hover:bg-iris/15 transition-all" onClick={() => setCurrentClient((currentClient - 1 + clients.length) % clients.length)}><FaChevronLeft className="text-blue-500 text-2xl" /></button>
+            <button aria-label="Προηγούμενο" className="absolute left-0 z-10 p-3 bg-white/[0.045] backdrop-blur-lg rounded-full shadow hover:bg-iris/15 transition-all" onClick={() => setCurrentClient((currentClient - 1 + clients.length) % clients.length)}><FaChevronLeft className="text-blue-500 text-2xl" /></button>
             <motion.div className="group relative w-full max-w-lg mx-auto bg-white/[0.045] backdrop-blur-xl rounded-3xl shadow-xl border border-white/10 overflow-hidden flex flex-col hover:shadow-2xl transition-all duration-300 cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-200" key={clients[currentClient].name} initial={{ opacity: 0, y: 50, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 0.5 }}>
               {/* Shine Effect */}
               <motion.div
@@ -582,15 +579,15 @@ export default function EcommerceDevelopmentPage() {
                 transition={{ duration: 0.8 }}
               />
               <div className="relative z-10 h-64 overflow-hidden flex items-center justify-center bg-gradient-to-br from-iris/20 to-iris/10">
-                <img src={clients[currentClient].img} alt={clients[currentClient].name} className="w-full h-full object-contain" />
+                <img loading="lazy" decoding="async" src={clients[currentClient].img} alt={clients[currentClient].name} className="w-full h-full object-contain" />
               </div>
               <div className="relative z-10 flex flex-col items-center p-8">
-                <h4 className="text-2xl font-bold text-paper mb-2">{clients[currentClient].name}</h4>
+                <h3 className="text-2xl font-bold text-paper mb-2">{clients[currentClient].name}</h3>
                 <p className="text-iris-bright text-base mb-2">{clients[currentClient].desc}</p>
                 <a href={clients[currentClient].url} target="_blank" rel="noopener noreferrer" className="inline-block mt-4 px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold shadow-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 text-base focus:outline-none focus:ring-2 focus:ring-blue-400">{t.services.pages.ecommerceDevelopment.portfolio.viewProject}</a>
               </div>
             </motion.div>
-            <button className="absolute right-0 z-10 p-3 bg-white/[0.045] backdrop-blur-lg rounded-full shadow hover:bg-iris/15 transition-all" onClick={() => setCurrentClient((currentClient + 1) % clients.length)}><FaChevronRight className="text-blue-500 text-2xl" /></button>
+            <button aria-label="Επόμενο" className="absolute right-0 z-10 p-3 bg-white/[0.045] backdrop-blur-lg rounded-full shadow hover:bg-iris/15 transition-all" onClick={() => setCurrentClient((currentClient + 1) % clients.length)}><FaChevronRight className="text-blue-500 text-2xl" /></button>
           </div>
         </div>
       </section>

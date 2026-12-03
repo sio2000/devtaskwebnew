@@ -6,7 +6,6 @@ import chatbotImg from '../assets/chatbot.webp';
 import internetImg from '../assets/internet.webp';
 import aiImg from '../assets/AI.webp';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { ArrowRight, Check } from 'lucide-react';
 // import chatbotLottie from '../assets/lottie-chatbot.json';
@@ -25,8 +24,7 @@ function playSound(src: string) {
 }
 
 export default function ChatbotsAIAgentsPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const isMobile = useIsMobile();
   
   const advantageIcons = [
@@ -101,7 +99,7 @@ export default function ChatbotsAIAgentsPage() {
           <div className="pointer-events-none absolute -top-16 -left-16 h-56 w-56 rounded-full bg-iris/25 blur-3xl" aria-hidden="true" />
           <motion.div className="relative" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
             <div className="relative mb-5 inline-block">
-              <img src={chatbotImg} alt="Chatbot" width={64} height={64} className="h-16 w-16 rounded-2xl border border-[var(--line)] bg-white/[0.045] object-contain" />
+              <img loading="lazy" decoding="async" src={chatbotImg} alt="Chatbot" width={64} height={64} className="h-16 w-16 rounded-2xl border border-[var(--line)] bg-white/[0.045] object-contain" />
               <span className="absolute -right-1 -bottom-1 h-3.5 w-3.5 rounded-full border-2 border-ink bg-signal" aria-hidden="true" />
             </div>
             <h1 className="font-display text-[34px] font-bold leading-[1.1] tracking-tight text-iris-gradient">{p.hero.title}</h1>
@@ -186,7 +184,7 @@ export default function ChatbotsAIAgentsPage() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 py-24 w-full flex flex-col md:flex-row items-center justify-between gap-10">
           {/* Left: Text */}
           <motion.div className="flex-1 flex flex-col items-start md:items-start text-left" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
               {t.services.pages.chatbotsAIAgents.hero.title}
             </motion.h1>
             <motion.p className="text-lg md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
@@ -271,7 +269,7 @@ export default function ChatbotsAIAgentsPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300">{a.icon}</div>
-                <h4 className="relative z-10 text-lg font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{a.title}</h4>
+                <h3 className="relative z-10 text-lg font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{a.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-4 text-base leading-relaxed">{a.desc}</p>
               </motion.div>
             ))}

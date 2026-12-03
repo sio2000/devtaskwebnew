@@ -2,8 +2,8 @@ import React from 'react';
 import { useLocation, Link } from 'react-router-dom';
 import { Home, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { BreadcrumbSchema } from './SchemaMarkup';
+import { crumbFor } from '../data/pages';
 
 interface BreadcrumbItem {
   name: string;
@@ -12,8 +12,7 @@ interface BreadcrumbItem {
 
 const Breadcrumbs: React.FC = () => {
   const location = useLocation();
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
 
   // Generate breadcrumbs based on current path
   const getBreadcrumbs = (): BreadcrumbItem[] => {
@@ -28,8 +27,10 @@ const Breadcrumbs: React.FC = () => {
       
       // Map paths to display names
       let displayName = path;
-      
-      if (path === 'services') {
+      const contentName = crumbFor(currentPath);
+      if (contentName) {
+        displayName = contentName;
+      } else if (path === 'services') {
         displayName = t.nav.services;
       } else if (path === 'web-development') {
         displayName = t.footer.services.webDevelopment;

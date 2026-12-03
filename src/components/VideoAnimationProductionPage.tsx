@@ -2,7 +2,6 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FaVideo, FaMagic, FaPaintBrush, FaBullhorn, FaGraduationCap, FaShoppingCart, FaMobileAlt, FaSyncAlt, FaPhoneAlt, FaChevronLeft, FaChevronRight, FaCheckCircle, FaPlayCircle, FaQuoteRight } from 'react-icons/fa';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 // import reelLottie from '../assets/lottie-reel.json';
 const reelLottie = {};
@@ -43,8 +42,7 @@ const processIcons = [
 ];
 
 export default function VideoAnimationProductionPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const [typed, setTyped] = useState('');
   const isMobile = useIsMobile();
   
@@ -95,7 +93,7 @@ export default function VideoAnimationProductionPage() {
         {/* Σε mobile: χωρίς motion/animation, διαφορετικό background */}
         {isMobile ? (
           <div className="relative z-10 max-w-4xl mx-auto px-4 py-24 text-center flex flex-col items-center">
-            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 drop-shadow-lg tracking-wide text-paper">{t.services.pages.videoAnimationProduction.hero.title}</h1>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 md:drop-shadow-lg tracking-wide text-paper">{t.services.pages.videoAnimationProduction.hero.title}</h1>
             <p className="text-lg md:text-2xl text-paper-dim mb-10 font-medium">{t.services.pages.videoAnimationProduction.hero.subtitle}</p>
             <a href="/contact" className="inline-block px-10 py-5 bg-gradient-to-r from-purple-600 to-blue-400 text-white rounded-full font-bold text-lg shadow-3xl hover:from-purple-700 hover:to-blue-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-purple-400 animate-fade-in flex items-center gap-2">{t.services.pages.videoAnimationProduction.hero.contact}</a>
           </div>
@@ -117,7 +115,7 @@ export default function VideoAnimationProductionPage() {
             <div className="relative z-20 max-w-7xl mx-auto px-4 py-24 w-full flex flex-col md:flex-row items-center justify-between gap-10">
               {/* Left: Text */}
               <motion.div className="flex-1 flex flex-col items-start md:items-start text-left" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-                <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+                <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
                   {t.services.pages.videoAnimationProduction.hero.title}
                 </motion.h1>
                 <motion.p className="text-lg md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
@@ -217,7 +215,7 @@ export default function VideoAnimationProductionPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-iris/20 to-gray-100 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-white/15">{o.icon}</div>
-                <h4 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{o.title}</h4>
+                <h3 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{o.title}</h3>
               </motion.div>
             ))}
           </motion.div>
@@ -258,7 +256,7 @@ export default function VideoAnimationProductionPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-iris/20 to-gray-100 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-white/15">{step.icon}</div>
-                <h4 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{step.title}</h4>
+                <h3 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{step.title}</h3>
                 {idx < process.length - 1 && <div className="relative z-10 w-1 h-10 bg-gradient-to-b from-iris/30 to-gray-200 mx-auto my-2 rounded-full" />}
               </motion.div>
             ))}
@@ -344,7 +342,7 @@ export default function VideoAnimationProductionPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <img src={item.thumb} alt="" loading="lazy" className="relative z-10 rounded-2xl shadow-xl w-full h-64 object-cover mb-4" />
-                <h4 className="relative z-10 text-lg font-bold text-paper mb-2">{item.title}</h4>
+                <h3 className="relative z-10 text-lg font-bold text-paper mb-2">{item.title}</h3>
                 <p className="relative z-10 text-paper-dim text-base text-center">{item.desc}</p>
               </motion.div>
             ))}

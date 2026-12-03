@@ -3,11 +3,10 @@ import { motion } from "framer-motion";
 import { FaGamepad, FaMobileAlt, FaVrCardboard, FaUsers, FaPenNib, FaCheckCircle, FaArrowRight, FaCogs, FaLayerGroup, FaGlobe } from "react-icons/fa";
 import { SiUnity, SiUnrealengine, SiGodotengine, SiBlender, SiAutodesk } from "react-icons/si";
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import MobileRail from './ui/MobileRail';
 
-const heroImg = "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1200&q=80";
+const heroImg = "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=60&fm=webp";
 
 // "Game types" (mobile, web/HTML5, VR/AR, multiplayer): stock photos as illustrations only, not client projects
 const gameTypeImgs = [
@@ -41,8 +40,7 @@ const techStack = [
 ];
 
 export default function GameDevelopmentPage() {
-  const { language } = useLanguage();
-  const t = translations[language] || translations['en'];
+  const { t } = useLanguage();
   const isMobile = useIsMobile();
 
   // Get game development translations with fallback
@@ -77,10 +75,9 @@ export default function GameDevelopmentPage() {
     <div className="bg-gradient-to-br from-gray-950 via-gray-900 to-blue-950 min-h-screen text-white font-sans">
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <img src={heroImg} alt="Game Dev Hero" className="absolute inset-0 h-full w-full object-cover object-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-blue-900/60 to-pink-800/40" />
         <div className="relative z-10 px-4 pb-12 pt-14 text-center">
-          <motion.h1 className="text-[30px] font-extrabold leading-[1.15] text-white drop-shadow-lg" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>{gameDev?.hero?.title || 'Innovative Game Development Services'}</motion.h1>
+          <motion.h1 className="text-[30px] font-extrabold leading-[1.15] text-white" style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>{gameDev?.hero?.title || 'Innovative Game Development Services'}</motion.h1>
           <motion.p className="mt-4 text-base font-medium leading-relaxed text-pink-200" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6, delay: 0.15 }}>{gameDev?.hero?.subtitle || 'Develop your next successful game with expertise, creativity, and cutting-edge technology.'}</motion.p>
           <a href="/contact" className="btn-accent mt-7 min-h-12 w-full justify-center px-5 py-3 text-center text-base leading-snug">
             {gameDev?.hero?.cta || 'Start Your Game Project'} <FaArrowRight className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
@@ -191,10 +188,10 @@ export default function GameDevelopmentPage() {
     <div className="bg-gradient-to-br from-gray-950 via-gray-900 to-blue-950 min-h-screen text-white font-sans">
       {/* Hero Section */}
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-        <img src={heroImg} alt="Game Dev Hero" className="absolute inset-0 w-full h-full object-cover object-center opacity-60" />
+        <img fetchPriority="high" decoding="async" src={heroImg} alt="Game Dev Hero" className="absolute inset-0 w-full h-full object-cover object-center opacity-60" />
         <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-blue-900/60 to-pink-800/40" />
         <div className="relative z-10 max-w-4xl mx-auto px-4 py-32 text-center flex flex-col items-center">
-          <motion.h1 className="text-4xl md:text-5xl font-extrabold mb-6 drop-shadow-lg tracking-wide text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>{gameDev?.hero?.title || 'Innovative Game Development Services'}</motion.h1>
+          <motion.h1 className="text-4xl md:text-5xl font-extrabold mb-6 md:drop-shadow-lg tracking-wide text-white" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>{gameDev?.hero?.title || 'Innovative Game Development Services'}</motion.h1>
           <motion.p className="text-lg md:text-2xl text-pink-200 mb-10 font-medium" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>{gameDev?.hero?.subtitle || 'Develop your next successful game with expertise, creativity, and cutting-edge technology.'}</motion.p>
           <motion.a href="/contact" className="inline-block px-10 py-5 bg-gradient-to-r from-pink-600 to-blue-400 text-white rounded-full font-bold text-lg shadow-3xl hover:from-pink-700 hover:to-blue-500 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-pink-400 animate-fade-in flex items-center gap-2" whileHover={{ scale: 1.08, boxShadow: '0 0 32px 0 #ec4899' }} whileTap={{ scale: 0.97 }}>{gameDev?.hero?.cta || 'Start Your Game Project'} <FaArrowRight className="ml-2 animate-bounce" /></motion.a>
           {/* Scroll indicator */}
@@ -211,7 +208,7 @@ export default function GameDevelopmentPage() {
         <motion.h2 className="text-3xl md:text-4xl font-bold text-pink-200 mb-12 text-center tracking-wide" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }} viewport={{ once: true }}>{gameDev?.services?.title || 'Our Services'}</motion.h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10">
           {services.map((s, idx) => (
-            <motion.div key={s.title} className="bg-white/5 rounded-3xl shadow-2xl border border-pink-900/30 backdrop-blur-xl p-8 flex flex-col items-center text-center hover:scale-105 hover:shadow-3xl transition-all duration-300 cursor-pointer" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: idx * 0.07 }} viewport={{ once: true }} whileHover={{ scale: 1.07 }}>{s.icon}<h4 className="text-lg font-bold text-pink-200 mb-2 mt-2">{s.title}</h4><p className="text-blue-100 text-base">{s.desc}</p></motion.div>
+            <motion.div key={s.title} className="bg-white/5 rounded-3xl shadow-2xl border border-pink-900/30 backdrop-blur-xl p-8 flex flex-col items-center text-center hover:scale-105 hover:shadow-3xl transition-all duration-300 cursor-pointer" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: idx * 0.07 }} viewport={{ once: true }} whileHover={{ scale: 1.07 }}>{s.icon}<h3 className="text-lg font-bold text-pink-200 mb-2 mt-2">{s.title}</h3><p className="text-blue-100 text-base">{s.desc}</p></motion.div>
           ))}
         </div>
       </section>

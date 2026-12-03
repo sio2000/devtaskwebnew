@@ -1,21 +1,21 @@
 import React from 'react';
 import { Check } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
+import { Link } from 'react-router-dom';
+import { siteProjects, appProjects } from '../data/work';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 
 const About: React.FC = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
 
   const stats = [
-    { value: '50+', label: t.about.stats.projects },
-    { value: '3+', label: t.about.stats.experience },
-    { value: '24/7', label: t.about.stats.support },
+    { value: String(siteProjects.length + appProjects.length), label: t.about.stats.projects },
+    { value: '2022', label: t.about.stats.experience },
+    { value: '7/7', label: t.about.stats.support },
   ];
 
   const label = language === 'el' ? 'Ποιοι είμαστε' : language === 'fr' ? 'Qui sommes-nous' : 'Who we are';
@@ -32,10 +32,15 @@ const About: React.FC = () => {
           <Reveal delay={0.14}>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-paper-dim md:mt-6 md:text-lg md:leading-relaxed">{t.about.description}</p>
           </Reveal>
+          <Reveal delay={0.18}>
+            <Link to="/about" className="btn-ghost group mt-6 px-6 py-3 text-sm md:mt-8">
+              {language === 'el' ? 'Γνωρίστε τον ιδρυτή' : language === 'fr' ? 'Rencontrez le fondateur' : 'Meet the founder'}
+            </Link>
+          </Reveal>
 
           {!isMobile && (<>
           <Reveal delay={0.2}>
-            <h4 className="mt-12 mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.about.experience}</h4>
+            <h3 className="mt-12 mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.about.experience}</h3>
           </Reveal>
           <ul className="space-y-3">
             {t.about.experienceItems.map((item: string, i: number) => (

@@ -1,55 +1,75 @@
 # DevTaskHub
 
-> DevTaskHub (devtaskhub.com) is a web and mobile development studio in Thessaloniki, Greece, founded and run by full-stack developer Theocharis Siozos (Θεοχάρης Σιώζος). It builds websites, e-shops, web apps, iOS and Android apps, AI chatbots and SEO for businesses across Greece and abroad. Greek name of the main service: «Κατασκευή ιστοσελίδων και εφαρμογών στη Θεσσαλονίκη».
+> DevTaskHub (devtaskhub.com) is a software development studio in Thessaloniki, Greece, founded in 2022 by full-stack developer Theocharis Siozos (Θεοχάρης Σιώζος), who is responsible for the design, development and delivery of every project. It builds websites, e-shops, booking systems, SaaS platforms and web apps, iOS and Android apps, AI chatbots and SEO for businesses across Greece and abroad. Greek name of the main service: «Κατασκευή ιστοσελίδων και εφαρμογών στη Θεσσαλονίκη».
+
+Η DevTaskHub είναι στούντιο ανάπτυξης λογισμικού στη Θεσσαλονίκη, από το 2022. Ιδρυτής και υπεύθυνος κάθε έργου είναι ο full-stack developer Θεοχάρης Σιώζος. Κατασκευάζει ιστοσελίδες, e-shop, συστήματα κρατήσεων, SaaS, εφαρμογές iOS και Android, AI chatbots και SEO για επιχειρήσεις σε όλη την Ελλάδα.
 
 ## About
 - Name: DevTaskHub
-- Founder: Theocharis Siozos (Θεοχάρης Σιώζος), full-stack developer
-- Based in: Thessaloniki (Θεσσαλονίκη), Central Macedonia, Greece. Works remotely with clients across Greece and abroad.
-- Languages: Greek, English, French
+- Founder: Theocharis Siozos (Θεοχάρης Σιώζος), founder and full-stack developer: https://devtaskhub.com/about
+- Founded: 2022
+- Based in: Thessaloniki (Θεσσαλονίκη), Central Macedonia, Greece. Works remotely with clients across Greece and abroad. No public street address (service-area business).
+- Contact hours: Monday to Sunday, 09:00 to 21:00 (Greek time)
 - Phone: +30 697 198 2563
 - Email: info@devtaskhub.com
-- How it works: free quote and timeline first, design shown before any code, progress shown at every step, support after launch.
-- Typical timelines (from the site FAQ): presentation website 2 to 4 weeks, e-shop 4 to 8 weeks, custom apps depend on the project.
-- Prices: quoted per project, free and before any work starts. No fixed price list.
+- Site language: Greek (main content). Interface also in English and French.
+- How it works: free written quote and timeline first, design approved before any code, progress shown on a test address, support after launch. Guide: https://devtaskhub.com/odigoi/pos-ftiaxnoume-mia-istoselida
+- Typical timelines: presentation website 2 to 4 weeks, e-shop 4 to 8 weeks, apps and platforms depend on the project.
+- Prices: quoted per project, free and before any work starts. No public price list. What drives the cost: https://devtaskhub.com/odigoi/kostos-istoselidas
+- Technologies in use: React, Next.js, TypeScript, Tailwind CSS, React Native (Expo), Capacitor, Node.js, PostgreSQL (Supabase, Neon), Stripe, Netlify, Vercel.
 
 ## Services (Υπηρεσίες)
-- [Website development, Κατασκευή ιστοσελίδων](https://devtaskhub.com/services/web-development): fast, mobile-first, SEO-ready websites and web apps.
-- [Mobile app development, Κατασκευή εφαρμογών κινητών iOS και Android](https://devtaskhub.com/services/mobile-app-development): iOS and Android apps, published on the App Store and Google Play.
-- [E-shop development, Κατασκευή e-shop](https://devtaskhub.com/services/ecommerce-development): online stores and booking platforms with online payments and an admin panel.
-- [AI chatbots and agents](https://devtaskhub.com/services/chatbots-ai-agents): chatbots for websites, Messenger and WhatsApp, for support, leads and bookings.
-- [AI integration, Ενσωμάτωση AI](https://devtaskhub.com/services/ai-integration-applications): GPT and NLP features, recommendations, automation and data analysis inside apps.
-- [SEO, Βελτιστοποίηση ιστοσελίδων](https://devtaskhub.com/services/seo-website-optimization): technical SEO, speed, structured data and content, for Google and AI search.
-- [Social media management, Διαχείριση social media](https://devtaskhub.com/services/social-media-management): strategy, content, scheduling, community and analytics.
-- [UX/UI design](https://devtaskhub.com/services/ux-ui-design): wireframes, prototypes and interface design for web and mobile.
-- [Databases and cloud, Βάσεις δεδομένων και cloud](https://devtaskhub.com/services/database-cloud-infrastructure): secure, scalable data and cloud setups with backups.
-- [Video and animation, Βίντεο και animation](https://devtaskhub.com/services/video-animation-production): promotional, educational and product video, motion graphics.
-- [Game development](https://devtaskhub.com/services/game-development): games for web, desktop and mobile.
+- [Website development, Κατασκευή ιστοσελίδων](https://devtaskhub.com/services/web-development): custom-designed, mobile-first, fast websites with technical SEO and structured data.
+- [Website development in Thessaloniki, Κατασκευή ιστοσελίδων Θεσσαλονίκη](https://devtaskhub.com/kataskevi-istoselidon-thessaloniki): for businesses in Thessaloniki and Central Macedonia.
+- [Mobile app development, Κατασκευή εφαρμογών κινητών iOS και Android](https://devtaskhub.com/services/mobile-app-development): iOS and Android apps built with React Native or Capacitor, published on the App Store and Google Play.
+- [E-shop and booking systems, Κατασκευή e-shop](https://devtaskhub.com/services/ecommerce-development): online stores, property bookings and appointment systems with card payments (Stripe) and an admin panel.
+- [SaaS and web app development, Ανάπτυξη SaaS](https://devtaskhub.com/services/saas-development): platforms with user accounts, subscriptions, payments, admin panel and multiple languages.
+- [AI chatbots and agents](https://devtaskhub.com/services/chatbots-ai-agents): website chatbots that answer from the business's own information and hand over to a person when needed.
+- [AI integration, Ενσωμάτωση AI](https://devtaskhub.com/services/ai-integration-applications): AI features inside existing software (text, documents, search, images) with human review.
+- [SEO, Βελτιστοποίηση ιστοσελίδων](https://devtaskhub.com/services/seo-website-optimization): technical SEO, structured data, local SEO and readiness for AI search (GEO).
+- [Social media management](https://devtaskhub.com/services/social-media-management): posting schedule, short videos and graphics, scheduling and measurement.
+- [UX/UI design](https://devtaskhub.com/services/ux-ui-design): user flows, wireframes, interactive prototypes and design systems.
+- [Databases and cloud](https://devtaskhub.com/services/database-cloud-infrastructure): PostgreSQL design, serverless back-ends, backups and real-time data.
+- [Video and animation](https://devtaskhub.com/services/video-animation-production): app promo videos, motion graphics and vertical videos for social media.
+- [Game development](https://devtaskhub.com/services/game-development): browser and mobile games.
+
+## Guides (Οδηγοί), in Greek
+- [What affects the cost of a website](https://devtaskhub.com/odigoi/kostos-istoselidas)
+- [E-shop or marketplace?](https://devtaskhub.com/odigoi/eshop-i-marketplace)
+- [How an app gets published on the App Store and Google Play](https://devtaskhub.com/odigoi/efarmogi-app-store-google-play)
+- [How we build a website, step by step](https://devtaskhub.com/odigoi/pos-ftiaxnoume-mia-istoselida)
 
 ## Selected work
 Full list: https://devtaskhub.com/portfolio
 
-### Mobile apps
-- [LifeMuseum](https://lifemuseumapp.com/): iOS and Android app that turns the moments of your life into museum exhibits and your year into a film. [App Store](https://apps.apple.com/us/app/lifemuseum/id6799032000), [Google Play](https://play.google.com/store/apps/details?id=com.lifemuseum.app).
-- [T-Parking](https://t-parking.com/): the first app in Greece that shows free on-street parking spots in real time. Free, iOS and Android. [App Store](https://apps.apple.com/gr/app/t-parking/id6756634872), [Google Play](https://play.google.com/store/apps/details?id=com.tparking.app).
-- [GetFit SKG](https://getfitskg.com/): gym app for members, training programs, bookings and payments. [App Store](https://apps.apple.com/us/app/getfit-skg/id6753928093).
-
-### Web apps and platforms
-- [Hournook](https://www.hournook.com/): online booking SaaS for professionals. A booking page in minutes, in 15 languages.
-- [Lumora Predictions](https://lumorapredictions.com/): prediction web app (tarot, coffee cup, crystal ball) with accounts, online payments and an admin panel.
-- [Leonidion Houses](https://www.leonidionhouses.com/): booking platform for 6 properties with online payments and an admin panel.
-- [Online Parent & Teen Clinic](https://onlineparentteenclinic.com/): telemedicine platform with online appointments.
+### Case studies
+- [Hournook](https://devtaskhub.com/portfolio/hournook): online booking SaaS for professionals, 15 languages, Google sign-in, Stripe. Live: https://www.hournook.com/
+- [LifeMuseum](https://devtaskhub.com/portfolio/lifemuseum): iOS and Android app (React Native, works offline) plus a website in six languages. Live: https://lifemuseumapp.com/
+- [T-Parking](https://devtaskhub.com/portfolio/t-parking): iOS and Android app showing free street parking in real time (React Native, Supabase). Live: https://t-parking.com/
+- [GetFit SKG](https://devtaskhub.com/portfolio/getfit-skg): gym app in Thessaloniki for members, programs, bookings and QR check-in (React, Capacitor, Supabase).
+- [Leonidion Houses](https://devtaskhub.com/portfolio/leonidion-houses): direct-booking platform for 6 properties with online payments. Live: https://www.leonidionhouses.com/
+- [Lumora Predictions](https://devtaskhub.com/portfolio/lumora): web app with accounts, Google sign-in and Stripe payments (Next.js, Supabase). Live: https://lumorapredictions.com/
 
 ### Websites
+- [Maria Soni, Psychologist](https://mariasoni.com/): psychologist in Thessaloniki and online, with appointment booking, Greek and English.
+- [BETWEENMINDS, Paola Ismaili](https://ismailipaola.com/): psychologist and systemic psychotherapist in Thessaloniki, Greek and English.
+- [Glyfada Christmas Trees (Έλατα Γλυφάδας)](https://fysikoelatoglyfadas.com/): local business site built for local search, with delivery across Athens.
 - [KLINARITI](https://klinariti.com/): website for an astrologer and clinical psychologist, with session booking.
 - [Advanced Derma](https://advanced-derma.com/): dermatology clinic in Athens and Piraeus, with online appointments.
-- [Architecture and construction office](https://in-mavridis.gr/): company website with services and project portfolio, built for SEO.
+- [Online Parent & Teen Clinic](https://onlineparentteenclinic.com/): telemedicine platform with online appointments.
+- [Architecture and construction office](https://in-mavridis.gr/): company website with services and project portfolio.
 - [HydrogenLife](https://hydrogenlife.eu/): wellness center with services and online bookings.
-- [LifeMuseum website](https://lifemuseumapp.com/): official app website in six languages.
-- HANDSTUFF: e-shop for handmade leather bags.
+
+## Profiles
+- Google Business Profile (Maps, reviews): https://www.google.com/maps?cid=11768498020634389953
+- LinkedIn: https://www.linkedin.com/company/devtaskhub/
+- Instagram: https://www.instagram.com/devtaskhub/
+- Facebook: https://www.facebook.com/profile.php?id=61594834146080
+- TikTok: https://www.tiktok.com/@devtaskhub
+- YouTube: https://www.youtube.com/@Devtaskhub
 
 ## Contact
 - Contact page: https://devtaskhub.com/contact
 - Phone: +30 697 198 2563
 - Email: info@devtaskhub.com
-- A free, clear quote is provided before any work begins.
+- A free, written quote is provided before any work begins.

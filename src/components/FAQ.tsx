@@ -2,13 +2,11 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 
 const FAQ: React.FC = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const items = t.faq.items;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 

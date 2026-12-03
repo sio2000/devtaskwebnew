@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FaCode, FaMobileAlt, FaSearch, FaSyncAlt, FaCogs, FaCloud, FaPaintBrush, FaRocket, FaCheckCircle } from 'react-icons/fa';
 import { SiReact, SiNextdotjs, SiNodedotjs, SiTailwindcss, SiFigma, SiVercel } from 'react-icons/si';
-import Lottie, { LottieRefCurrentProps } from 'lottie-react';
 // import heroLottie from '../assets/lottie-webdev.json'; // Τοποθετήστε εδώ το Lottie JSON animation για το hero
 // import ctaLottie from '../assets/lottie-cta.json'; // Τοποθετήστε εδώ το Lottie JSON animation για το CTA
 const heroLottie = {};
@@ -19,7 +18,6 @@ import gsap from 'gsap';
 import codeImg from '../assets/code.webp';
 import { useIsMobile } from '../hooks/useIsMobile';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { siteProjects } from '../data/work';
 import { motion } from 'framer-motion';
 import cmdImg from '../assets/cmd.webp';
@@ -49,12 +47,13 @@ const techStack = [
   { icon: <SiVercel className="text-paper text-4xl" />, name: 'Vercel' },
 ];
 
-// "At a glance" tiles, labels from translations. Same claims as the home About block (3+ years, 24/7);
+// "At a glance" tiles, labels from translations. Same facts as the home About block (founded 2022,
+// contact 7 days a week);
 // the middle tile is a commitment, so it shows a check icon instead of a number.
 const glance = [
-  { value: '3+', Icon: FaRocket, color: 'text-purple-500' },
+  { value: '2022', Icon: FaRocket, color: 'text-purple-500' },
   { value: null, Icon: FaMobileAlt, color: 'text-cyan-500' },
-  { value: '24/7', Icon: FaCogs, color: 'text-pink-500' },
+  { value: '7/7', Icon: FaCogs, color: 'text-pink-500' },
 ];
 
 const unsplashHero = 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80';
@@ -78,8 +77,7 @@ const finalCta = {
 
 export default function WebDevelopmentPage() {
   const isMobile = useIsMobile();
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   // const lottieRef = useRef<LottieRefCurrentProps | null>(null);
   // const [mouse, setMouse] = useState({ x: 0, y: 0 });
   // const heroControls = useAnimation();
@@ -138,7 +136,6 @@ export default function WebDevelopmentPage() {
       <div className="bg-gradient-to-br from-ink via-ink-800 to-ink-800 min-h-screen text-paper font-sans">
         <section className="relative overflow-hidden">
           <div className="absolute inset-0" aria-hidden="true">
-            <img src={unsplashTech} alt="" className="h-full w-full object-cover opacity-80" style={{ mixBlendMode: 'multiply' }} />
             <div className="absolute inset-0 bg-gradient-to-br from-ink/80 via-ink-800/80 to-ink-800/80" />
           </div>
           <div className="relative px-4 pt-14 pb-12 text-center">
@@ -321,7 +318,8 @@ export default function WebDevelopmentPage() {
         )}
         {/* Unsplash Hero Background */}
         <div className="absolute inset-0 w-full h-full z-0">
-          <img src={unsplashTech} alt="Hero Background" className="w-full h-full object-cover object-center opacity-80" style={{mixBlendMode:'multiply'}} />
+          {/* desktop only: under the 80% overlay it is barely visible on a phone and would delay the page */}
+          <img fetchPriority="high" decoding="async" src={unsplashTech} alt="" className="hidden h-full w-full object-cover object-center opacity-80 md:block" style={{mixBlendMode:'multiply'}} />
           <div className="absolute inset-0 bg-gradient-to-br from-ink/80 via-ink-800/80 to-ink-800/80" />
         </div>
         {/* Hero Content */}
@@ -348,7 +346,7 @@ export default function WebDevelopmentPage() {
             </>
           ) : (
             <>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent px-4 break-words" style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif", wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+              <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent px-4 break-words" style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif", wordBreak: 'break-word', overflowWrap: 'break-word' }}>
                 {t.services.pages.webDevelopment.hero.title}
               </h1>
               <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-paper-dim mb-10 font-medium max-w-2xl mx-auto px-4 break-words" style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}>
@@ -454,9 +452,9 @@ export default function WebDevelopmentPage() {
                 <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner border-4 border-iris/30 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
                   {icons[idx]}
                 </div>
-                <h4 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">
+                <h3 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">
                   {f.title}
-                </h4>
+                </h3>
                 <p className="relative z-10 text-paper-dim mb-6 text-base leading-relaxed">{f.desc}</p>
               </motion.div>
               );
@@ -517,9 +515,9 @@ export default function WebDevelopmentPage() {
                   />
                 </div>
                 <div className="p-6 md:p-8 flex flex-col flex-1 relative z-10">
-                  <h4 className="text-xl md:text-2xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">
+                  <h3 className="text-xl md:text-2xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">
                     {sample.title}
-                  </h4>
+                  </h3>
                   <p className="text-paper-dim text-base mb-4 flex-1 leading-relaxed">{sample.desc}</p>
                   <a
                     href={s.url}

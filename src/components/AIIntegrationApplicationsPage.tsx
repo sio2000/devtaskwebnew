@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { FaRobot, FaChartLine, FaBrain, FaMagic, FaCogs, FaUserFriends, FaChevronLeft, FaChevronRight, FaPython, FaDatabase, FaCodeBranch, FaRegLightbulb, FaCheckCircle, FaShoppingCart, FaHeadset, FaPenNib } from 'react-icons/fa';
 import { SiTensorflow, SiPytorch, SiOpenai, SiLangchain, SiFlask, SiDjango, SiGraphql } from 'react-icons/si';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import Reveal from './ui/Reveal';
 // import aiLottie from '../assets/lottie-ai.json';
@@ -71,8 +70,7 @@ const techTabsIcons = [
 ];
 
 export default function AIIntegrationApplicationsPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const isMobile = useIsMobile();
   const [typed, setTyped] = useState('');
   const [currentTab, setCurrentTab] = useState(0);
@@ -129,7 +127,7 @@ export default function AIIntegrationApplicationsPage() {
             <div className="absolute -left-16 -top-16 h-56 w-56 rounded-full bg-gradient-to-br from-blue-400/30 via-purple-400/20 to-ink/0 blur-3xl" />
             <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br from-purple-400/30 via-blue-400/20 to-ink/0 blur-3xl" />
           </div>
-          <motion.div className="relative z-10 px-4 pt-10 pb-12" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+          <motion.div className="relative z-10 px-4 pt-10 pb-12">
             <h1 className="mb-4 text-[34px] font-extrabold leading-[1.12] tracking-tight bg-gradient-to-r from-blue-500 to-purple-500 bg-clip-text text-transparent" style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
               {p.hero.title}
             </h1>
@@ -137,7 +135,6 @@ export default function AIIntegrationApplicationsPage() {
             <a href="/contact" className="flex h-12 w-full items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-iris text-base font-bold text-white shadow-[0_10px_30px_-12px_rgba(110,86,248,0.8)] transition-transform active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400">
               {p.hero.cta}
             </a>
-            <img src={aiImg} alt="AI Hero" className="mt-8 aspect-[21/9] w-full rounded-2xl border border-white/10 object-cover" />
           </motion.div>
         </section>
 
@@ -266,7 +263,7 @@ export default function AIIntegrationApplicationsPage() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 py-24 w-full flex flex-col md:flex-row items-center justify-between gap-10">
           {/* Left: Text */}
           <motion.div className="flex-1 flex flex-col items-start md:items-start text-left" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+            <motion.h1 className="text-4xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
               {t.services.pages.aiIntegrationApplications.hero.title}
             </motion.h1>
             <motion.p className="text-lg md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }}>
@@ -351,7 +348,7 @@ export default function AIIntegrationApplicationsPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300 text-4xl">{s.icon}</div>
-                <h4 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{s.title}</h4>
+                <h3 className="relative z-10 text-xl font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{s.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-6 text-base leading-relaxed">{s.desc}</p>
               </motion.div>
             ))}
@@ -440,7 +437,7 @@ export default function AIIntegrationApplicationsPage() {
                   transition={{ duration: 0.8 }}
                 />
                 <div className="relative z-10 mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-iris/20 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300">{step.icon}</div>
-                <h4 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{step.title}</h4>
+                <h3 className="relative z-10 text-base font-bold text-paper mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-purple-600 transition-all duration-300 tracking-tight">{step.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-4 text-sm leading-relaxed">{step.desc}</p>
                 {idx < workflow.length - 1 && <div className="relative z-10 w-1 h-10 bg-gradient-to-b from-iris/30 to-iris/15 mx-auto my-2 rounded-full" />}
               </motion.div>

@@ -2,7 +2,6 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { FaMobileAlt, FaDesktop, FaFigma, FaUserFriends, FaRegObjectGroup, FaRegEdit, FaSyncAlt, FaCheckCircle, FaStar, FaChevronLeft, FaChevronRight, FaUserCircle, FaLayerGroup, FaRegEye } from 'react-icons/fa';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 // import uiLottie from '../assets/lottie-ui.json';
 const uiLottie = {};
 const hoverSfx = '';
@@ -25,12 +24,12 @@ import smartHomeImg from '../assets/ui6.webp';
 import datingImg from '../assets/ui2.webp';
 import bookImg from '../assets/ui3.webp';
 import UIBookReadingApp from '../assets/UIBookReadingApp.webp';
-import UIcryptowallet from '../assets/UIcryptowallet.png';
+import UIcryptowallet from '../assets/UIcryptowallet.webp';
 import UIDatingApp from '../assets/UIDatingApp.webp';
 import UIrestaurant from '../assets/UIrestaurant.webp';
-import UIsamples from '../assets/UIsamples.png';
-import UIsmarthome from '../assets/UIsmarthome.png';
-import UItravellerapp from '../assets/UItravellerapp.png';
+import UIsamples from '../assets/UIsamples.webp';
+import UIsmarthome from '../assets/UIsmarthome.webp';
+import UItravellerapp from '../assets/UItravellerapp.webp';
 
 function playSound(src: string) {
   if (!src) return;
@@ -69,8 +68,7 @@ const sampleAppImages = [
 ];
 
 export default function UXUIDesignPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
   const [typed, setTyped] = useState('');
   const [currentGallery, setCurrentGallery] = useState(0);
@@ -154,7 +152,7 @@ export default function UXUIDesignPage() {
         )}
         {/* Hero Content */}
         <div className="relative z-20 max-w-3xl mx-auto px-4 py-32 text-center flex flex-col items-center">
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent" style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
+          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent" style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif" }}>
             {typed}
           </h1>
           <p className="text-xl md:text-2xl text-paper-dim mb-10 font-medium max-w-2xl mx-auto">
@@ -172,7 +170,7 @@ export default function UXUIDesignPage() {
         <div className="relative bg-gradient-to-br from-iris/15 via-ink-800 to-iris/10/80 backdrop-blur-lg rounded-3xl shadow-2xl border border-white/10/40 p-10 flex flex-col md:flex-row items-center gap-10 overflow-hidden">
           {/* Εικόνα/Γραφικό UI */}
           <div className="flex-shrink-0 flex items-center justify-center w-full md:w-1/3 mb-8 md:mb-0">
-            <img src={uiImg} alt="UI Design" className="w-40 h-40 md:w-56 md:h-56 object-contain rounded-2xl shadow-xl bg-white/[0.045]" />
+            <img loading="lazy" decoding="async" src={uiImg} alt="UI Design" className="w-40 h-40 md:w-56 md:h-56 object-contain rounded-2xl shadow-xl bg-white/[0.045]" />
           </div>
           {/* Περιεχόμενο */}
           <div className="flex-1 flex flex-col items-center md:items-start text-center md:text-left">
@@ -231,7 +229,7 @@ export default function UXUIDesignPage() {
                 <div className="relative z-10 mb-4 flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-iris/15 to-iris/10 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 border-4 border-iris/30 group-hover:border-purple-300">
                   {step.icon}
                 </div>
-                <h4 className="relative z-10 text-base font-bold text-purple-200 mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-600 transition-all duration-300 tracking-tight">{step.title}</h4>
+                <h3 className="relative z-10 text-base font-bold text-purple-200 mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-600 group-hover:to-blue-600 transition-all duration-300 tracking-tight">{step.title}</h3>
                 <p className="relative z-10 text-paper-dim mb-4 text-sm leading-relaxed">{step.desc}</p>
                 {idx < methodology.length - 1 && <div className="relative z-10 w-1 h-10 bg-gradient-to-b from-iris/25 to-iris/15 mx-auto my-2 rounded-full" />}
               </motion.div>
@@ -293,9 +291,9 @@ export default function UXUIDesignPage() {
                     whileHover={{ x: '100%' }}
                     transition={{ duration: 0.8 }}
                   />
-                  <img src={app.img} alt={app.title} className="relative z-10 w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(app.img)} />
+                  <img loading="lazy" decoding="async" src={app.img} alt={app.title} className="relative z-10 w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(app.img)} />
                   <div className="relative z-10 p-6 md:p-8 flex flex-col flex-1">
-                    <h4 className={`text-xl font-bold ${textColors[idx]} mb-2`}>{app.title}</h4>
+                    <h3 className={`text-xl font-bold ${textColors[idx]} mb-2`}>{app.title}</h3>
                     <p className="text-paper-dim mb-4 text-base leading-relaxed">{app.desc}</p>
                   </div>
                 </motion.div>
@@ -312,7 +310,7 @@ export default function UXUIDesignPage() {
                 aria-label={t.services.pages.uxUIDesign.samples.closeModal}
                 onClick={() => setModalImg(null)}
               >✕</button>
-              <img
+              <img loading="lazy" decoding="async"
                 src={modalImg}
                 alt="UI Sample Full Size"
                 className="max-h-[80vh] max-w-[90vw] rounded-2xl shadow-2xl border-4 border-white object-contain"

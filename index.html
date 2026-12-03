@@ -2,8 +2,8 @@
 <html lang="el">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/logo.png" />
-    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
     <meta name="theme-color" content="#08080B" />
     <meta name="color-scheme" content="dark light" />
@@ -12,8 +12,7 @@
          (see src/components/Seo.tsx) and rewritten per page by scripts/prerender-meta.mjs. -->
     <title>Κατασκευή Ιστοσελίδων &amp; Εφαρμογών Θεσσαλονίκη | DevTaskHub</title>
     <meta name="description" content="Κατασκευή ιστοσελίδων, e-shop και εφαρμογών iOS &amp; Android στη Θεσσαλονίκη, για όλη την Ελλάδα. Δείτε live έργα και ζητήστε δωρεάν προσφορά." data-rh="true" />
-    <meta name="keywords" content="κατασκευή ιστοσελίδων Θεσσαλονίκη, κατασκευή ιστοσελίδων, κατασκευή eshop, κατασκευή εφαρμογών, mobile apps iOS Android, web developer Θεσσαλονίκη, AI chatbots, SEO Θεσσαλονίκη, devtaskhub" />
-    <meta name="author" content="DevTaskHub" />
+    <meta name="author" content="Θεοχάρης Σιώζος, DevTaskHub" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" data-rh="true" />
     <meta name="geo.region" content="GR-B" />
     <meta name="geo.placename" content="Θεσσαλονίκη" />
@@ -35,8 +34,6 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="DevTaskHub: κατασκευή ιστοσελίδων και εφαρμογών στη Θεσσαλονίκη" />
     <meta property="og:locale" content="el_GR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta property="og:locale:alternate" content="fr_FR" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,51 +43,51 @@
 
     <link rel="manifest" href="/manifest.json" />
 
-    <!-- Font optimization: single preconnect + one stylesheet, display=swap -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" href="/logo.png" as="image" type="image/png" />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link rel="dns-prefetch" href="https://app.fastbots.ai" />
-    <!-- Pre-JS route text (see #root): readable in the site's colours until React mounts -->
+    <!-- Pre-JS page (see #root): the route's real text in the site's colours. It is what crawlers read
+         and what visitors see for the first moments, until React mounts and replaces it. -->
     <style>
-      .pr{max-width:72rem;margin:0 auto;padding:6rem 1.25rem 3rem;color:#C9C8C2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-      .pr h1,.pr h2,.pr h3,.pr strong{color:#F5F4EF;line-height:1.2}
-      .pr h1{font-size:clamp(2rem,6vw,3.6rem);margin:.4em 0}
-      .pr h2{font-size:1.5rem;margin:2em 0 .5em}
-      .pr h3{font-size:1.1rem;margin:1.2em 0 .3em}
+      html,body{background:#08080B}
+      body{margin:0}
+      .pr{max-width:80rem;margin:0 auto;padding:0 1.25rem 3rem;color:#C9C8C2;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-wrap:break-word}
+      .pr>header{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;min-height:5rem;padding:1rem 0;border-bottom:1px solid rgba(245,244,239,.08)}
+      .pr>header p{margin:0;font-weight:700;color:#F5F4EF}
+      /* Every rule is explicit (font, margins, lists): when the app stylesheet and its CSS reset apply,
+         nothing here may change size, or the page would shift before React replaces it. */
+      .pr h1,.pr h2,.pr h3,.pr strong{color:#F5F4EF;line-height:1.12;font-weight:700}
+      .pr p,.pr ul,.pr ol,.pr table{margin:1em 0}
+      .pr ul{list-style:disc}
+      .pr ol{list-style:decimal}
+      .pr table{border-collapse:collapse}
+      .pr main{padding-top:3.5rem}
+      .pr h1{font-size:clamp(2.4rem,9.6vw,5.2rem);font-weight:700;letter-spacing:-.02em;margin:.2em 0 .35em}
+      .pr h1+p{font-size:clamp(1.4rem,5vw,1.65rem);line-height:1.6;max-width:44rem;margin:0 0 2.5rem}
+      .pr h2{font-size:1.6rem;margin:2.2em 0 .5em}
+      .pr h3{font-size:1.15rem;margin:1.3em 0 .3em}
       .pr a{color:#8B78FF}
-      .pr nav a{display:inline-block;margin:0 1rem .5rem 0}
+      .pr nav a{display:inline-block;margin:0 1rem .4rem 0}
+      .pr>header nav a{color:#C9C8C2;text-decoration:none;font-size:.95rem}
       .pr ol,.pr ul{padding-left:1.2rem}
-      .pr nav ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-      /* Boot splash: same look as the app's LoadingScreen, covers the crawler text until React mounts
-         (src/main.tsx removes it). Visitors keep seeing the logo screen, never the plain text. */
-      #boot-splash{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#08080B}
-      #boot-splash img{width:96px;height:96px;border-radius:1rem;background:#fff;padding:12px;object-fit:contain;margin-bottom:24px;box-shadow:0 25px 50px -12px rgba(0,0,0,.6)}
-      #boot-splash b{font:700 30px/36px "Bricolage Grotesque",Inter,system-ui,sans-serif;color:#F5F4EF;margin-bottom:8px}
-      #boot-splash i{display:block;height:24px;margin-bottom:28px}
-      #boot-splash span{display:block;width:176px;height:4px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
-      #boot-splash span::after{content:"";display:block;height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#6E56F8,#34E4EA);animation:boot-bar 1.6s ease-in-out infinite}
-      @keyframes boot-bar{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+      .pr nav ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;font-size:.9rem}
     </style>
-    <noscript><style>#boot-splash{display:none}</style></noscript>
 
-    <!-- Structured Data: the business as one LocalBusiness entity (crawlable without JS, for Google
+    <!-- Structured Data: the business as one ProfessionalService entity (crawlable without JS, for Google
          and AI engines). Owner decision: city and service area only, no street address and no map pin.
+         Hours, founding year and languages match the Google Business Profile and the /about page.
          Route-level Service / BreadcrumbList / FAQPage come from src/components/SchemaMarkup.tsx. -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "LocalBusiness",
+          "@type": "ProfessionalService",
           "@id": "https://devtaskhub.com/#organization",
           "name": "DevTaskHub",
           "alternateName": "DevTaskHub.com",
           "url": "https://devtaskhub.com/",
           "logo": "https://devtaskhub.com/logo.png",
           "image": "https://devtaskhub.com/og-cover.jpg",
-          "description": "Κατασκευή ιστοσελίδων, e-shop, εφαρμογών iOS και Android, AI chatbots και SEO στη Θεσσαλονίκη, για όλη την Ελλάδα.",
+          "description": "Στούντιο ανάπτυξης λογισμικού στη Θεσσαλονίκη: κατασκευή ιστοσελίδων, e-shop, web εφαρμογών και SaaS, εφαρμογών iOS και Android, AI chatbots και SEO, για όλη την Ελλάδα.",
           "email": "info@devtaskhub.com",
           "telephone": "+306971982563",
           "foundingDate": "2022",
@@ -99,11 +96,14 @@
             "@id": "https://devtaskhub.com/#founder",
             "name": "Θεοχάρης Σιώζος",
             "alternateName": "Theocharis Siozos",
-            "jobTitle": "Full-stack developer",
+            "jobTitle": "Ιδρυτής και full-stack developer",
+            "url": "https://devtaskhub.com/about",
+            "knowsAbout": ["React", "Next.js", "TypeScript", "React Native", "PostgreSQL", "Stripe", "SEO"],
             "worksFor": { "@id": "https://devtaskhub.com/#organization" }
           },
           "knowsLanguage": ["el", "en", "fr"],
-          "knowsAbout": ["Κατασκευή ιστοσελίδων", "Κατασκευή e-shop", "Εφαρμογές iOS και Android", "AI chatbots", "SEO", "React", "Next.js"],
+          "knowsAbout": ["Κατασκευή ιστοσελίδων", "Κατασκευή e-shop", "Ανάπτυξη SaaS", "Εφαρμογές iOS και Android", "AI chatbots", "SEO", "React", "Next.js", "React Native"],
+          "slogan": "Εσύ σκέφτεσαι το όραμα. Εμείς την υλοποίηση!",
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Θεσσαλονίκη",
@@ -133,8 +133,11 @@
             "https://www.facebook.com/profile.php?id=61594834146080",
             "https://www.instagram.com/devtaskhub/",
             "https://www.tiktok.com/@devtaskhub",
-            "https://www.youtube.com/@Devtaskhub"
+            "https://www.youtube.com/@Devtaskhub",
+            "https://www.linkedin.com/company/devtaskhub/",
+            "https://www.google.com/maps?cid=11768498020634389953"
           ],
+          "hasMap": "https://www.google.com/maps?cid=11768498020634389953",
           "hasOfferCatalog": { "@id": "https://devtaskhub.com/#services" }
         },
         {
@@ -154,6 +157,7 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/web-development#service", "name": "Κατασκευή Ιστοσελίδων", "url": "https://devtaskhub.com/services/web-development" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/mobile-app-development#service", "name": "Κατασκευή Εφαρμογών iOS και Android", "url": "https://devtaskhub.com/services/mobile-app-development" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/ecommerce-development#service", "name": "Κατασκευή E-shop", "url": "https://devtaskhub.com/services/ecommerce-development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/saas-development#service", "name": "Ανάπτυξη SaaS και Web Εφαρμογών", "url": "https://devtaskhub.com/services/saas-development" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/chatbots-ai-agents#service", "name": "Chatbots & AI Agents", "url": "https://devtaskhub.com/services/chatbots-ai-agents" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/ai-integration-applications#service", "name": "Ενσωμάτωση AI σε Εφαρμογές", "url": "https://devtaskhub.com/services/ai-integration-applications" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/seo-website-optimization#service", "name": "SEO και Βελτιστοποίηση Ιστοσελίδων", "url": "https://devtaskhub.com/services/seo-website-optimization" } },
@@ -306,6 +310,45 @@
                   "@id": "https://devtaskhub.com/#organization"
                 }
               }
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "item": {
+                "@type": "WebSite",
+                "name": "Μαρία Σώνη, Ψυχολόγος",
+                "url": "https://mariasoni.com/",
+                "description": "Ιστοσελίδα ψυχολόγου στη Θεσσαλονίκη και online, με κλείσιμο ραντεβού.",
+                "creator": {
+                  "@id": "https://devtaskhub.com/#organization"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "item": {
+                "@type": "WebSite",
+                "name": "BETWEENMINDS, Πάολα Ισμαΐλι",
+                "url": "https://ismailipaola.com/",
+                "description": "Ιστοσελίδα ψυχολόγου και ψυχοθεραπεύτριας με συστημική προσέγγιση στη Θεσσαλονίκη.",
+                "creator": {
+                  "@id": "https://devtaskhub.com/#organization"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "item": {
+                "@type": "WebSite",
+                "name": "Έλατα Γλυφάδας",
+                "url": "https://fysikoelatoglyfadas.com/",
+                "description": "Ιστοσελίδα για φυσικά χριστουγεννιάτικα έλατα στη Γλυφάδα, με παράδοση σε όλη την Αθήνα.",
+                "creator": {
+                  "@id": "https://devtaskhub.com/#organization"
+                }
+              }
             }
           ]
         }
@@ -316,7 +359,6 @@
   <body style="background-color:#08080B">
     <!-- scripts/prerender-meta.mjs puts each route's real text (same strings as the app) in place of the
          marker below. React's createRoot clears it on mount, so it only shows before JS runs. -->
-    <div id="boot-splash" aria-hidden="true"><img src="/logo.png" alt="" width="96" height="96" /><b>DevTaskHub</b><i></i><span></span></div>
     <div id="root"><!--prerender--></div>
     <!-- Hidden static form so Netlify's build bot can register the form (SPA forms are JS-rendered) -->
     <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>

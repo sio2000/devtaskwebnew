@@ -1,7 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import AppShowcases from './AppShowcases';
 import MobileRail from './ui/MobileRail';
@@ -27,12 +26,12 @@ import phoneImg from '../assets/phone.webp';
 import appsImg from '../assets/apps.webp';
 // UI/UX Samples Images
 import UIBookReadingApp from '../assets/UIBookReadingApp.webp';
-import UIcryptowallet from '../assets/UIcryptowallet.png';
+import UIcryptowallet from '../assets/UIcryptowallet.webp';
 import UIDatingApp from '../assets/UIDatingApp.webp';
 import UIrestaurant from '../assets/UIrestaurant.webp';
-import UIsamples from '../assets/UIsamples.png';
-import UIsmarthome from '../assets/UIsmarthome.png';
-import UItravellerapp from '../assets/UItravellerapp.png';
+import UIsamples from '../assets/UIsamples.webp';
+import UIsmarthome from '../assets/UIsmarthome.webp';
+import UItravellerapp from '../assets/UItravellerapp.webp';
 
 const unsplashHero = smartphoneImg;
 const unsplashTeam = codeImg;
@@ -94,8 +93,7 @@ const useCases = [
 ];
 
 export default function MobileAppDevelopmentPage() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
   const [fullscreenAlt, setFullscreenAlt] = useState<string>('');
@@ -159,7 +157,7 @@ export default function MobileAppDevelopmentPage() {
           aria-label={t.services.pages.mobileAppDevelopment.uiSamples.modalClose}
           onClick={() => setModalImg(null)}
         >✕</button>
-        <img
+        <img loading="lazy" decoding="async"
           src={modalImg}
           alt="UI Sample Full Size"
           className="max-h-[80vh] max-w-[90vw] rounded-2xl shadow-2xl border-4 border-white object-contain"
@@ -181,8 +179,8 @@ export default function MobileAppDevelopmentPage() {
             <p className="mt-4 text-base leading-relaxed text-paper-dim">{p.hero.subtitle}</p>
             <a href="/contact" className={`mt-6 ${mCta}`}>{p.hero.cta}</a>
             <div className="mt-8 grid grid-cols-2 gap-3">
-              <img src={phoneImg} alt="Mobile Phone" className="aspect-[4/5] w-full rounded-2xl border border-[var(--line-strong)] object-cover shadow-xl" />
-              <img src={smartphoneImg} alt="Smartphone" className="aspect-[4/5] w-full rounded-2xl border border-[var(--line-strong)] object-cover shadow-xl" />
+              <img loading="lazy" decoding="async" src={phoneImg} alt="Mobile Phone" className="aspect-[4/5] w-full rounded-2xl border border-[var(--line-strong)] object-cover shadow-xl" />
+              <img loading="lazy" decoding="async" src={smartphoneImg} alt="Smartphone" className="aspect-[4/5] w-full rounded-2xl border border-[var(--line-strong)] object-cover shadow-xl" />
             </div>
           </div>
         </section>
@@ -199,7 +197,7 @@ export default function MobileAppDevelopmentPage() {
         <div className="relative z-20 max-w-7xl mx-auto px-4 py-32 w-full flex flex-col lg:flex-row items-center justify-between gap-10">
           {/* Left: Text */}
           <motion.div className="flex-1 min-w-0 flex flex-col items-start text-left" initial={{ opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
-            <motion.h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent px-4 break-words" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif", wordBreak: 'break-word', overflowWrap: 'break-word' }}>
+            <motion.h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-6 md:drop-shadow-lg tracking-tight bg-gradient-to-r from-blue-700 to-purple-600 bg-clip-text text-transparent px-4 break-words" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} style={{ fontFamily: "'IBM Plex Sans', 'Inter', sans-serif", wordBreak: 'break-word', overflowWrap: 'break-word' }}>
               {t.services.pages.mobileAppDevelopment.hero.title}
             </motion.h1>
             <motion.p className="text-base sm:text-lg md:text-xl lg:text-2xl text-paper-dim mb-10 font-medium max-w-2xl px-4 break-words" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2 }} style={{ wordBreak: 'break-word', overflowWrap: 'break-word' }}>
@@ -434,57 +432,57 @@ export default function MobileAppDevelopmentPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
           {/* Finance App (UIsamples) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-white/10 flex flex-col items-center text-center overflow-hidden">
-            <img src={UIsamples} alt="Finance App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIsamples)} />
+            <img loading="lazy" decoding="async" src={UIsamples} alt="Finance App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIsamples)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-paper mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.finance.title}</h4>
+              <h3 className="text-xl font-bold text-paper mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.finance.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.finance.description}</p>
             </div>
           </div>
           {/* Food Delivery App (UIrestaurant) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-orange-100/40 flex flex-col items-center text-center overflow-hidden">
-            <img src={UIrestaurant} alt="Food Delivery App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIrestaurant)} />
+            <img loading="lazy" decoding="async" src={UIrestaurant} alt="Food Delivery App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIrestaurant)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-orange-400 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.food.title}</h4>
+              <h3 className="text-xl font-bold text-orange-400 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.food.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.food.description}</p>
             </div>
           </div>
           {/* Travel Planner App (UItravellerapp) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-white/10 flex flex-col items-center text-center overflow-hidden">
-            <img src={UItravellerapp} alt="Travel Planner App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UItravellerapp)} />
+            <img loading="lazy" decoding="async" src={UItravellerapp} alt="Travel Planner App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UItravellerapp)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-paper mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.travel.title}</h4>
+              <h3 className="text-xl font-bold text-paper mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.travel.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.travel.description}</p>
             </div>
           </div>
           {/* Crypto Wallet App (UIcryptowallet) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-iris/30/40 flex flex-col items-center text-center overflow-hidden">
-            <img src={UIcryptowallet} alt="Crypto Wallet App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIcryptowallet)} />
+            <img loading="lazy" decoding="async" src={UIcryptowallet} alt="Crypto Wallet App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIcryptowallet)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-paper mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.crypto.title}</h4>
+              <h3 className="text-xl font-bold text-paper mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.crypto.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.crypto.description}</p>
             </div>
           </div>
           {/* Smart Home Control App (UIsmarthome) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-white/10/40 flex flex-col items-center text-center overflow-hidden">
-            <img src={UIsmarthome} alt="Smart Home App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIsmarthome)} />
+            <img loading="lazy" decoding="async" src={UIsmarthome} alt="Smart Home App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIsmarthome)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-purple-300 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.smartHome.title}</h4>
+              <h3 className="text-xl font-bold text-purple-300 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.smartHome.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.smartHome.description}</p>
             </div>
           </div>
           {/* Dating App (UIDatingApp) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-pink-100/40 flex flex-col items-center text-center overflow-hidden">
-            <img src={UIDatingApp} alt="Dating App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIDatingApp)} />
+            <img loading="lazy" decoding="async" src={UIDatingApp} alt="Dating App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIDatingApp)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-pink-400 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.dating.title}</h4>
+              <h3 className="text-xl font-bold text-pink-400 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.dating.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.dating.description}</p>
             </div>
           </div>
           {/* Book Reading App (UIBookReadingApp) */}
           <div className="bg-white/[0.05] rounded-3xl shadow-xl border border-yellow-100/40 flex flex-col items-center text-center overflow-hidden">
-            <img src={UIBookReadingApp} alt="Book Reading App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIBookReadingApp)} />
+            <img loading="lazy" decoding="async" src={UIBookReadingApp} alt="Book Reading App" className="w-full h-auto sm:h-56 object-cover object-top cursor-pointer transition-transform duration-200 hover:scale-105" onClick={() => setModalImg(UIBookReadingApp)} />
             <div className="p-6 md:p-8 flex flex-col flex-1">
-              <h4 className="text-xl font-bold text-yellow-300 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.book.title}</h4>
+              <h3 className="text-xl font-bold text-yellow-300 mb-2">{t.services.pages.mobileAppDevelopment.uiSamples.apps.book.title}</h3>
               <p className="text-paper-dim mb-4 text-base leading-relaxed">{t.services.pages.mobileAppDevelopment.uiSamples.apps.book.description}</p>
             </div>
           </div>
@@ -667,7 +665,7 @@ export default function MobileAppDevelopmentPage() {
             exit={{ scale: 0.8, opacity: 0 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <img 
+            <img loading="lazy" decoding="async" 
               src={fullscreenImage} 
               alt={fullscreenAlt}
               className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"

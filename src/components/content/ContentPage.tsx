@@ -1,0 +1,134 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
+import { ArrowUpRight, Clock, ExternalLink } from 'lucide-react';
+import Seo from '../Seo';
+import { Rich, Sections, FaqList, RelatedCards } from './Rich';
+import type { ContentPage as Page } from '../../data/pages/types';
+import { contentPageJsonLd } from '../../data/pages/schema';
+
+// One chunk per page: a page's text is downloaded only when someone opens it
+const modules = import.meta.glob<{ default: Page }>('../../data/pages/content/*.ts');
+
+const formatDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${d}/${m}/${y}`;
+};
+
+const ContentPage: React.FC<{ file: string }> = ({ file }) => {
+  const [page, setPage] = useState<Page | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    setPage(null);
+    modules[`../../data/pages/content/${file}.ts`]?.().then((m) => alive && setPage(m.default));
+    return () => {
+      alive = false;
+    };
+  }, [file]);
+
+  if (!page) return <div className="min-h-screen bg-ink" aria-busy="true" />;
+
+  const authored = page.kind === 'guide' || page.kind === 'case';
+
+  return (
+    <article lang="el" className="surface-ink relative overflow-hidden">
+      <Seo title={page.title} description={page.description} path={page.path} />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(contentPageJsonLd(page))}</script>
+      </Helmet>
+
+      <div className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[34rem] opacity-[0.4]" aria-hidden="true" />
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem]"
+        aria-hidden="true"
+        style={{ background: 'radial-gradient(90% 70% at 10% 0%, rgba(110,86,248,0.22), transparent 65%)' }}
+      />
+
+      <header className="relative z-10 mx-auto max-w-5xl px-5 pb-10 pt-12 sm:px-8 md:pt-16">
+        <p className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-paper-muted">
+          <span className="h-px w-8 bg-[var(--line-strong)]" aria-hidden="true" />
+          {page.eyebrow}
+        </p>
+        <h1 className="display-hero mt-6 max-w-4xl text-[clamp(2.1rem,5.4vw,4rem)] text-paper">{page.h1}</h1>
+        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-paper-dim md:text-xl">
+          <Rich text={page.lead} />
+        </p>
+
+        {authored && (
+          <p className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-paper-muted">
+            <span>
+              Συντάκτης:{' '}
+              <Link to="/about" className="font-medium text-paper hover:text-iris-bright">
+                Θεοχάρης Σιώζος
+              </Link>
+              , ιδρυτής της DevTaskHub
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Ενημέρωση: <time dateTime={page.updated}>{formatDate(page.updated)}</time>
+            </span>
+            {page.minutes && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-4 w-4" aria-hidden="true" />
+                  {page.minutes} λεπτά ανάγνωση
+                </span>
+              </>
+            )}
+          </p>
+        )}
+
+        {page.links && page.links.length > 0 && (
+          <div className="mt-8 flex flex-wrap gap-3">
+            {page.links.map((l) => (
+              <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="btn-ghost group px-5 py-3 text-sm">
+                <span>{l.label}</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <div className="relative z-10 mx-auto grid max-w-5xl gap-12 px-5 pb-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
+        <div className="min-w-0 max-w-3xl">
+          <Sections sections={page.sections} />
+          <FaqList items={page.faq} />
+          <RelatedCards items={page.related} />
+
+          {page.cta && (
+            <section className="mt-14 rounded-3xl border border-iris/30 bg-[linear-gradient(135deg,rgba(110,86,248,0.16),rgba(52,228,234,0.05))] p-7 sm:p-10">
+              <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{page.cta.title}</h2>
+              <p className="mt-3 max-w-xl leading-relaxed text-paper-dim">
+                <Rich text={page.cta.text} />
+              </p>
+              <Link to="/contact" className="btn-accent group mt-7 px-7 py-4 text-base">
+                <span>{page.cta.button}</span>
+                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </section>
+          )}
+        </div>
+
+        {page.facts && page.facts.length > 0 && (
+          <aside className="order-first lg:order-none" aria-label="Βασικά στοιχεία">
+            <dl className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 lg:sticky lg:top-28">
+              {page.facts.map((f) => (
+                <div key={f.k} className="border-b border-[var(--line)] py-3 first:pt-0 last:border-0 last:pb-0">
+                  <dt className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">{f.k}</dt>
+                  <dd className="mt-1 text-sm leading-relaxed text-paper">
+                    <Rich text={f.v} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
+        )}
+      </div>
+    </article>
+  );
+};
+
+export default ContentPage;

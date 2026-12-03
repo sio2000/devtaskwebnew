@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 
 const CHAT_SRC = 'https://app.fastbots.ai/embed/cmi3aucsu01jhqn1oj37op5mz';
 
@@ -13,8 +12,7 @@ const CHAT_SRC = 'https://app.fastbots.ai/embed/cmi3aucsu01jhqn1oj37op5mz';
  * Opens on click or on a global `open-chat` event (used by the on-page chat CTA section).
  */
 const FloatingChat: React.FC = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
 

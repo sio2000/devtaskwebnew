@@ -1,28 +1,31 @@
-import React, { lazy, Suspense } from 'react';
+import React, { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
-import { translations } from './data/translations';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import Services from './components/Services';
-import About from './components/About';
-import Portfolio from './components/Portfolio';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import Breadcrumbs from './components/Breadcrumbs';
-import HomeShowcaseSection from './components/HomeShowcaseSection';
-import FAQ from './components/FAQ';
-import FloatingChat from './components/FloatingChat';
-import LoadingScreen from './components/LoadingScreen';
 import Analytics from './components/Analytics';
 import ScrollProgress from './components/ScrollProgress';
 import Grain from './components/ui/Grain';
+import LazyMount from './components/ui/LazyMount';
 import Seo from './components/Seo';
 import NotFound from './components/NotFound';
 import { ServiceSchema, FAQSchema } from './components/SchemaMarkup';
+import { contentRoutes } from './data/pages';
+import { scrollToId } from './utils/scrollToId';
 
-// Lazy load service pages for better performance
+// Everything below the hero is its own chunk: the first paint only needs the header and the
+// hero, and each section mounts in its own task instead of one long main-thread block.
+const HomeShowcaseSection = lazy(() => import('./components/HomeShowcaseSection'));
+const Services = lazy(() => import('./components/Services'));
+const Portfolio = lazy(() => import('./components/Portfolio'));
+const About = lazy(() => import('./components/About'));
+const FAQ = lazy(() => import('./components/FAQ'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
+const FloatingChat = lazy(() => import('./components/FloatingChat'));
+
 const WebDevelopmentPage = lazy(() => import('./components/WebDevelopmentPage'));
 const MobileAppDevelopmentPage = lazy(() => import('./components/MobileAppDevelopmentPage'));
 const ChatbotsAIAgentsPage = lazy(() => import('./components/ChatbotsAIAgentsPage'));
@@ -34,11 +37,13 @@ const EcommerceDevelopmentPage = lazy(() => import('./components/EcommerceDevelo
 const GameDevelopmentPage = lazy(() => import('./components/GameDevelopmentPage'));
 const VideoAnimationProductionPage = lazy(() => import('./components/VideoAnimationProductionPage'));
 const DatabaseCloudInfrastructurePage = lazy(() => import('./components/DatabaseCloudInfrastructurePage'));
+const ServiceGuideSection = lazy(() => import('./components/content/ServiceGuideSection'));
+const ContentPage = lazy(() => import('./components/content/ContentPage'));
 const TermsAndConditions = lazy(() => import('./components/TermsAndConditions'));
 const AdminPanel = lazy(() => import('./components/AdminPanel'));
 
-// Service routes: slug, key into translations.meta, schema.org serviceType, page component.
-// Keep in sync with scripts/prerender-meta.mjs and public/sitemap.xml.
+// Service routes: slug, key into the copy's meta, schema.org serviceType, page component.
+// Keep in sync with scripts/prerender-meta.mjs (it writes the static page and the sitemap).
 const serviceRoutes = [
   { slug: 'web-development', meta: 'webDevelopment', serviceType: 'Web Development', Page: WebDevelopmentPage },
   { slug: 'mobile-app-development', meta: 'mobileAppDevelopment', serviceType: 'Mobile App Development', Page: MobileAppDevelopmentPage },
@@ -53,58 +58,63 @@ const serviceRoutes = [
   { slug: 'game-development', meta: 'gameDevelopment', serviceType: 'Game Development', Page: GameDevelopmentPage },
 ] as const;
 
-// Loading component for lazy loaded pages
-const PageLoader = () => (
-  <div className="min-h-screen flex items-center justify-center bg-ink">
-    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-iris"></div>
-  </div>
-);
+const PageLoader = () => <div className="min-h-screen bg-ink" aria-busy="true" />;
+/** Holds the space of a home section until its chunk arrives (below the fold, so no visible shift) */
+const SectionSlot = () => <div className="min-h-[70vh] bg-ink" aria-hidden="true" />;
 
-// Hides marketing chrome (header/footer/chat/splash) on the standalone /admin area
+// Hides marketing chrome (header/footer/chat) on the standalone /admin area
 const ChromeOnly: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
   return pathname.startsWith('/admin') ? null : <>{children}</>;
 };
 
+/** Scrolls to #section after navigation (the section may still be loading). */
+const HashScroll = () => {
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (hash.length > 1) scrollToId(decodeURIComponent(hash.slice(1)));
+  }, [pathname, hash]);
+  return null;
+};
+
 function AppContent() {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   return (
     <Router>
-        <ChromeOnly><LoadingScreen /></ChromeOnly>
-        <ChromeOnly><ScrollProgress /></ChromeOnly>
-        <ChromeOnly><Grain /></ChromeOnly>
-        <ScrollToTop />
-        <Analytics />
+      <ChromeOnly><ScrollProgress /></ChromeOnly>
+      <ChromeOnly><Grain /></ChromeOnly>
+      <ScrollToTop />
+      <HashScroll />
+      <Analytics />
       <div className="min-h-screen bg-ink">
         <ChromeOnly><Header /></ChromeOnly>
         <ChromeOnly><Breadcrumbs /></ChromeOnly>
-      <main>
+        <main>
           <Routes>
             <Route path="/" element={
               <>
                 <Seo title={t.meta.home.title} description={t.meta.home.description} path="/" />
                 <FAQSchema items={t.faq.items} />
                 <Hero />
-                <HomeShowcaseSection />
-                <Services />
-                <Portfolio />
-                <About />
-                <FAQ />
-                <Contact />
+                <Suspense fallback={<SectionSlot />}><HomeShowcaseSection /></Suspense>
+                <Suspense fallback={<SectionSlot />}><Services /></Suspense>
+                <Suspense fallback={<SectionSlot />}><Portfolio /></Suspense>
+                <Suspense fallback={<SectionSlot />}><About /></Suspense>
+                <Suspense fallback={<SectionSlot />}><FAQ /></Suspense>
+                <Suspense fallback={<SectionSlot />}><Contact /></Suspense>
               </>
             } />
             <Route path="/services" element={
-              <>
+              <Suspense fallback={<PageLoader />}>
                 <Seo title={t.meta.services.title} description={t.meta.services.description} path="/services" />
                 <Services standalone />
-              </>
+              </Suspense>
             } />
             <Route path="/portfolio" element={
-              <>
+              <Suspense fallback={<PageLoader />}>
                 <Seo title={t.meta.portfolio.title} description={t.meta.portfolio.description} path="/portfolio" />
                 <Portfolio standalone />
-              </>
+              </Suspense>
             } />
             {serviceRoutes.map(({ slug, meta, serviceType, Page }) => (
               <Route key={slug} path={`/services/${slug}`} element={
@@ -112,15 +122,23 @@ function AppContent() {
                   <Seo title={t.meta[meta].title} description={t.meta[meta].description} path={`/services/${slug}`} />
                   <ServiceSchema path={`/services/${slug}`} name={t.footer.services[meta]} description={t.meta[meta].description} serviceType={serviceType} />
                   <Page />
+                  <LazyMount><ServiceGuideSection slug={slug} /></LazyMount>
+                </Suspense>
+              } />
+            ))}
+            {contentRoutes.map(({ path, file }) => (
+              <Route key={path} path={path} element={
+                <Suspense fallback={<PageLoader />}>
+                  <ContentPage file={file} />
                 </Suspense>
               } />
             ))}
             {['/contact', '/contactme'].map((path) => (
               <Route key={path} path={path} element={
-                <>
+                <Suspense fallback={<PageLoader />}>
                   <Seo title={t.meta.contact.title} description={t.meta.contact.description} path="/contact" />
                   <Contact standalone />
-                </>
+                </Suspense>
               } />
             ))}
             <Route path="/admin" element={
@@ -137,10 +155,10 @@ function AppContent() {
             } />
             <Route path="*" element={<NotFound />} />
           </Routes>
-      </main>
-      <ChromeOnly><Footer /></ChromeOnly>
-      <ChromeOnly><FloatingChat /></ChromeOnly>
-    </div>
+        </main>
+        <ChromeOnly><LazyMount minHeight="30rem"><Suspense fallback={null}><Footer /></Suspense></LazyMount></ChromeOnly>
+        <ChromeOnly><Suspense fallback={null}><FloatingChat /></Suspense></ChromeOnly>
+      </div>
     </Router>
   );
 }

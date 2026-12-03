@@ -37,6 +37,7 @@ export const serviceJsonLd = ({ path, name, description, serviceType }: ServiceI
 export const breadcrumbJsonLd = (items: Array<{ name: string; url: string }>) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
+  '@id': `${items[items.length - 1].url}#breadcrumb`,
   itemListElement: items.map((item, index) => ({
     '@type': 'ListItem',
     position: index + 1,

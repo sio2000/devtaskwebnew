@@ -2,7 +2,6 @@ import React, { useRef } from 'react';
 import { motion, useInView, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, MessageSquare, PenTool, Code2, Rocket, type LucideIcon } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import Reveal from './ui/Reveal';
 import SectionHeading from './ui/SectionHeading';
 import MagneticButton from './ui/MagneticButton';
@@ -41,8 +40,7 @@ const ProcessStep: React.FC<{ step: Step; index: number; Icon: LucideIcon }> = (
 };
 
 const HomeShowcaseSection: React.FC = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { t } = useLanguage();
   const listRef = useRef<HTMLOListElement>(null);
 
   // The connector line fills as the list scrolls through the viewport

@@ -1,22 +1,14 @@
 import { memo } from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
-import { useNavigate, Link } from 'react-router-dom';
-import { FaInstagram, FaFacebook, FaTiktok, FaYoutube } from 'react-icons/fa';
-import logo from '../assets/logo.png';
+import { Link } from 'react-router-dom';
+import { FaInstagram, FaFacebook, FaTiktok, FaYoutube, FaLinkedin, FaGoogle } from 'react-icons/fa';
+import logo from '../assets/logo.webp';
 import Marquee from './ui/Marquee';
 
 const Footer = memo(() => {
-  const { language } = useLanguage();
-  const t = translations[language];
-  const navigate = useNavigate();
-
+  const { language, t } = useLanguage();
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-  const goContact = () => {
-    if (window.location.pathname === '/') document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-    else navigate('/');
-  };
 
   const servicesList = [
     { label: t.footer.services.webDevelopment, slug: 'web-development' },
@@ -24,7 +16,20 @@ const Footer = memo(() => {
     { label: t.footer.services.ecommerceDevelopment, slug: 'ecommerce-development' },
     { label: t.footer.services.chatbotsAIAgents, slug: 'chatbots-ai-agents' },
     { label: t.footer.services.aiIntegrationApplications, slug: 'ai-integration-applications' },
+    { label: t.footer.services.seoWebsiteOptimization, slug: 'seo-website-optimization' },
+    { label: language === 'el' ? 'Ανάπτυξη SaaS' : 'SaaS development', slug: 'saas-development' },
   ];
+
+  // Company pages: in Greek only for now, labels follow the visitor's language
+  const companyLinks = [
+    { to: '/about', label: t.nav.about },
+    { to: '/portfolio', label: t.nav.portfolio },
+    { to: '/odigoi', label: t.nav.guides },
+    { to: '/kataskevi-istoselidon-thessaloniki', label: language === 'el' ? 'Ιστοσελίδες Θεσσαλονίκη' : language === 'fr' ? 'Sites web à Thessalonique' : 'Websites in Thessaloniki' },
+    { to: '/terms', label: t.footer.terms },
+  ];
+  const companyTitle = language === 'el' ? 'Εταιρεία' : language === 'fr' ? 'Entreprise' : 'Company';
+  const hours = language === 'el' ? 'Δευτέρα έως Κυριακή, 09:00 έως 21:00' : language === 'fr' ? 'Du lundi au dimanche, 9h à 21h' : 'Monday to Sunday, 09:00 to 21:00';
 
   const socials = [
     // brand tiles: same as the contact section
@@ -32,6 +37,8 @@ const Footer = memo(() => {
     { Icon: FaInstagram, label: t.footer.social.instagram, href: 'https://www.instagram.com/devtaskhub/', tile: 'bg-[linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)] text-white' },
     { Icon: FaTiktok, label: t.footer.social.tiktok, href: 'https://www.tiktok.com/@devtaskhub', tile: 'bg-white text-black' },
     { Icon: FaYoutube, label: 'YouTube', href: 'https://www.youtube.com/@Devtaskhub', tile: 'bg-[#FF0000] text-white' },
+    { Icon: FaLinkedin, label: 'LinkedIn', href: 'https://www.linkedin.com/company/devtaskhub/', tile: 'bg-[#0A66C2] text-white' },
+    { Icon: FaGoogle, label: 'Google', href: 'https://www.google.com/maps?cid=11768498020634389953', tile: 'bg-white text-[#4285F4]' },
   ];
 
   const ctaWord = language === 'el' ? 'ΕΧΕΙΣ ΙΔΕΑ; ΑΣ ΤΗΝ ΥΛΟΠΟΙΗΣΟΥΜΕ' : language === 'fr' ? 'UNE IDÉE ? CONSTRUISONS-LA' : "GOT AN IDEA? LET'S BUILD IT";
@@ -39,7 +46,9 @@ const Footer = memo(() => {
   return (
     <footer className="surface-ink relative overflow-hidden border-t border-[var(--line)]">
       {/* Big CTA marquee */}
-      <button onClick={goContact} className="group block w-full border-b border-[var(--line)] py-8" aria-label={ctaWord}>
+      <Link to="/contact" className="group block w-full border-b border-[var(--line)] py-8">
+        <span className="sr-only">{ctaWord}</span>
+        <div aria-hidden="true">
         <Marquee duration={26} pauseOnHover={false}>
           {Array.from({ length: 4 }).map((_, i) => (
             <span key={i} className="flex items-center whitespace-nowrap">
@@ -48,10 +57,11 @@ const Footer = memo(() => {
             </span>
           ))}
         </Marquee>
-      </button>
+        </div>
+      </Link>
 
       <div className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div>
             <div className="mb-5 flex items-center gap-3">
@@ -61,7 +71,7 @@ const Footer = memo(() => {
               <span className="font-display text-2xl font-bold text-paper">DevTaskHub</span>
             </div>
             <p className="max-w-xs leading-relaxed text-paper-dim">{t.footer.description}</p>
-            <div className="mt-6 flex gap-3">
+            <div className="mt-6 flex flex-wrap gap-3">
               {socials.map(({ Icon, label, href, tile }) => (
                 <a
                   key={label}
@@ -79,7 +89,7 @@ const Footer = memo(() => {
 
           {/* Services */}
           <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.nav.services}</h4>
+            <h2 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.nav.services}</h2>
             <ul className="space-y-3">
               {servicesList.map((service) => (
                 <li key={service.slug}>
@@ -88,26 +98,32 @@ const Footer = memo(() => {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link to="/portfolio" className="link-underline text-paper-dim transition-colors hover:text-paper">
-                  Portfolio
-                </Link>
-              </li>
-              <li className="pt-2">
-                <button onClick={() => navigate('/terms')} className="link-underline text-paper-muted transition-colors hover:text-paper">
-                  {t.footer.terms}
-                </button>
-              </li>
+            </ul>
+          </div>
+
+          {/* Company */}
+          <div>
+            <h2 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{companyTitle}</h2>
+            <ul className="space-y-3">
+              {companyLinks.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="link-underline text-paper-dim transition-colors hover:text-paper">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.nav.contact}</h4>
+            <h2 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.nav.contact}</h2>
             <div className="space-y-3 text-paper-dim">
               <p>{t.footer.location}</p>
               <a href="tel:+306971982563" className="link-underline block transition-colors hover:text-paper">{t.contact.info.phone}</a>
               <a href="mailto:info@devtaskhub.com" className="link-underline block transition-colors hover:text-paper">{t.contact.info.email}</a>
+              <p className="text-sm text-paper-muted">{hours}</p>
+              <Link to="/contact" className="link-underline block text-paper transition-colors hover:text-iris-bright">{t.nav.contact}</Link>
             </div>
           </div>
         </div>

@@ -1,10 +1,9 @@
 import React from 'react';
 import { servicesData } from '../services/servicesData';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import {
-  FaGlobe, FaMobileAlt, FaRobot, FaUsers, FaVideo, FaSearch, FaPalette, FaDatabase, FaBrain, FaShoppingCart, FaGamepad,
+  FaGlobe, FaMobileAlt, FaRobot, FaUsers, FaVideo, FaSearch, FaPalette, FaDatabase, FaBrain, FaShoppingCart, FaGamepad, FaLayerGroup,
 } from 'react-icons/fa';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './ui/Reveal';
@@ -23,6 +22,7 @@ const iconMap: Record<string, React.ElementType> = {
   'ai-integration-applications': FaBrain,
   'ecommerce-development': FaShoppingCart,
   'game-development': FaGamepad,
+  'saas-development': FaLayerGroup,
 };
 
 type ServicesProps = {
@@ -31,8 +31,9 @@ type ServicesProps = {
 };
 
 const Services: React.FC<ServicesProps> = ({ standalone = false }) => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  // on /services the h1 is the page title, so service names are the next level down
+  const CardTitle = standalone ? 'h2' : 'h3';
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
 
   const hiddenOnHome = new Set([
@@ -107,9 +108,9 @@ const Services: React.FC<ServicesProps> = ({ standalone = false }) => {
                       </span>
                       <span className="eyebrow-num text-paper-muted">{String(i + 1).padStart(2, '0')}</span>
                     </div>
-                    <h3 className="font-display text-2xl font-semibold leading-tight text-paper">
+                    <CardTitle className="font-display text-2xl font-semibold leading-tight text-paper">
                       {service.title[language]}
-                    </h3>
+                    </CardTitle>
                     <p className="mt-3 flex-1 text-[15px] leading-relaxed text-paper-dim">
                       {service.shortDescription[language]}
                     </p>

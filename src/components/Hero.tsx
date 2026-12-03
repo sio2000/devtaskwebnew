@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ArrowUpRight, Phone } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { useIsMobile } from '../hooks/useIsMobile';
 import WordReveal from './ui/WordReveal';
 import Marquee from './ui/Marquee';
@@ -13,11 +12,13 @@ import HeroVisual, { type HeroFocus } from './ui/HeroVisual';
 const SLIDE_INTERVAL = 6500;
 
 const Hero: React.FC = () => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const isMobile = useIsMobile();
   const isCompact = useIsMobile(1024);
   const [current, setCurrent] = useState(0);
+  // The first slide paints at once (it is the LCP element); only later slides animate in
+  const [rotated, setRotated] = useState(false);
+  useEffect(() => { if (current !== 0) setRotated(true); }, [current]);
   const raw = t.hero.slides;
 
   // CTA tied to each slide's identity (by original index): 0=websites, 1=mobile, 2=team
@@ -80,7 +81,7 @@ const Hero: React.FC = () => {
         <div>
         {/* Headline: rotates per slide */}
         <div className="min-h-[13.5rem] max-w-5xl sm:min-h-[14.5rem] lg:min-h-[17rem]">
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.h1
               key={current}
               className="display-hero text-paper text-[clamp(1.75rem,8.6vw,2.2rem)] min-[490px]:text-[clamp(2.2rem,7.2vw,6rem)] lg:text-[clamp(3rem,4.7vw,4.9rem)]"
@@ -88,11 +89,11 @@ const Hero: React.FC = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.25 } }}
             >
-              <WordReveal text={slides[current].title} triggerKey={current} />
+              <WordReveal text={slides[current].title} triggerKey={current} animate={rotated || current !== 0} />
             </motion.h1>
           </AnimatePresence>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence mode="wait" initial={false}>
             <motion.p
               key={`sub-${current}`}
               className="mt-7 max-w-2xl text-lg leading-relaxed text-paper-dim sm:text-xl"

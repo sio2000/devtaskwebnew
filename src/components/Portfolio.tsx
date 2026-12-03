@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { translations } from '../data/translations';
 import { siteProjects } from '../data/work';
 import Reveal from './ui/Reveal';
 import TiltCard from './ui/TiltCard';
@@ -16,18 +16,51 @@ type PortfolioProps = {
 };
 
 const copy = {
-  el: { kicker: 'ζωντανά έργα', apps: 'Εφαρμογές Κινητών', more: 'Δες όλα τα έργα' },
-  en: { kicker: 'live projects', apps: 'Mobile Apps', more: 'See all projects' },
-  fr: { kicker: 'projets en ligne', apps: 'Applications Mobiles', more: 'Voir tous les projets' },
+  el: { kicker: 'ζωντανά έργα', apps: 'Εφαρμογές Κινητών', more: 'Δες όλα τα έργα', cases: 'Πώς φτιάχτηκαν', casesTitle: 'Έργα αναλυτικά' },
+  en: { kicker: 'live projects', apps: 'Mobile Apps', more: 'See all projects', cases: 'Case studies', casesTitle: 'Projects in detail' },
+  fr: { kicker: 'projets en ligne', apps: 'Applications Mobiles', more: 'Voir tous les projets', cases: 'Études de cas', casesTitle: 'Projets en détail' },
 } as const;
 
+// Case study pages (src/data/pages/content/case-*.ts), written in Greek
+const caseStudies = [
+  { to: '/portfolio/hournook', name: 'Hournook', desc: 'SaaS πλατφόρμα online ραντεβού σε 15 γλώσσες' },
+  { to: '/portfolio/lifemuseum', name: 'LifeMuseum', desc: 'Εφαρμογή iOS και Android που λειτουργεί και offline' },
+  { to: '/portfolio/t-parking', name: 'T-Parking', desc: 'Θέσεις στάθμευσης σε πραγματικό χρόνο' },
+  { to: '/portfolio/getfit-skg', name: 'GetFit SKG', desc: 'Εφαρμογή γυμναστηρίου στη Θεσσαλονίκη' },
+  { to: '/portfolio/leonidion-houses', name: 'Leonidion Houses', desc: 'Απευθείας κρατήσεις για 6 καταλύματα' },
+  { to: '/portfolio/lumora', name: 'Lumora Predictions', desc: 'Web εφαρμογή με λογαριασμούς και πληρωμές' },
+];
+
 const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
-  const { language } = useLanguage();
-  const t = translations[language];
+  const { language, t } = useLanguage();
   const c = copy[language];
   const [expanded, setExpanded] = useState(standalone);
 
   const visible = expanded ? siteProjects : siteProjects.slice(0, INITIAL_COUNT);
+  // on /portfolio the h1 is the page title, so the project names are the next level down
+  const CardTitle = standalone ? 'h2' : 'h3';
+
+  const caseBlock = (
+    <div className={standalone ? 'mb-16 md:mb-24' : 'mx-auto mt-16 max-w-7xl px-5 sm:px-8 md:mt-24'}>
+      <SectionHeading index="05" label={c.cases} title={c.casesTitle} align="center" className="mb-8 md:mb-12" titleClassName="!text-[clamp(1.8rem,4vw,3rem)]" />
+      <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {caseStudies.map((cs) => (
+          <li key={cs.to}>
+            <Link
+              to={cs.to}
+              className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 transition-colors hover:border-iris/50 hover:bg-white/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-iris"
+            >
+              <span>
+                <span className="block font-display text-lg font-semibold text-paper">{cs.name}</span>
+                <span className="mt-1 block text-sm leading-relaxed text-paper-dim">{cs.desc}</span>
+              </span>
+              <ArrowUpRight aria-hidden="true" className="mt-1 h-5 w-5 flex-shrink-0 text-paper-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-iris-bright" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 
   return (
     <section id="portfolio" className={`surface-ink relative overflow-hidden pb-16 md:pb-32 ${standalone ? 'pt-16' : 'pt-24 md:pt-32'}`}>
@@ -44,6 +77,9 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
         <Reveal className="mb-14 text-center">
           <p className="mx-auto max-w-2xl text-lg text-paper-dim">{t.portfolio.subtitle}</p>
         </Reveal>
+
+        {/* on /portfolio the case studies open the page: text first, screenshots below */}
+        {standalone && caseBlock}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map(({ key, image, tags, title, kind, description, url }, i) => (
@@ -72,7 +108,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs font-medium uppercase tracking-[0.18em] text-paper-muted">{kind[language]}</p>
-                    <h3 className="mt-2 font-display text-xl font-semibold text-paper transition-colors group-hover:text-iris-bright">{title[language]}</h3>
+                    <CardTitle className="mt-2 font-display text-xl font-semibold text-paper transition-colors group-hover:text-iris-bright">{title[language]}</CardTitle>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-paper-dim">{description[language]}</p>
                     <div className="mt-5 flex items-center justify-between gap-3">
                       <div className="flex flex-wrap gap-2">
@@ -107,6 +143,8 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
         <SectionHeading index="04" label={c.apps} title={t.portfolio.appShowcase.title} align="center" className="mb-8 md:mb-14" />
         <AppShowcases compact={!standalone} />
       </div>
+
+      {!standalone && caseBlock}
     </section>
   );
 };

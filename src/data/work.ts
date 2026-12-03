@@ -16,6 +16,9 @@ import jewelsImg from '../assets/work/jewels.webp';
 import bagImg from '../assets/work/bag.webp';
 import cryptoImg from '../assets/work/crypto.webp';
 import wellbeingImg from '../assets/work/wellbeing.webp';
+import mariaSoniImg from '../assets/work/mariasoni.webp';
+import betweenMindsImg from '../assets/work/betweenminds.webp';
+import elataImg from '../assets/work/elata.webp';
 
 import lmIcon from '../assets/work/lm-icon.png';
 import lmHome from '../assets/work/lm-home.webp';
@@ -24,7 +27,7 @@ import lmExhibit from '../assets/work/lm-exhibit.webp';
 import lmJourney from '../assets/work/lm-journey.webp';
 import lmStats from '../assets/work/lm-stats.webp';
 
-import tparkingLogo from '../assets/tparkinglogo.png';
+import tparkingLogo from '../assets/tparkinglogo.webp';
 import tparkingMap from '../assets/work/tparkingmap.webp';
 import tparkingNavigation from '../assets/work/tparkingnavigation.webp';
 import tparkingAwards from '../assets/work/tparkingawards.webp';
@@ -195,6 +198,48 @@ export const siteProjects: SiteProject[] = [
     tags: ['Landing', 'Maps'],
     url: 'https://t-parking.com/',
     image: tparkingSiteImg,
+  },
+  {
+    key: 'mariaSoni',
+    title: { el: 'Μαρία Σώνη, Ψυχολόγος', en: 'Maria Soni, Psychologist', fr: 'Maria Soni, Psychologue' },
+    kind: { el: 'Ιστοσελίδα ψυχολόγου', en: 'Psychologist website', fr: 'Site de psychologue' },
+    description: {
+      el: 'Ψυχολόγος στη Θεσσαλονίκη και online. Θεραπείες, συνεδρίες, ερωτήσεις και κλείσιμο ραντεβού, στα ελληνικά και στα αγγλικά.',
+      en: 'Psychologist in Thessaloniki and online. Therapies, sessions, FAQ and appointment booking, in Greek and English.',
+      fr: 'Psychologue à Thessalonique et en ligne. Thérapies, séances, FAQ et prise de rendez-vous, en grec et en anglais.',
+    },
+    tags: ['React', 'Tailwind', 'SEO'],
+    url: 'https://mariasoni.com/',
+    image: mariaSoniImg,
+    isNew: true,
+  },
+  {
+    key: 'betweenMinds',
+    title: { el: 'BETWEENMINDS, Πάολα Ισμαΐλι', en: 'BETWEENMINDS, Paola Ismaili', fr: 'BETWEENMINDS, Paola Ismaili' },
+    kind: { el: 'Ιστοσελίδα ψυχοθεραπεύτριας', en: 'Psychotherapist website', fr: 'Site de psychothérapeute' },
+    description: {
+      el: 'Ψυχολόγος και ψυχοθεραπεύτρια με συστημική προσέγγιση στη Θεσσαλονίκη. Υπηρεσίες, ομάδες, podcast, βιβλίο και ραντεβού, σε δύο γλώσσες.',
+      en: 'Psychologist and systemic psychotherapist in Thessaloniki. Services, groups, podcast, book and booking, in two languages.',
+      fr: 'Psychologue et psychothérapeute systémique à Thessalonique. Services, groupes, podcast, livre et rendez-vous, en deux langues.',
+    },
+    tags: ['React', 'i18n', 'SEO'],
+    url: 'https://ismailipaola.com/',
+    image: betweenMindsImg,
+    isNew: true,
+  },
+  {
+    key: 'elata',
+    title: { el: 'Έλατα Γλυφάδας', en: 'Glyfada Christmas Trees', fr: 'Sapins de Glyfada' },
+    kind: { el: 'Τοπική επιχείρηση', en: 'Local business', fr: 'Commerce local' },
+    description: {
+      el: 'Φυσικά χριστουγεννιάτικα έλατα στη Γλυφάδα, με παράδοση σε όλη την Αθήνα. Στημένη για τοπική αναζήτηση, σε ελληνικά και αγγλικά.',
+      en: 'Natural Christmas trees in Glyfada, with delivery across Athens. Built for local search, in Greek and English.',
+      fr: 'Sapins de Noël naturels à Glyfada, livrés dans tout Athènes. Conçu pour la recherche locale, en grec et en anglais.',
+    },
+    tags: ['Local SEO', 'i18n', 'Landing'],
+    url: 'https://fysikoelatoglyfadas.com/',
+    image: elataImg,
+    isNew: true,
   },
   {
     key: 'wellness',
