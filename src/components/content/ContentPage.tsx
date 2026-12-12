@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Clock, ExternalLink } from 'lucide-react';
 import Seo from '../Seo';
-import { Rich, Sections, FaqList, RelatedCards } from './Rich';
+import { Rich, Sections, FaqList, RelatedCards, sectionId } from './Rich';
 import type { ContentPage as Page } from '../../data/pages/types';
 import { contentPageJsonLd } from '../../data/pages/schema';
 
@@ -13,6 +13,44 @@ const modules = import.meta.glob<{ default: Page }>('../../data/pages/content/*.
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${d}/${m}/${y}`;
+};
+
+/** "On this page": jump links to the h2 sections, the one being read is highlighted. Desktop only. */
+const Toc: React.FC<{ sections: Page['sections'] }> = ({ sections }) => {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const els = sections.map((s, i) => document.getElementById(sectionId(s, i))).filter((e): e is HTMLElement => !!e);
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActive(els.indexOf(hit.target as HTMLElement));
+      },
+      { rootMargin: '-20% 0px -65% 0px' },
+    );
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, [sections]);
+
+  return (
+    <nav aria-label="Σε αυτή τη σελίδα" className="hidden rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 lg:block">
+      <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">Σε αυτή τη σελίδα</p>
+      <ol className="mt-3 space-y-0.5 border-l border-[var(--line)]">
+        {sections.map((s, i) => (
+          <li key={s.h2}>
+            <a
+              href={`#${sectionId(s, i)}`}
+              aria-current={i === active ? 'location' : undefined}
+              className={`-ml-px block border-l py-1.5 pl-3 text-sm leading-snug transition-colors duration-300 ${
+                i === active ? 'border-iris-bright text-paper' : 'border-transparent text-paper-muted hover:text-paper'
+              }`}
+            >
+              {s.h2}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
 };
 
 const ContentPage: React.FC<{ file: string }> = ({ file }) => {
@@ -99,7 +137,8 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
           <RelatedCards items={page.related} />
 
           {page.cta && (
-            <section className="mt-14 rounded-3xl border border-iris/30 bg-[linear-gradient(135deg,rgba(110,86,248,0.16),rgba(52,228,234,0.05))] p-7 sm:p-10">
+            <section className="mt-14 relative isolate overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-ink-800 p-7 sm:p-10">
+              <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-iris/25 blur-[90px]" aria-hidden="true" />
               <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{page.cta.title}</h2>
               <p className="mt-3 max-w-xl leading-relaxed text-paper-dim">
                 <Rich text={page.cta.text} />
@@ -112,9 +151,12 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
           )}
         </div>
 
-        {page.facts && page.facts.length > 0 && (
+        {((page.facts && page.facts.length > 0) || page.sections.length >= 3) && (
           <aside className="order-first lg:order-none" aria-label="Βασικά στοιχεία">
-            <dl className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 lg:sticky lg:top-28">
+            <div className="space-y-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]">
+            {page.sections.length >= 3 && <Toc sections={page.sections} />}
+            {page.facts && page.facts.length > 0 && (
+            <dl className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5">
               {page.facts.map((f) => (
                 <div key={f.k} className="border-b border-[var(--line)] py-3 first:pt-0 last:border-0 last:pb-0">
                   <dt className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">{f.k}</dt>
@@ -124,6 +166,8 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
                 </div>
               ))}
             </dl>
+            )}
+            </div>
           </aside>
         )}
       </div>

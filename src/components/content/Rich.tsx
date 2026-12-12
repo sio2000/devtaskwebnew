@@ -92,10 +92,13 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
   );
 };
 
+/** Anchor of a section: its own id, else its position (used by the table of contents). */
+export const sectionId = (s: Section, i: number) => s.id ?? `s-${i + 1}`;
+
 export const Sections: React.FC<{ sections: Section[] }> = ({ sections }) => (
   <>
-    {sections.map((s) => (
-      <section key={s.h2} id={s.id} className="scroll-mt-28 pt-12 first:pt-0">
+    {sections.map((s, i) => (
+      <section key={s.h2} id={sectionId(s, i)} className="scroll-mt-28 pt-12 first:pt-0">
         <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{s.h2}</h2>
         {s.blocks.map((b, i) => (
           <BlockView key={i} block={b} />

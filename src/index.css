@@ -613,7 +613,12 @@ header, nav {
 @media (prefers-reduced-motion: reduce) {
   .grain-overlay { display: none; }
   .hero-drift, .step-ring { animation: none !important; }
-  .marquee-track { animation: none !important; }
+  /* Marquees keep moving, only slower: many phones report reduced motion in battery saver,
+     and a frozen band reads as broken. Beats the global 0.01ms rule above (class > *). */
+  .marquee-track {
+    animation-duration: calc(var(--marquee-duration, 40s) * 1.6) !important;
+    animation-iteration-count: infinite !important;
+  }
   .aurora-blob { animation: none !important; }
   .cursor-dot, .cursor-ring { display: none; }
 }

@@ -181,7 +181,7 @@ const homeBody = [
 const SKIP = new Set(['hero', 'buttons', 'stats', 'caseStudies', 'technologies', 'tools', 'samples', 'portfolio', 'uiSamples', 'logoTransformations', 'finalCta']);
 const itemText = (it) => (typeof it === 'string'
   ? esc(it)
-  : [it.title && `<strong>${esc(it.title)}</strong>`, esc(it.desc ?? it.description ?? it.text ?? '')].filter(Boolean).join(': '));
+  : [(it.title ?? it.step) && `<strong>${esc(it.title ?? it.step)}</strong>`, esc(it.desc ?? it.description ?? it.text ?? '')].filter(Boolean).join(': '));
 
 function serviceBody(key, component) {
   const src = readFileSync(resolve(root, `src/components/${component}.tsx`), 'utf8');
