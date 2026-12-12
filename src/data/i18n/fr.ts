@@ -82,49 +82,49 @@ export const fr: Translation = {
     pages: {
       webDevelopment: {
         hero: {
-          title: 'Création de Sites Web à Thessalonique',
-          subtitle: 'Élevez votre entreprise avec un site web qui se distingue par sa rapidité, son esthétique et son efficacité. Nous créons des expériences web premium qui transforment les visiteurs en clients.'
+          title: 'Création de sites web à Thessalonique',
+          subtitle: 'Des sites web rapides, pensés d\'abord pour le mobile et prêts pour Google, pour les entreprises de Thessalonique et de toute la Grèce. Vous voyez le design avant que le code soit écrit, et le devis est gratuit.'
         },
         buttons: {
-          startProject: 'Démarrer Votre Projet',
-          viewSamples: 'Voir les Échantillons'
+          startProject: 'Demander un devis gratuit',
+          viewSamples: 'Voir des exemples de projets'
         },
         whyUs: {
-          title: 'Pourquoi Nous Choisir?',
-          description: 'Nous nous spécialisons dans la création de sites web modernes, rapides et efficaces qui s\'adaptent parfaitement à vos besoins.',
+          title: 'Pourquoi nous choisir ?',
+          description: 'Nous créons des sites web rapides et modernes, construits autour de ce dont votre entreprise a besoin.',
           support: 'support direct',
           transparency: 'transparence',
-          quality: 'qualité supérieure',
+          quality: 'un travail soigné',
           fromTo: 'Du premier brief à la livraison finale, nous offrons'
         },
         features: {
-          title: 'Caractéristiques et Avantages',
+          title: 'Ce que vous obtenez',
           items: [
             {
-              title: 'Design Impressionnant',
-              desc: 'Les premières impressions comptent. Obtenez un site web qui attire et se distingue.'
+              title: 'Un design fait pour vous',
+              desc: 'La première impression compte. Nous concevons chaque page pour votre public et votre marque.'
             },
             {
-              title: 'Expérience Mobile-First',
-              desc: 'Performance absolue et beauté sur chaque appareil, pour chaque visiteur.'
+              title: 'Le mobile d\'abord',
+              desc: 'La plupart des visiteurs arrivent sur mobile, alors nous concevons d\'abord pour le téléphone, puis pour l\'ordinateur.'
             },
             {
-              title: 'SEO dès le Premier Jour',
+              title: 'Le SEO dès le premier jour',
               desc: 'Une structure propre, un chargement rapide et des balises meta soignées, pour que Google trouve et comprenne chaque page.'
             },
             {
-              title: 'Support Continu',
-              desc: 'Je suis à vos côtés à chaque étape, avec un support technique immédiat.'
+              title: 'Un suivi après la livraison',
+              desc: 'Modifications, mises à jour et aide technique quand vous en avez besoin.'
             }
           ]
         },
         samples: {
-          title: 'Échantillons de Projets',
-          viewProject: 'Voir le Projet'
+          title: 'Exemples de projets',
+          viewProject: 'Voir le projet'
         },
         process: {
-          title: 'Processus d\'Implémentation',
-          description: 'Nous suivons un processus structuré pour assurer le succès de chaque projet de développement web.',
+          title: 'Comment nous travaillons',
+          description: 'Quatre étapes, et vous voyez et validez le design avant que le code soit écrit.',
           steps: [
             { title: 'Analyse', desc: 'Nous comprenons vos besoins et objectifs.' },
             { title: 'Conception', desc: 'Nous créons des wireframes et mockups.' },
@@ -133,10 +133,10 @@ export const fr: Translation = {
           ]
         },
         technologies: {
-          title: 'Technologies et Outils'
+          title: 'Technologies et outils'
         },
         stats: {
-          title: 'En un Coup d\'Œil',
+          title: 'En un coup d\'œil',
           items: [
             { label: 'Année de création' },
             { label: 'Mobile-first sur chaque projet' },
@@ -146,29 +146,29 @@ export const fr: Translation = {
       },
       mobileAppDevelopment: {
         hero: {
-          title: 'Développement d\'Applications Mobiles iOS et Android',
-          subtitle: 'De l\'idée à l\'App Store et Google Play. Expertise en iOS, Android et solutions multiplateformes avec un focus sur la vitesse, le design et la sécurité.',
-          cta: 'Demander un Devis'
+          title: 'Développement d\'applications mobiles iOS et Android',
+          subtitle: 'Des applications pour iPhone et Android, de l\'idée jusqu\'à l\'App Store et Google Play. Depuis Thessalonique, avec des applications en ligne comme LifeMuseum, T-Parking et GetFit.',
+          cta: 'Demander un devis'
         },
         appTypes: {
-          title: 'Types d\'Applications Mobiles',
-          description: 'Choisissez le type d\'application qui correspond le mieux à vos besoins. Chaque option a ses propres avantages et est idéale pour différents cas.',
+          title: 'Quel type d\'application il vous faut',
+          description: 'Trois options, selon l\'endroit où se trouve votre public et votre budget. Nous vous conseillons la bonne dès le premier échange.',
           cards: {
             ios: {
               title: 'Applications iPhone et iPad',
-              badge: 'Meilleur pour les utilisateurs Apple',
-              description: 'Idéal si votre public utilise principalement iPhone ou iPad. Offre l\'expérience la plus fluide et utilise pleinement les capacités d\'Apple.',
+              badge: 'App Store',
+              description: 'Pour un public qui utilise surtout iPhone ou iPad. Profite pleinement de l\'appareil photo, des notifications et d\'Apple Pay.',
               detail: 'Distribution facile via l\'App Store.'
             },
             android: {
               title: 'Applications Android',
-              badge: 'Meilleur pour les utilisateurs Android',
-              description: 'Le meilleur choix si votre public possède des appareils Android. Offre d\'excellentes performances et une expérience utilisateur sur tous les téléphones et tablettes Android.',
+              badge: 'Google Play',
+              description: 'Pour un public sur téléphones et tablettes Android, qui sont la majorité des mobiles en Grèce.',
               detail: 'Distribution via Google Play Store.'
             },
             pwa: {
-              title: 'Applications Web Progressives',
-              badge: 'Meilleur pour tous les appareils',
+              title: 'Applications web progressives',
+              badge: 'Navigateur',
               description: 'Fonctionne sur chaque mobile ou ordinateur, sans installation. Idéal pour un accès simple et un faible coût de développement.',
               detail: 'S\'ouvre depuis le navigateur, ajouté à l\'écran d\'accueil.'
             }
@@ -182,180 +182,180 @@ export const fr: Translation = {
           ]
         },
         advantages: {
-          title: 'Pourquoi Nous Choisir?',
+          title: 'Pourquoi nous choisir ?',
           items: [
-            { title: 'Vitesse et Performance', desc: 'Applications qui se chargent instantanément et fonctionnent parfaitement.' },
-            { title: 'Sécurité en Premier', desc: 'Chiffrement, gestion sécurisée des données, GDPR.' },
-            { title: 'Design UI/UX Impressionnant', desc: 'Expérience utilisateur qui se distingue et impressionne.' },
-            { title: 'Prêt pour l\'App Store', desc: 'Publication et support dès le premier jour.' }
+            { title: 'Rapide sur chaque mobile', desc: 'Nous testons aussi sur des appareils petits ou anciens, pas seulement sur les nouveaux.' },
+            { title: 'Sécurité et RGPD', desc: 'Chiffrement, connexion sécurisée et bonne gestion des données personnelles.' },
+            { title: 'Un design que l\'utilisateur comprend', desc: 'Peu d\'étapes, des écrans clairs, des boutons faciles à toucher avec le pouce.' },
+            { title: 'Publication sur les stores', desc: 'Nous gérons la soumission à l\'App Store et à Google Play et les réponses à leur examen.' }
           ]
         },
         process: {
-          title: 'Processus d\'Implémentation',
-          description: 'Nous suivons un processus structuré pour assurer le succès de chaque projet de développement d\'application mobile.',
+          title: 'Comment nous travaillons',
+          description: 'Du premier échange jusqu\'aux mises à jour après le lancement.',
           steps: [
-            { title: 'Découverte de l\'Idée', desc: 'Discussion, analyse, objectifs.' },
-            { title: 'Design UI/UX', desc: 'Wireframes, prototypes, design.' },
-            { title: 'Implémentation', desc: 'Développement, tests, optimisation.' },
-            { title: 'Lancement', desc: 'App Store, Google Play, support.' },
-            { title: 'Support', desc: 'Amélioration continue et mises à jour.' }
+            { title: 'L\'idée', desc: 'Discussion, analyse, objectifs.' },
+            { title: 'Design', desc: 'Wireframes, prototypes, design.' },
+            { title: 'Développement', desc: 'Développement, tests, optimisation.' },
+            { title: 'Lancement', desc: 'Publication sur l\'App Store et Google Play.' },
+            { title: 'Suivi', desc: 'Mises à jour et améliorations après le lancement.' }
           ]
         },
         useCases: {
-          title: 'Cas d\'Usage',
-          subtitle: 'Des applications pour chaque besoin',
+          title: 'Pour qui',
+          subtitle: 'Quelques types d\'applications que nous concevons et développons.',
           items: [
             { title: 'E-commerce', desc: 'Applications mobiles pour boutiques en ligne.' },
-            { title: 'Santé et Bien-être', desc: 'Applications pour santé, fitness, bien-être.' },
+            { title: 'Santé et bien-être', desc: 'Applications pour santé, fitness, bien-être.' },
             { title: 'Éducation', desc: 'Applications éducatives, e-learning, quiz.' },
-            { title: 'À la Demande', desc: 'Livraison, réservation, services à la demande.' },
+            { title: 'Réservations et livraison', desc: 'Livraison, réservation, services à la demande.' },
             { title: 'Social', desc: 'Réseaux sociaux, chat, communautés.' }
           ]
         },
         tools: {
-          title: 'Outils et Technologies'
+          title: 'Outils et technologies'
         },
         uiSamples: {
-          title: 'Échantillons UI/UX d\'Applications',
-          description: 'Découvrez quelques exemples de design UI/UX moderne pour des applications qui couvrent différents besoins et industries. Chaque échantillon est accompagné d\'une description et du graphique correspondant.',
+          title: 'Exemples d\'écrans d\'applications',
+          description: 'Des exemples d\'écrans pour différents secteurs. Touchez un exemple pour l\'agrandir.',
           apps: {
             finance: {
-              title: 'Application Financière',
+              title: 'Application de finances',
               description: 'UI mobile moderne pour suivre les finances personnelles. Comprend un tableau de bord avec graphiques, liste de transactions, barre de progression du budget et bouton pour ajouter des dépenses. Thème clair propre avec tons turquoise et blanc.'
             },
             food: {
-              title: 'Application de Commande de Nourriture',
+              title: 'Application de commande de repas',
               description: 'UI conviviale pour la commande de nourriture. Écran d\'accueil avec restaurants, plats populaires, recherche et filtres. Couleurs vibrantes (orange, rouge), images de nourriture propres et icônes modernes.'
             },
             travel: {
-              title: 'Application de Planification de Voyage',
-              description: 'Belle UI pour la planification de voyage. Vue d\'ensemble du voyage, cartes d\'horaire quotidien, intégration de prévisions météo et cartes. Style minimaliste avec tons bleu et beige.'
+              title: 'Application de voyage',
+              description: 'UI pour la planification de voyage. Vue d\'ensemble du voyage, cartes d\'horaire quotidien, intégration de prévisions météo et cartes. Style minimaliste avec tons bleu et beige.'
             },
             crypto: {
-              title: 'Application de Portefeuille Crypto',
+              title: 'Portefeuille crypto',
               description: 'UI futuriste pour portefeuille crypto. Tableau de bord de solde, transactions récentes, graphiques de valeur des devises et interface d\'envoi/réception. Thème sombre avec bleu électrique et typographie moderne.'
             },
             smartHome: {
-              title: 'Application Maison Intelligente',
+              title: 'Maison connectée',
               description: 'UI haute technologie pour le contrôle de la maison intelligente. Interrupteurs pour lumières, température, caméras et appareils. Dégradés élégants, glassmorphisme et icônes pour une manipulation facile.'
             },
             dating: {
-              title: 'Application de Rencontres',
+              title: 'Application de rencontres',
               description: 'UI élégante pour application de rencontres. Cartes de profil avec swipe, fil d\'actualité, messages et filtres. Rose, violet et blanc ludiques avec éléments arrondis.'
             },
             book: {
-              title: 'Application de Lecture de Livres',
+              title: 'Application de lecture',
               description: 'UI chaleureuse et élégante pour lecteur eBook. Bibliothèque, progression de lecture, paramètres de police et mode nuit. Tons chauds (crème, marron) et polices serif.'
             }
           },
           modalClose: 'Fermer'
         },
         portfolio: {
-          title: 'Échantillons de Travail d\'Applications',
-          viewApp: 'Voir l\'Application'
+          title: 'Applications que nous avons créées',
+          viewApp: 'Voir l\'application'
         },
         finalCta: {
-          title: 'Vous avez une Idée d\'Application Mobile? Construisons-la Ensemble.',
-          button: 'Demander un Devis'
+          title: 'Vous avez une idée d\'application ? Construisons-la ensemble.',
+          button: 'Demander un devis'
         }
       },
       ecommerceDevelopment: {
         hero: {
-          title: 'Création d\'E-shop à Thessalonique',
-          subtitle: 'Boutiques en ligne personnalisées pour chaque besoin et appareil',
-          cta: 'Demander un Devis'
+          title: 'Création d\'e-shop à Thessalonique',
+          subtitle: 'Des e-shops sur mesure avec paiement en ligne, un checkout rapide et une gestion simple des produits, pour les entreprises de toute la Grèce.',
+          cta: 'Demander un devis'
         },
         offers: {
-          title: 'Ce Que Nous Offrons',
+          title: 'Ce que nous prenons en charge',
           items: [
-            { title: 'Boutique en Ligne Personnalisée', desc: 'Conception et développement de boutique en ligne sur mesure.' },
-            { title: 'Design Réactif', desc: 'Expérience parfaite sur desktop et mobile.' },
-            { title: 'Intégration ERP/CRM', desc: 'Intégration avec systèmes tiers.' },
-            { title: 'Flux Automatisés', desc: 'Gestion automatique des commandes.' },
+            { title: 'E-shop sur mesure', desc: 'Conception et développement de boutique en ligne sur mesure.' },
+            { title: 'Adapté à chaque écran', desc: 'Acheter est aussi simple sur mobile, tablette et ordinateur.' },
+            { title: 'Connexion ERP et CRM', desc: 'Intégration avec les systèmes que vous utilisez déjà.' },
+            { title: 'Flux automatisés', desc: 'Gestion automatique des commandes.' },
             { title: 'Paiements', desc: 'Viva, PayPal, cartes, plusieurs méthodes.' },
-            { title: 'Gestion de Produits', desc: 'Gestion facile des produits et catégories.' },
-            { title: 'SEO Friendly', desc: 'Implémentation optimisée pour les moteurs de recherche.' }
+            { title: 'Gestion des produits', desc: 'Produits, catégories et stocks depuis un panneau simple.' },
+            { title: 'Prêt pour Google', desc: 'Construit pour que les moteurs de recherche lisent chaque fiche produit.' }
           ]
         },
         technologies: {
           title: 'Technologies',
           tabs: [
-            { label: 'Plateformes E-commerce' },
-            { label: 'Paiements et Analytics' },
-            { label: 'APIs et Headless' }
+            { label: 'Plateformes e-commerce' },
+            { label: 'Paiements et analytics' },
+            { label: 'APIs et headless' }
           ]
         },
         useCases: {
-          title: 'Cas d\'Usage',
+          title: 'Pour qui',
           items: [
-            { title: 'B2C / Détail', desc: 'Boutiques en ligne pour consommateurs.' },
+            { title: 'Commerce de détail (B2C)', desc: 'Boutiques en ligne pour consommateurs.' },
             { title: 'Portail B2B', desc: 'Plateformes pour revendeurs et partenaires.' },
-            { title: 'Marketplace', desc: 'Grands magasins et marchés.' },
-            { title: 'Multilingue', desc: 'Support de plusieurs langues et pays.' }
+            { title: 'Marketplace', desc: 'Plusieurs vendeurs dans une même boutique.' },
+            { title: 'Multilingue', desc: 'Vendre dans plus de langues et de pays.' }
           ]
         },
         uxFocus: {
-          title: 'Focus Design UX',
+          title: 'Là où le design compte le plus',
           items: [
-            { title: 'Mobile-first', desc: 'Priorité à l\'expérience mobile.' },
-            { title: 'Checkout Rapide', desc: 'Processus d\'achat immédiat et convivial.' },
-            { title: 'Inventaire en Temps Réel', desc: 'Gestion des stocks et suivi.' },
-            { title: 'Design de Conversion', desc: 'Une conception pensée pour que chaque achat se termine facilement.' }
+            { title: 'Le mobile d\'abord', desc: 'L\'expérience sur téléphone passe en premier.' },
+            { title: 'Checkout rapide', desc: 'Un paiement court et clair.' },
+            { title: 'Stock en temps réel', desc: 'Gestion des stocks et suivi.' },
+            { title: 'Pensé pour l\'achat', desc: 'Une conception pensée pour que chaque achat se termine facilement.' }
           ]
         },
         portfolio: {
-          title: 'Projets en Ligne avec Paiements et Réservations',
-          viewProject: 'Voir le Projet'
+          title: 'Projets en ligne avec paiements et réservations',
+          viewProject: 'Voir le projet'
         },
         finalCta: {
-          title: 'Transformez les visites en ventes',
-          button: 'Commencez Maintenant'
+          title: 'Vous voulez une boutique en ligne qui vend ?',
+          button: 'Demander un devis'
         }
       },
       videoAnimationProduction: {
         hero: {
-          title: 'Production de Vidéo et d\'Animation qui Impressionne',
+          title: 'Production vidéo et animation pour les entreprises',
           subtitle: 'Création de vidéos et d\'animations pour usages promotionnels, éducatifs ou commerciaux.',
-          cta: 'Demander un Devis',
-          viewExamples: 'Types de Vidéos',
+          cta: 'Demander un devis',
+          viewExamples: 'Types de vidéos',
           contact: 'Contactez-nous'
         },
         offers: {
-          title: 'Ce Que Nous Offrons',
+          title: 'Ce que nous prenons en charge',
           items: [
-            { title: 'Production et Montage Vidéo' },
+            { title: 'Production et montage vidéo' },
             { title: 'Animation 2D et 3D' },
-            { title: 'Graphiques Animés' },
-            { title: 'Vidéos Promotionnelles' },
-            { title: 'Vidéos Éducatives' },
-            { title: 'Vidéos Commerciales et Produits' },
-            { title: 'Clips pour Réseaux Sociaux' },
-            { title: 'Stratégie de Contenu Vidéo' }
+            { title: 'Motion design' },
+            { title: 'Vidéos promotionnelles' },
+            { title: 'Vidéos de formation' },
+            { title: 'Vidéos produits' },
+            { title: 'Vidéos pour les réseaux sociaux' },
+            { title: 'Plan de contenu vidéo' }
           ]
         },
         process: {
-          title: 'Notre Processus de Production',
+          title: 'Comment nous travaillons',
           items: [
-            { title: 'Consultation et Collecte d\'Exigences' },
-            { title: 'Stratégie et Scénario' },
-            { title: 'Production Vidéo et Animation' },
-            { title: 'Montage et Raffinement' },
-            { title: 'Livraison et Support' }
+            { title: 'Un échange sur l\'objectif' },
+            { title: 'Scénario et storyboard' },
+            { title: 'Tournage et animation' },
+            { title: 'Montage et corrections' },
+            { title: 'Livraison dans tous les formats' }
           ]
         },
         whyUs: {
-          title: 'Pourquoi Nous Choisir?',
+          title: 'Pourquoi nous choisir ?',
           items: [
-            'Qualité de production professionnelle',
-            'Approche créative et unique',
-            'Expérience dans divers types de vidéo et animation',
-            'Collaboration du concept à la livraison',
-            'Compatible avec toutes les plateformes et appareils',
+            'Un seul responsable de l\'idée à la livraison',
+            'Un scénario écrit pour votre objectif',
+            'Formats vertical et horizontal pour chaque plateforme',
+            'Des sous-titres pour ceux qui regardent sans le son',
+            'Des corrections avant la livraison finale',
             'Support après livraison'
           ]
         },
         videoTypes: {
-          title: 'Les Types de Vidéos que Nous Réalisons',
+          title: 'Les types de vidéos que nous réalisons',
           subtitle: 'Les images sont illustratives. Chaque vidéo est pensée de zéro autour de votre objectif.',
           items: [
             { title: 'Promo pour votre entreprise', desc: 'Tournage, montage et graphiques animés qui montrent votre lieu, vos produits ou vos services.' },
@@ -366,36 +366,36 @@ export const fr: Translation = {
           ]
         },
         finalCta: {
-          title: 'Vous avez un projet ou une idée pour vidéo et animation? Parlons-en!',
-          button: 'Demander un Devis',
+          title: 'Vous avez une idée de vidéo ? Parlons-en.',
+          button: 'Demander un devis',
           callUs: 'Appelez-nous'
         }
       },
       socialMediaManagement: {
         hero: {
-          title: 'Gestion des Réseaux Sociaux',
-          subtitle: 'Stratégie et gestion quotidienne des profils sociaux pour professionnels et entreprises. Nous fournissons du contenu créatif, des publications programmées, de la stratégie, de la communauté, des analyses et de la publicité: tout pour développer votre marque et augmenter l\'engagement.',
-          cta: 'Demander une Proposition',
-          viewTransformations: 'Échantillons de Transformations'
+          title: 'Gestion des réseaux sociaux',
+          subtitle: 'Stratégie et gestion au quotidien de vos réseaux sociaux : contenu, publications programmées, réponses à votre public, publicité et un rapport mensuel avec les vrais chiffres.',
+          cta: 'Demander une proposition',
+          viewTransformations: 'Voir des exemples de logo'
         },
         services: {
-          title: 'Ce Que Nous Offrons',
+          title: 'Ce que nous prenons en charge',
           items: [
-            { title: 'Stratégie de Contenu et Planification', desc: 'Stratégie analytique, thèmes, calendrier et publications programmées.' },
-            { title: 'Création de Contenu Visuel', desc: 'Graphiques, Reels, Stories, vidéos et photos qui se démarquent.' },
-            { title: 'Publicités Sociales', desc: 'Meta Ads, TikTok, Instagram, LinkedIn: des campagnes avec un objectif clair et un vrai suivi.' },
-            { title: 'Gestion de Communauté', desc: 'Interaction, réponses, gestion des commentaires et DM.' },
-            { title: 'Rapports et Analyses', desc: 'Rapports détaillés, statistiques et suggestions d\'amélioration.' },
-            { title: 'Contenu Amélioré par IA', desc: 'Utilisation de l\'IA pour idées, légendes, hashtags et optimisation.' }
+            { title: 'Stratégie et calendrier de publication', desc: 'Une stratégie détaillée, des thèmes, un calendrier et des publications programmées.' },
+            { title: 'Contenu visuel', desc: 'Graphiques, Reels, Stories, vidéos et photos dans le style de votre marque.' },
+            { title: 'Publicité sur les réseaux', desc: 'Meta Ads, TikTok, Instagram, LinkedIn: des campagnes avec un objectif clair et un vrai suivi.' },
+            { title: 'Gestion de communauté', desc: 'Réponses aux commentaires et aux messages.' },
+            { title: 'Rapports et conclusions', desc: 'Rapports détaillés, statistiques et pistes d\'amélioration.' },
+            { title: 'L\'aide de l\'IA', desc: 'L\'IA pour les idées, les premiers jets et les hashtags, avec une relecture finale par une personne.' }
           ]
         },
         platforms: {
-          title: 'Plateformes que Nous Supportons'
+          title: 'Plateformes que nous gérons'
         },
         logoTransformations: {
-          title: 'Votre Logo dans de Nouveaux Styles pour les Réseaux Sociaux',
+          title: 'Votre logo dans de nouveaux styles pour les réseaux sociaux',
           subtitle: 'Un logo doit se démarquer dans une petite photo de profil et dans un fil qui défile vite. Voyez comment un logo simple peut prendre différents styles pour les posts, Reels et Stories, afin que votre marque soit reconnue au premier regard.',
-          whyUsTitle: 'Comment Nous Travaillons sur les Réseaux Sociaux',
+          whyUsTitle: 'Comment nous travaillons sur les réseaux sociaux',
           whyUsItems: [
             'Analyse stratégique de votre public et des tendances',
             'Du contenu pensé pour chaque plateforme',
@@ -404,63 +404,63 @@ export const fr: Translation = {
           ],
           promiseTitle: 'Des rapports honnêtes',
           promiseDesc: 'Vous voyez les vrais chiffres de vos comptes, tels que les plateformes les donnent. Nous ne promettons pas le buzz, nous travaillons pour une progression régulière.',
-          showcaseTitle: 'Échantillons de Transformations de Logo pour les Réseaux Sociaux',
+          showcaseTitle: 'Exemples de styles de logo pour les réseaux sociaux',
           items: [
-            { title: 'Style Tissé', desc: 'Logo en style tissé avec texture qui rappelle un tissu tricoté.' },
-            { title: 'Style Ballon', desc: 'Le même logo en style ballon avec formes aérodynamiques et élasticité.' },
-            { title: 'Style Emblème de Maillot', desc: 'Logo en style emblème de maillot avec attrait sportif et esprit d\'équipe.' },
-            { title: 'Style Eau', desc: 'Logo en style eau avec effets fluides et formes coulantes.' },
-            { title: 'Style Fenêtres de Gratte-Ciel', desc: 'Logo en style qui rappelle les fenêtres d\'un gratte-ciel avec formes géométriques.' }
+            { title: 'Style tricot', desc: 'Logo en style tissé avec texture qui rappelle un tissu tricoté.' },
+            { title: 'Style ballon', desc: 'Le même logo en style ballon avec formes aérodynamiques et élasticité.' },
+            { title: 'Style écusson de maillot', desc: 'Logo en style emblème de maillot avec attrait sportif et esprit d\'équipe.' },
+            { title: 'Style eau', desc: 'Logo en style eau avec effets fluides et formes coulantes.' },
+            { title: 'Style fenêtres de gratte-ciel', desc: 'Logo en style qui rappelle les fenêtres d\'un gratte-ciel avec formes géométriques.' }
           ],
           clickToZoom: 'Cliquez pour agrandir',
           closeModal: 'Fermer'
         },
         trends: {
-          title: 'Tendances et Insights des Réseaux Sociaux',
+          title: 'Ce qui change sur les réseaux sociaux',
           items: [
-            { title: 'Croissance du Contenu Vidéo', desc: 'Le contenu vidéo domine les réseaux sociaux, augmentant l\'engagement et la portée des marques.' },
+            { title: 'Plus de vidéo', desc: 'La vidéo mène désormais sur les réseaux et apporte aux marques plus d\'engagement et de portée.' },
             { title: 'Stories et Reels', desc: 'Les Stories et Reels offrent une interaction instantanée et créent des audiences fidèles.' },
-            { title: 'IA et Automatisation', desc: 'L\'utilisation de l\'IA pour la planification, l\'analyse et l\'automatisation du contenu est maintenant essentielle.' },
-            { title: 'Micro-Influenceurs', desc: 'Les micro-influenceurs apportent authenticité et engagement plus élevé aux publics spécialisés.' },
-            { title: 'Analyses et Insights', desc: 'L\'analyse des données mène à de meilleures décisions et à l\'optimisation de la stratégie.' },
-            { title: 'Contenu Personnalisé', desc: 'Le contenu personnalisé augmente l\'interaction et la connexion avec la marque.' }
+            { title: 'IA et automatisation', desc: 'L\'IA aide maintenant à la planification, à l\'analyse et aux tâches répétitives du contenu.' },
+            { title: 'Micro-influenceurs', desc: 'Les micro-influenceurs apportent authenticité et engagement plus élevé aux publics spécialisés.' },
+            { title: 'Données et analyse', desc: 'L\'analyse des données mène à de meilleures décisions et à l\'optimisation de la stratégie.' },
+            { title: 'Contenu personnalisé', desc: 'Le contenu personnalisé augmente l\'interaction et la connexion avec la marque.' }
           ]
         },
         workflow: {
-          title: 'Comment Nous Travaillons',
+          title: 'Comment nous travaillons',
           items: [
-            { title: 'Analyse de Profil', desc: 'Examen de la présence et des objectifs.' },
-            { title: 'Création de Stratégie', desc: 'Planification et développement de thèmes.' },
-            { title: 'Créatif et Contenu', desc: 'Production de visuels, vidéos, légendes.' },
-            { title: 'Publication et Engagement', desc: 'Publication et gestion de communauté.' },
-            { title: 'Analyses et Optimisation', desc: 'Rapports et suggestions.' }
+            { title: 'Analyse du profil', desc: 'Un regard sur votre présence actuelle et vos objectifs.' },
+            { title: 'Stratégie', desc: 'Plan, thèmes et calendrier.' },
+            { title: 'Création et contenu', desc: 'Production de visuels, vidéos, légendes.' },
+            { title: 'Publication et public', desc: 'Publication, commentaires et messages.' },
+            { title: 'Rapport et amélioration', desc: 'Ce qui a marché et ce que nous changeons le mois suivant.' }
           ]
         },
         finalCta: {
-          title: 'Améliorez vos réseaux sociaux. Contactez-nous maintenant.',
-          button: 'Commencez Aujourd\'hui'
+          title: 'Vous voulez que vos réseaux sociaux vous amènent des clients ?',
+          button: 'Demander une proposition'
         }
       },
       seoWebsiteOptimization: {
         hero: {
-          title: 'SEO à Thessalonique : Optimisation de Sites Web pour Google et l\'IA',
-          subtitle: 'Boostez le classement de votre site web sur Google avec le SEO technique, l\'optimisation du contenu et des stratégies modernes. Analyse professionnelle, résultats mesurables et augmentation du trafic organique.',
-          cta: 'Demandez un Audit SEO'
+          title: 'SEO à Thessalonique : optimisation de sites web pour Google et l\'IA',
+          subtitle: 'SEO technique, contenu et données structurées, pour que votre site apparaisse sur Google et que les outils de recherche IA le citent. Avec un audit écrit au départ et des rapports tirés de vos propres données.',
+          cta: 'Demander un audit SEO'
         },
         services: {
-          title: 'Services SEO',
+          title: 'Ce que cela comprend',
           items: [
             { title: 'SEO On-page', desc: 'Optimisation du contenu, en-têtes, balises meta.' },
-            { title: 'SEO Technique', desc: 'Vitesse, schéma, optimisation mobile, crawlabilité.' },
-            { title: 'Recherche de Mots-clés', desc: 'Recherche et analyse de mots-clés.' },
-            { title: 'Analyse de la Concurrence', desc: 'Comparaison avec les concurrents, opportunités.' },
-            { title: 'Google Search Console & Analytics', desc: 'Connexion, suivi, insights.' },
-            { title: 'Stratégie de Contenu', desc: 'Stratégie de contenu pour le SEO.' },
-            { title: 'Rapports SEO & Tableau de Bord', desc: 'Rapports détaillés et tableaux de bord.' }
+            { title: 'SEO technique', desc: 'Vitesse, schema, affichage mobile et bonne indexation.' },
+            { title: 'Recherche de mots-clés', desc: 'Les recherches que font vraiment vos clients.' },
+            { title: 'Analyse de la concurrence', desc: 'Comparaison avec les concurrents, opportunités.' },
+            { title: 'Google Search Console et Analytics', desc: 'Connexion, suivi, insights.' },
+            { title: 'Plan de contenu', desc: 'Quelles pages écrire et à quelle question chacune répond.' },
+            { title: 'Rapports SEO', desc: 'Rapports détaillés et tableaux de bord.' }
           ]
         },
         measure: {
-          title: 'Ce que Nous Mesurons et Améliorons',
+          title: 'Ce que nous mesurons et améliorons',
           subtitle: 'Nous ne promettons pas de chiffres avant d\'avoir vu votre site. Nous suivons ce qui montre si le SEO fonctionne et nous vous le montrons avec vos propres données.',
           items: [
             { title: 'Trafic organique', desc: 'Combien de personnes arrivent depuis Google sans publicité, et sur quelles pages.' },
@@ -471,7 +471,7 @@ export const fr: Translation = {
           chartTitle: 'Vous voyez la progression dans chaque rapport'
         },
         reporting: {
-          title: 'Comment Vous Suivez la Progression',
+          title: 'Comment vous suivez la progression',
           items: [
             { title: 'Audit SEO initial', desc: 'Une liste écrite de ce que nous avons trouvé sur votre site et de ce que nous corrigeons en premier.' },
             { title: 'Des données à la source', desc: 'Les chiffres viennent de Google Search Console et Google Analytics, pas de nos estimations.' },
@@ -480,38 +480,38 @@ export const fr: Translation = {
           ]
         },
         workflow: {
-          title: 'Comment Nous Travaillons',
+          title: 'Comment nous travaillons',
           items: [
-            { title: 'Audit SEO', desc: 'Analyse du site web & vérification technique.' },
-            { title: 'Analyse & Stratégie', desc: 'Recherche, objectifs, plan d\'action.' },
-            { title: 'Implémentation Technique', desc: 'Application des améliorations & changements.' },
-            { title: 'Suivi & Optimisation', desc: 'Analyse continue & ajustement.' }
+            { title: 'Audit SEO', desc: 'Analyse du site et vérification technique.' },
+            { title: 'Stratégie', desc: 'Recherche, objectifs, plan d\'action.' },
+            { title: 'Mise en place', desc: 'Les corrections et changements passent sur le site.' },
+            { title: 'Suivi', desc: 'Nous mesurons, rendons compte et ajustons.' }
           ]
         },
         finalCta: {
-          title: 'Voulez-vous apparaître sur la première page de Google?',
-          button: 'Demandez une Analyse SEO Gratuite'
+          title: 'Vous voulez qu\'on vous trouve sur Google ?',
+          button: 'Demander une analyse SEO gratuite'
         }
       },
       chatbotsAIAgents: {
         hero: {
-          title: 'Chatbots & Agents IA pour Entreprises',
-          subtitle: 'Assistants numériques intelligents qui automatisent la communication, améliorent l\'expérience client et augmentent l\'efficacité de votre entreprise. Support pour Facebook Messenger, WhatsApp, sites web, applications mobiles & plateformes personnalisées.',
-          cta: 'Demander une Démo'
+          title: 'Chatbots et agents IA pour les entreprises',
+          subtitle: 'Des assistants numériques qui répondent à vos clients jour et nuit, prennent des rendez-vous et recueillent les coordonnées. Sur votre site, sur WhatsApp, sur Messenger ou dans votre application.',
+          cta: 'Demander une démo'
         },
         advantages: {
-          title: 'Avantages & Applications',
+          title: 'Ce qu\'il peut faire pour vous',
           items: [
-            { title: 'Service client automatique', desc: 'Réponses 24/7, sans attente.' },
-            { title: 'Collecte de leads & réservations', desc: 'Collecte automatique d\'informations et de réservations.' },
-            { title: 'Ventes via chat', desc: 'Augmentation des ventes avec le commerce conversationnel.' },
-            { title: 'FAQ & Bots de Support', desc: 'Réponse instantanée aux questions fréquentes.' },
-            { title: 'Bots internes', desc: 'Automatisation des processus pour votre équipe.' }
+            { title: 'Service client automatique', desc: 'Des réponses à toute heure, sans attente.' },
+            { title: 'Contacts et réservations', desc: 'Recueille pour vous les coordonnées et les réservations.' },
+            { title: 'Ventes par chat', desc: 'Propose des produits et guide le client jusqu\'à l\'achat.' },
+            { title: 'Réponses aux questions fréquentes', desc: 'Une réponse immédiate aux questions de tous les jours.' },
+            { title: 'Bots pour votre équipe', desc: 'Automatise les tâches internes répétitives.' }
           ]
         },
         technologies: {
-          title: 'Technologies & Plateformes',
-          subtitle: 'Les chatbots et agents IA se connectent aux plateformes et technologies de communication les plus modernes, telles que Messenger, WhatsApp, Instagram, Webchat, Slack et APIs. Ainsi, votre entreprise peut offrir un service automatisé, instantané et personnalisé sur chaque canal utilisé par vos clients.',
+          title: 'Technologies et plateformes',
+          subtitle: 'Le même assistant peut répondre sur Messenger, WhatsApp, Instagram, le chat de votre site et le Slack de votre équipe.',
           items: [
             { name: 'Dialogflow' },
             { name: 'Rasa' },
@@ -526,110 +526,110 @@ export const fr: Translation = {
           ]
         },
         future: {
-          title: 'L\'avenir de la communication est ici',
-          description: 'Les chatbots et agents IA transforment la façon dont les entreprises communiquent avec leurs clients. Ils fournissent des réponses instantanées, automatisent les processus, collectent des leads et offrent une expérience personnalisée 24/7. Ils s\'intègrent facilement aux sites web, réseaux sociaux et applications, offrant un avantage concurrentiel et des économies de temps.',
+          title: 'Ce que gagne l\'entreprise',
+          description: 'Le client reçoit une réponse tout de suite, même à minuit. Vous récupérez le temps passé chaque jour sur les mêmes questions, et les cas difficiles arrivent à une personne.',
           items: [
-            'Service client & support automatique',
-            'Collecte et gestion de leads',
-            'Réponses personnalisées avec IA',
-            'Intégration sur chaque plateforme',
-            'Analyse de conversations & statistiques'
+            'Service client et support automatiques',
+            'Coordonnées recueillies et organisées',
+            'Des réponses basées sur vos propres contenus',
+            'Fonctionne sur chaque canal que vous utilisez',
+            'Statistiques des conversations'
           ]
         },
         collaboration: {
-          title: 'Collaborez avec un Agent IA',
-          description: 'Créez votre propre assistant numérique ou chatbot avec des capacités IA avancées, langage naturel et automatisations qui correspondent aux besoins de votre entreprise. Améliorez le service, automatisez les processus et offrez une expérience unique à vos clients.',
+          title: 'Votre propre assistant IA',
+          description: 'Nous l\'entraînons sur vos textes, vos tarifs et vos questions fréquentes, et nous le connectons aux outils que vous utilisez déjà.',
           items: [
-            'Réponses personnalisées 24/7',
-            'Intégration avec réseaux sociaux, site, apps',
-            'Collecte de leads & réservations',
-            'Analyse avancée de conversations',
-            'Gestion & formation faciles'
+            'Des réponses jour et nuit',
+            'Connecté aux réseaux sociaux, au site et aux applications',
+            'Contacts et réservations',
+            'Analyse des conversations',
+            'Simple à gérer et à mettre à jour'
           ],
-          cta: 'Demander un Devis'
+          cta: 'Demander un devis'
         }
       },
       databaseCloudInfrastructure: {
         hero: {
-          title: 'Bases de Données & Infrastructure Cloud',
-          subtitle: 'Nous gérons les bases de données et implémentons des solutions cloud sécurisées et évolutives.',
-          cta: 'Demander un Devis',
-          learnMore: 'En Savoir Plus'
+          title: 'Bases de données et infrastructure cloud',
+          subtitle: 'Nous mettons en place et entretenons des bases de données et une infrastructure cloud sécurisée qui grandit avec votre entreprise.',
+          cta: 'Demander un devis',
+          learnMore: 'En savoir plus'
         },
         services: {
-          title: 'Nos Services',
-          description: 'Nous fournissons des infrastructures cloud, des bases de données et des solutions de sécurité pour tous les besoins.',
+          title: 'Ce que nous prenons en charge',
+          description: 'Bases de données et infrastructure cloud pour sites web, applications et outils internes.',
           items: [
-            { title: 'Configuration d\'Infrastructure Cloud' },
-            { title: 'Gestion de Bases de Données SQL & NoSQL' },
-            { title: 'Sécurité des Données & Solutions de Sauvegarde' },
-            { title: 'Évolutivité & Optimisation des Performances' },
-            { title: 'Surveillance & Support' }
+            { title: 'Mise en place de l\'infrastructure cloud' },
+            { title: 'Bases de données SQL et NoSQL' },
+            { title: 'Sécurité des données et sauvegardes' },
+            { title: 'Montée en charge et performances' },
+            { title: 'Surveillance et support' }
           ]
         },
         workflow: {
-          title: 'Comment Nous Travaillons',
-          description: 'Nous suivons un processus structuré pour assurer le succès de chaque projet.',
+          title: 'Comment nous travaillons',
+          description: 'Quatre étapes, avec un contrôle de sécurité avant toute mise en production.',
           items: [
-            { title: 'Conception d\'Infrastructure' },
-            { title: 'Implémentation & Configuration' },
-            { title: 'Audit de Sécurité' },
-            { title: 'Surveillance & Support' }
+            { title: 'Conception de l\'infrastructure' },
+            { title: 'Mise en place et configuration' },
+            { title: 'Contrôle de sécurité' },
+            { title: 'Surveillance et support' }
           ]
         },
         whoWeServe: {
-          title: 'À Qui Nous Nous Adressons',
+          title: 'À qui nous nous adressons',
           items: [
             { title: 'Entreprises avec de grands besoins en données' },
             { title: 'Startups nécessitant des solutions flexibles' },
-            { title: 'Développeurs & Équipes DevOps' }
+            { title: 'Développeurs et équipes DevOps' }
           ]
         },
         whyUs: {
-          title: 'Pourquoi Nous Choisir?',
+          title: 'Pourquoi nous choisir ?',
           items: [
             'Expérience avec Supabase, Neon, Netlify et Vercel',
             'Implémentations sécurisées et fiables',
-            'Solutions sur mesure',
+            'Conçu pour vos besoins',
             'Support 7 jours sur 7',
             'Optimisation continue des performances'
           ]
         },
         finalCta: {
-          title: 'Besoin de solutions de bases de données et cloud sécurisées et évolutives? Contactez-nous!',
-          button: 'Demander un Devis',
-          backHome: 'Retour à l\'Accueil'
+          title: 'Besoin d\'une base de données ou d\'un cloud qui tient la charge ?',
+          button: 'Demander un devis',
+          backHome: 'Retour à l\'accueil'
         }
       },
       gameDevelopment: {
         hero: {
-          title: 'Services de Développement de Jeux Innovants',
-          subtitle: 'Développez votre prochain jeu à succès avec expertise, créativité et technologie de pointe.',
-          cta: 'Démarrer Votre Projet de Jeu'
+          title: 'Développement de jeux',
+          subtitle: 'Des jeux pour mobile, web et VR, de la première idée jusqu\'au lancement.',
+          cta: 'Demander un devis'
         },
         services: {
-          title: 'Nos Services',
+          title: 'Ce que nous prenons en charge',
           items: [
-            { title: 'Développement de Jeux Mobiles', desc: 'Création de jeux pour iOS & Android avec UX de pointe.' },
-            { title: 'Expériences VR/AR', desc: 'Expériences immersives de réalité virtuelle & augmentée.' },
-            { title: 'Jeux Multijoueurs en Ligne', desc: 'Multijoueur en ligne avec stabilité & mise à l\'échelle.' },
-            { title: 'Design de Jeu & Narration', desc: 'Conception de gameplay, personnages & histoire.' }
+            { title: 'Jeux mobiles', desc: 'Des jeux pour iOS et Android avec des commandes pensées pour le tactile.' },
+            { title: 'Expériences VR et AR', desc: 'Réalité virtuelle et augmentée pour salons et présentations.' },
+            { title: 'Multijoueur en ligne', desc: 'Des jeux pour plusieurs joueurs qui restent stables quand le public grandit.' },
+            { title: 'Game design et histoire', desc: 'Gameplay, personnages et narration.' }
           ]
         },
         process: {
-          title: 'Processus de Développement',
+          title: 'Comment nous travaillons',
           items: [
-            { step: 'Concept & Storyboard', desc: 'Idée, scénario, personnages, wireframes.' },
-            { step: 'Prototype & Design', desc: 'Création de prototype, UI/UX & assets artistiques.' },
-            { step: 'Développement & Tests', desc: 'Implémentation, tests & optimisation.' },
-            { step: 'Lancement & Support', desc: 'Lancement, mises à jour & support.' }
+            { step: 'Idée et storyboard', desc: 'Idée, scénario, personnages, wireframes.' },
+            { step: 'Prototype et design', desc: 'Un premier prototype, l\'UI et les éléments graphiques.' },
+            { step: 'Développement et tests', desc: 'Construction, tests et réglages.' },
+            { step: 'Lancement et suivi', desc: 'Lancement, mises à jour et support.' }
           ]
         },
         technologies: {
-          title: 'Technologies & Outils'
+          title: 'Technologies et outils'
         },
         gameTypes: {
-          title: 'Les Types de Jeux que Nous Créons',
+          title: 'Les types de jeux que nous créons',
           subtitle: 'Les images sont illustratives. Chaque jeu part de votre propre idée.',
           items: [
             { title: 'Jeux mobiles', desc: 'Jeux casual, puzzle et arcade pour iOS et Android, avec des commandes pensées pour le tactile.' },
@@ -639,107 +639,107 @@ export const fr: Translation = {
           ]
         },
         whyUs: {
-          title: 'Pourquoi Nous Choisir?',
+          title: 'Pourquoi nous choisir ?',
           items: [
             'Un prototype jouable tôt, pour tester l\'idée',
-            'Méthodologie de développement agile',
+            'Des cycles courts, avec quelque chose à tester après chacun',
             'Des moteurs modernes comme Unity, Godot et Unreal',
-            'Approche de design centrée sur le joueur'
+            'Un design qui part du joueur'
           ]
         },
         finalCta: {
-          title: 'Prêt à créer votre prochain jeu à succès?',
-          subtitle: 'Contactez-nous pour démarrer votre prochain projet de jeu.',
-          button: 'Contactez-nous Aujourd\'hui'
+          title: 'Vous avez une idée de jeu ?',
+          subtitle: 'Dites-nous ce que vous avez en tête et nous vous proposerons par où commencer.',
+          button: 'Contactez-nous'
         }
       },
       uxUIDesign: {
         hero: {
           title: 'UX/UI Design',
-          subtitle: 'Nous concevons des interfaces conviviales et efficaces en mettant l\'accent sur la facilité d\'utilisation et l\'expérience.',
-          cta: 'Demander un Devis',
-          viewSamples: 'Voir les Échantillons'
+          subtitle: 'Nous concevons des interfaces claires et simples pour sites et applications, pour que chacun trouve ce qu\'il est venu chercher.',
+          cta: 'Demander un devis',
+          viewSamples: 'Voir des exemples'
         },
         services: {
           title: 'Services UX/UI',
-          description: 'Nous concevons des interfaces premium pour web et mobile, en mettant l\'accent sur la facilité d\'utilisation, l\'esthétique et les résultats.',
+          description: 'Des interfaces pour le web et le mobile, pensées pour que l\'utilisateur trouve vite ce qu\'il cherche.',
           items: [
-            { title: 'Conception d\'Interfaces pour Web et Mobile', desc: 'UI pour sites web, applications, SaaS, mobile.' },
-            { title: 'Prototypes Interactifs', desc: 'Figma, Adobe XD, prototypes cliquables.' },
-            { title: 'Flux Utilisateur et Wireframing', desc: 'Diagrammes de flux, wireframes, architecture.' },
-            { title: 'Recherche UX et Personas', desc: 'Recherche utilisateur, personas, parcours utilisateur.' },
-            { title: 'Optimisation d\'UI Existantes', desc: 'Refonte, audit de facilité d\'utilisation, améliorations.' },
-            { title: 'Design Responsive', desc: 'Adaptation pour chaque appareil et écran.' },
-            { title: 'Tests et Itération', desc: 'Tests A/B, retours, amélioration continue.' }
+            { title: 'Interfaces pour web et mobile', desc: 'UI pour sites web, applications, SaaS, mobile.' },
+            { title: 'Prototypes interactifs', desc: 'Figma, Adobe XD, prototypes cliquables.' },
+            { title: 'Parcours utilisateur et wireframes', desc: 'Diagrammes de flux, wireframes, architecture.' },
+            { title: 'Recherche utilisateur et personas', desc: 'Recherche utilisateur, personas, parcours utilisateur.' },
+            { title: 'Amélioration d\'une UI existante', desc: 'Refonte, audit de facilité d\'utilisation, améliorations.' },
+            { title: 'Design responsive', desc: 'Adaptation pour chaque appareil et écran.' },
+            { title: 'Tests et améliorations', desc: 'Tests A/B, retours, amélioration continue.' }
           ]
         },
         methodology: {
           title: 'Méthodologie',
           items: [
-            { title: 'Compréhension des Besoins', desc: 'Discussion, objectifs, analyse.' },
-            { title: 'Recherche Utilisateur', desc: 'Personas, parcours utilisateur, points de douleur.' },
-            { title: 'Conception de Wireframes', desc: 'Structure, flux, wireframes.' },
-            { title: 'Création d\'UI avec Système de Design', desc: 'Style, composants, cohérence.' },
-            { title: 'Adaptation et Évaluation', desc: 'Tests, retours, itération.' }
+            { title: 'Comprendre les besoins', desc: 'Discussion, objectifs, analyse.' },
+            { title: 'Recherche utilisateur', desc: 'Personas, parcours utilisateur, points de douleur.' },
+            { title: 'Wireframes', desc: 'Structure, flux, wireframes.' },
+            { title: 'UI avec un design system', desc: 'Style, composants, cohérence.' },
+            { title: 'Tests et évaluation', desc: 'Tests, retours, itération.' }
           ]
         },
         samples: {
-          title: 'Échantillons d\'Applications UI/UX',
-          description: 'Découvrez quelques exemples de design UI/UX moderne pour des applications couvrant différents besoins et secteurs. Chaque échantillon est accompagné d\'une description et du graphique correspondant.',
+          title: 'Exemples d\'écrans d\'applications',
+          description: 'Des exemples d\'écrans pour différents secteurs. Touchez un exemple pour l\'agrandir.',
           apps: [
-            { title: 'Application Financière', desc: 'UI mobile moderne pour le suivi des finances personnelles. Inclut un tableau de bord avec graphiques, liste des transactions, barre de progression budgétaire et bouton pour ajouter des dépenses. Thème clair propre avec tons turquoise et blanc.' },
-            { title: 'Application de Commande de Nourriture', desc: 'UI conviviale pour commander de la nourriture. Page d\'accueil avec restaurants, plats populaires, recherche et filtres. Couleurs vives (orange, rouge), images de nourriture propres et icônes modernes.' },
-            { title: 'Application de Planification de Voyage', desc: 'UI magnifique pour la planification de voyage. Aperçu du voyage, cartes d\'horaire quotidien, intégration météo et cartes. Style minimaliste avec tons bleu et beige.' },
-            { title: 'Application Portefeuille Crypto', desc: 'UI futuriste pour portefeuille crypto. Tableau de bord de solde, transactions récentes, graphiques de valeur des pièces et interface d\'envoi/réception. Thème sombre avec bleu électrique et typographie moderne.' },
-            { title: 'Application de Contrôle de Maison Intelligente', desc: 'UI haute technologie pour le contrôle de la maison intelligente. Interrupteurs pour lumières, température, caméras et appareils. Dégradés élégants, glassmorphisme et icônes pour une utilisation facile.' },
-            { title: 'Application de Rencontres', desc: 'UI élégante pour application de rencontres. Cartes de profil avec swipe, feed, messages et filtres. Rose, violet et blanc ludiques avec éléments arrondis.' },
-            { title: 'Application de Lecture de Livres', desc: 'UI chaleureuse et élégante pour lecteur eBook. Bibliothèque, progression de lecture, paramètres de police et mode sombre. Tons chauds (crème, marron) et polices serif.' }
+            { title: 'Application de finances', desc: 'UI mobile moderne pour le suivi des finances personnelles. Inclut un tableau de bord avec graphiques, liste des transactions, barre de progression budgétaire et bouton pour ajouter des dépenses. Thème clair propre avec tons turquoise et blanc.' },
+            { title: 'Application de commande de repas', desc: 'UI conviviale pour commander de la nourriture. Page d\'accueil avec restaurants, plats populaires, recherche et filtres. Couleurs vives (orange, rouge), images de nourriture propres et icônes modernes.' },
+            { title: 'Application de voyage', desc: 'UI pour la planification de voyage. Aperçu du voyage, cartes d\'horaire quotidien, intégration météo et cartes. Style minimaliste avec tons bleu et beige.' },
+            { title: 'Portefeuille crypto', desc: 'UI futuriste pour portefeuille crypto. Tableau de bord de solde, transactions récentes, graphiques de valeur des pièces et interface d\'envoi/réception. Thème sombre avec bleu électrique et typographie moderne.' },
+            { title: 'Maison connectée', desc: 'UI haute technologie pour le contrôle de la maison intelligente. Interrupteurs pour lumières, température, caméras et appareils. Dégradés élégants, glassmorphisme et icônes pour une utilisation facile.' },
+            { title: 'Application de rencontres', desc: 'UI élégante pour application de rencontres. Cartes de profil avec swipe, feed, messages et filtres. Rose, violet et blanc ludiques avec éléments arrondis.' },
+            { title: 'Application de lecture', desc: 'UI chaleureuse et élégante pour lecteur eBook. Bibliothèque, progression de lecture, paramètres de police et mode sombre. Tons chauds (crème, marron) et polices serif.' }
           ],
           closeModal: 'Fermer'
         },
         finalCta: {
-          title: 'Voulez-vous impressionner vos utilisateurs avec un design parfait?',
-          button: 'Demander une Consultation Gratuite'
+          title: 'Vous voulez un design que vos utilisateurs comprennent du premier coup ?',
+          button: 'Demander un conseil gratuit'
         }
       },
       aiIntegrationApplications: {
         hero: {
-          title: 'IA dans Vos Applications: De la Vision à la Mise en Œuvre',
-          subtitle: 'Nous utilisons des techniques de machine learning pour l\'analyse de données, la création de prédictions ou des fonctionnalités d\'application intelligentes.',
-          cta: 'Demander un Devis'
+          title: 'L\'IA dans vos applications',
+          subtitle: 'Nous ajoutons du machine learning à votre application ou à votre site, pour analyser des données, faire des prévisions ou rendre les fonctionnalités plus utiles.',
+          cta: 'Demander un devis'
         },
         services: {
-          title: 'Services IA',
+          title: 'Ce que nous pouvons ajouter',
           items: [
-            { icon: '📊', title: 'Analyse de Données & Prédictions avec ML', desc: 'Extraire des insights et des prédictions de vos données.' },
-            { icon: '🔍', title: 'Détection de Modèles & Automatisation', desc: 'Reconnaissance de modèles et automatisation des processus.' },
-            { icon: '🤖', title: 'Intégration de Modèles GPT & NLP', desc: 'Conversations IA, compréhension de texte, génération automatique de contenu.' },
-            { icon: '🎯', title: 'Moteurs de Recommandation Personnalisés', desc: 'Recommandations de produits/services avec IA.' },
-            { icon: '✨', title: 'Personnalisation de Contenu', desc: 'Personnalisation IA pour chaque utilisateur.' },
-            { icon: '💬', title: 'Chatbots & Agents IA en Temps Réel', desc: 'Bots intelligents pour support, ventes, réservations.' }
+            { icon: '📊', title: 'Analyse de données et prévisions', desc: 'Extraire des insights et des prédictions de vos données.' },
+            { icon: '🔍', title: 'Détection de tendances et automatisation', desc: 'Reconnaissance de modèles et automatisation des processus.' },
+            { icon: '🤖', title: 'Modèles GPT et NLP', desc: 'Conversations IA, compréhension de texte, génération automatique de contenu.' },
+            { icon: '🎯', title: 'Recommandations de produits', desc: 'Recommandations de produits/services avec IA.' },
+            { icon: '✨', title: 'Contenu personnalisé', desc: 'Personnalisation IA pour chaque utilisateur.' },
+            { icon: '💬', title: 'Chatbots et agents IA', desc: 'Bots intelligents pour support, ventes, réservations.' }
           ]
         },
         technologies: {
-          title: 'Technologies & Plateformes',
+          title: 'Technologies et plateformes',
           tabs: [
-            { label: 'Frameworks IA' },
+            { label: 'Frameworks d\'IA' },
             { label: 'Backend' },
             { label: 'APIs' }
           ]
         },
         workflow: {
-          title: 'Comment Je Travaille',
+          title: 'Comment nous travaillons',
           items: [
-            { title: 'Analyse des Besoins', desc: 'Comprendre les objectifs, les exigences, les données.' },
-            { title: 'Collecte & Nettoyage des Données', desc: 'Collecte, nettoyage, préparation des données.' },
-            { title: 'Formation de Modèles', desc: 'Formation ML, sélection d\'algorithmes.' },
-            { title: 'Expérimentation & Tests', desc: 'Évaluation, tests, réglage fin.' },
-            { title: 'Intégration UI', desc: 'Intégration API, connexion frontend.' },
-            { title: 'Surveillance & Mises à Jour', desc: 'Surveillance continue, améliorations.' }
+            { title: 'Analyse des besoins', desc: 'Comprendre les objectifs, les exigences, les données.' },
+            { title: 'Préparation des données', desc: 'Collecte, nettoyage, préparation des données.' },
+            { title: 'Choix et entraînement du modèle', desc: 'Entraînement ML, choix des algorithmes.' },
+            { title: 'Tests', desc: 'Évaluation, tests, réglage fin.' },
+            { title: 'Intégration dans l\'application', desc: 'Intégration API, connexion frontend.' },
+            { title: 'Suivi', desc: 'Surveillance continue, améliorations.' }
           ]
         },
         useCases: {
-          title: 'Exemples d\'Utilisation',
+          title: 'Exemples d\'utilisation',
           subtitle: 'Ce que l\'IA peut faire pour vous',
           items: [
             { title: 'Pour les e-shops', desc: 'Des suggestions de produits selon ce que chaque client consulte et achète, et une recherche qui comprend ce qu\'il cherche.', tech: 'Python, TensorFlow' },
@@ -750,8 +750,8 @@ export const fr: Translation = {
           techLabel: 'Technologies:'
         },
         finalCta: {
-          title: 'Donnez de l\'intelligence à votre application',
-          button: 'Commencer Maintenant'
+          title: 'Vous voulez essayer l\'IA dans votre application ?',
+          button: 'Demander un devis'
         }
       }
     }

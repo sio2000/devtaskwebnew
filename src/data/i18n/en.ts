@@ -82,49 +82,49 @@ export const en: Translation = {
     pages: {
       webDevelopment: {
         hero: {
-          title: 'Website Development in Thessaloniki',
-          subtitle: 'Elevate your business with a website that stands out for its speed, aesthetics, and effectiveness. We create premium web experiences that turn visitors into customers.'
+          title: 'Website development in Thessaloniki',
+          subtitle: 'Fast, mobile-first websites, ready for Google, for businesses in Thessaloniki and across Greece. You see the design before any code is written, and the quote is free.'
         },
         buttons: {
-          startProject: 'Start Your Project',
-          viewSamples: 'View Samples'
+          startProject: 'Get a free quote',
+          viewSamples: 'See sample projects'
         },
         whyUs: {
-          title: 'Why Choose Us?',
-          description: 'We specialize in creating modern, fast, and efficient websites that perfectly adapt to your needs.',
+          title: 'Why choose us?',
+          description: 'We build fast, modern websites shaped around what your business needs.',
           support: 'direct support',
           transparency: 'transparency',
-          quality: 'top quality',
+          quality: 'careful work',
           fromTo: 'From the first brief to final delivery, we offer'
         },
         features: {
-          title: 'Features & Benefits',
+          title: 'What you get',
           items: [
             {
-              title: 'Impressive Design',
-              desc: 'First impressions matter. Get a website that attracts and stands out.'
+              title: 'Design made for you',
+              desc: 'First impressions matter. We design every page for your own audience and your own brand.'
             },
             {
-              title: 'Mobile-First Experience',
-              desc: 'Absolute performance and beauty on every device, for every visitor.'
+              title: 'Phone first',
+              desc: 'Most visitors arrive on a phone, so we design for the phone first and the desktop after.'
             },
             {
-              title: 'SEO from Day One',
+              title: 'SEO from day one',
               desc: 'Clean structure, fast loading and proper meta tags, so Google can find and understand every page.'
             },
             {
-              title: 'Continuous Support',
-              desc: 'I\'m with you every step of the way, with immediate technical support.'
+              title: 'Support after launch',
+              desc: 'Changes, updates and technical help when you need them.'
             }
           ]
         },
         samples: {
-          title: 'Project Samples',
-          viewProject: 'View Project'
+          title: 'Sample projects',
+          viewProject: 'View project'
         },
         process: {
-          title: 'Implementation Process',
-          description: 'We follow a structured process to ensure the success of every web development project.',
+          title: 'How we work',
+          description: 'Four steps, and you see and approve the design before any code is written.',
           steps: [
             { title: 'Analysis', desc: 'We understand your needs and goals.' },
             { title: 'Design', desc: 'We create wireframes and mockups.' },
@@ -133,10 +133,10 @@ export const en: Translation = {
           ]
         },
         technologies: {
-          title: 'Technologies & Tools'
+          title: 'Technologies and tools'
         },
         stats: {
-          title: 'At a Glance',
+          title: 'At a glance',
           items: [
             { label: 'Founded' },
             { label: 'Mobile-first on every project' },
@@ -146,29 +146,29 @@ export const en: Translation = {
       },
       mobileAppDevelopment: {
         hero: {
-          title: 'Mobile App Development for iOS and Android',
-          subtitle: 'From idea to App Store & Google Play. Expertise in iOS, Android & cross-platform solutions with focus on speed, design and security.',
-          cta: 'Request a Quote'
+          title: 'Mobile app development for iOS and Android',
+          subtitle: 'Apps for iPhone and Android, from the first idea to the App Store and Google Play. Built in Thessaloniki, with live apps such as LifeMuseum, T-Parking and GetFit.',
+          cta: 'Request a quote'
         },
         appTypes: {
-          title: 'Types of Mobile Apps',
-          description: 'Choose the type of app that best fits your needs. Each option has its own advantages and is ideal for different cases.',
+          title: 'What kind of app you need',
+          description: 'Three routes, depending on where your audience is and on your budget. We suggest the right one in the first conversation.',
           cards: {
             ios: {
-              title: 'iPhone & iPad Apps',
-              badge: 'Best for Apple users',
-              description: 'Ideal if your audience primarily uses iPhone or iPad. Offers the smoothest experience and fully utilizes Apple\'s capabilities.',
+              title: 'iPhone and iPad apps',
+              badge: 'App Store',
+              description: 'For an audience that mostly uses iPhone or iPad. Makes full use of the camera, notifications and Apple Pay.',
               detail: 'Easy distribution via App Store.'
             },
             android: {
-              title: 'Android Apps',
-              badge: 'Best for Android users',
-              description: 'The best choice if your audience has Android devices. Offers excellent performance and user experience on all Android phones and tablets.',
+              title: 'Android apps',
+              badge: 'Google Play',
+              description: 'For an audience on Android phones and tablets, which are most of the phones in Greece.',
               detail: 'Distribution via Google Play Store.'
             },
             pwa: {
-              title: 'Progressive Web Apps',
-              badge: 'Best for all devices',
+              title: 'Progressive web apps',
+              badge: 'Browser',
               description: 'Works on every mobile or computer, without installation. Ideal for simple access and low development cost.',
               detail: 'Opens from browser, added to home screen.'
             }
@@ -182,180 +182,180 @@ export const en: Translation = {
           ]
         },
         advantages: {
-          title: 'Advantages',
+          title: 'Why choose us?',
           items: [
-            { title: 'Speed & Performance', desc: 'Apps that load instantly and work flawlessly.' },
-            { title: 'Security First', desc: 'Encryption, secure data management, GDPR.' },
-            { title: 'Amazing UI/UX Design', desc: 'User experience that stands out and impresses.' },
-            { title: 'App Store Ready', desc: 'Publication & support from day one.' }
+            { title: 'Fast on every phone', desc: 'We test on small and older devices too, not only on new ones.' },
+            { title: 'Security and GDPR', desc: 'Encryption, secure sign in and proper handling of personal data.' },
+            { title: 'Design users understand', desc: 'Few steps, clear screens, buttons that are easy to reach with a thumb.' },
+            { title: 'Publishing to the stores', desc: 'We handle the App Store and Google Play submission and the replies to their review.' }
           ]
         },
         process: {
-          title: 'Implementation Process',
-          description: 'We follow a structured process to ensure the success of every mobile app development project.',
+          title: 'How we work',
+          description: 'From the first conversation to the updates after launch.',
           steps: [
-            { title: 'Idea Discovery', desc: 'Discussion, analysis, goals.' },
-            { title: 'UI/UX Design', desc: 'Wireframes, prototypes, design.' },
-            { title: 'Implementation', desc: 'Development, testing, optimization.' },
-            { title: 'Launch', desc: 'App Store, Google Play, support.' },
-            { title: 'Support', desc: 'Continuous improvement & updates.' }
+            { title: 'The idea', desc: 'Discussion, analysis, goals.' },
+            { title: 'Design', desc: 'Wireframes, prototypes, design.' },
+            { title: 'Development', desc: 'Development, testing, optimization.' },
+            { title: 'Launch', desc: 'Publishing on the App Store and Google Play.' },
+            { title: 'Support', desc: 'Updates and improvements after launch.' }
           ]
         },
         useCases: {
-          title: 'Use Cases',
-          subtitle: 'Apps that cover every need',
+          title: 'Who it is for',
+          subtitle: 'Some of the kinds of apps we design and build.',
           items: [
-            { title: 'E-commerce', desc: 'Mobile apps for e-stores.' },
-            { title: 'Health & Wellness', desc: 'Apps for health, fitness, wellness.' },
+            { title: 'E-commerce', desc: 'Mobile apps for online stores.' },
+            { title: 'Health and fitness', desc: 'Apps for health, fitness and wellbeing.' },
             { title: 'Education', desc: 'Educational apps, e-learning, quizzes.' },
-            { title: 'On-Demand', desc: 'Delivery, booking, on-demand services.' },
+            { title: 'Bookings and delivery', desc: 'Delivery, bookings and on-demand services.' },
             { title: 'Social', desc: 'Social networking, chat, communities.' }
           ]
         },
         tools: {
-          title: 'Tools & Technologies'
+          title: 'Tools and technologies'
         },
         uiSamples: {
-          title: 'UI/UX App Samples',
-          description: 'See some examples of modern UI/UX design for apps that cover different needs and industries. Each sample is accompanied by a description and the corresponding graphic.',
+          title: 'Sample app screens',
+          description: 'Example screen designs for different industries. Tap a sample to see it larger.',
           apps: {
             finance: {
-              title: 'Finance App',
+              title: 'Finance app',
               description: 'Modern mobile UI for tracking personal finances. Includes dashboard with charts, transaction list, budget progress bar, and button to add expenses. Clean light theme with teal and white tones.'
             },
             food: {
-              title: 'Food Ordering App',
+              title: 'Food ordering app',
               description: 'Friendly UI for food ordering. Home screen with restaurants, popular dishes, search and filters. Vibrant colors (orange, red), clean food images and modern icons.'
             },
             travel: {
-              title: 'Travel Planner App',
-              description: 'Beautiful UI for travel planning. Trip overview, daily schedule cards, weather forecast integration, and maps. Minimalist style with blue and beige tones.'
+              title: 'Travel planner app',
+              description: 'UI for travel planning. Trip overview, daily schedule cards, weather forecast integration, and maps. Minimalist style with blue and beige tones.'
             },
             crypto: {
-              title: 'Crypto Wallet App',
+              title: 'Crypto wallet app',
               description: 'Futuristic UI for crypto wallet. Balance dashboard, recent transactions, currency value charts, and send/receive interface. Dark theme with electric blue and modern typography.'
             },
             smartHome: {
-              title: 'Smart Home App',
+              title: 'Smart home app',
               description: 'High-tech UI for smart home control. Switches for lights, temperature, cameras, and devices. Sleek gradients, glassmorphism, and icons for easy handling.'
             },
             dating: {
-              title: 'Dating App',
+              title: 'Dating app',
               description: 'Stylish UI for dating app. Profile cards with swipe, feed, messages, and filters. Playful pink, purple, and white with rounded elements.'
             },
             book: {
-              title: 'Book Reading App',
+              title: 'Book reading app',
               description: 'Warm and elegant UI for eBook reader. Library, reading progress, font settings, and night mode. Warm tones (cream, brown) and serif fonts.'
             }
           },
           modalClose: 'Close'
         },
         portfolio: {
-          title: 'App Work Samples',
-          viewApp: 'View App'
+          title: 'Apps we have built',
+          viewApp: 'View app'
         },
         finalCta: {
-          title: 'Have an Idea for a Mobile App? Let\'s Build It Together.',
-          button: 'Request a Quote'
+          title: 'Have an idea for an app? Let\'s build it together.',
+          button: 'Request a quote'
         }
       },
       ecommerceDevelopment: {
         hero: {
-          title: 'E-shop Development in Thessaloniki',
-          subtitle: 'Custom E-shops for every need and device',
-          cta: 'Request a Quote'
+          title: 'E-shop development in Thessaloniki',
+          subtitle: 'Custom e-shops with online payments, a fast checkout and easy product management, for businesses across Greece.',
+          cta: 'Request a quote'
         },
         offers: {
-          title: 'What We Offer',
+          title: 'What we take on',
           items: [
-            { title: 'Custom E-shop', desc: 'Design & development of customized e-shop.' },
-            { title: 'Responsive Design', desc: 'Perfect experience on desktop & mobile.' },
-            { title: 'ERP/CRM Integration', desc: 'Integration with third-party systems.' },
-            { title: 'Automated Workflows', desc: 'Automatic order management.' },
-            { title: 'Payments', desc: 'Viva, PayPal, cards, multiple methods.' },
-            { title: 'Product Management', desc: 'Easy management of products & categories.' },
-            { title: 'SEO Friendly', desc: 'Search engine friendly implementation.' }
+            { title: 'Custom e-shop', desc: 'Design and development of an e-shop built for you.' },
+            { title: 'Right on every screen', desc: 'Buying is just as easy on a phone, a tablet and a computer.' },
+            { title: 'ERP and CRM connection', desc: 'Integration with the systems you already use.' },
+            { title: 'Automated flows', desc: 'Orders handled automatically.' },
+            { title: 'Payments', desc: 'Viva, PayPal, cards and other methods.' },
+            { title: 'Product management', desc: 'Products, categories and stock from one simple panel.' },
+            { title: 'Ready for Google', desc: 'Built so search engines can read every product page.' }
           ]
         },
         technologies: {
           title: 'Technologies',
           tabs: [
-            { label: 'E-commerce Platforms' },
-            { label: 'Payments & Analytics' },
-            { label: 'APIs & Headless' }
+            { label: 'E-commerce platforms' },
+            { label: 'Payments and analytics' },
+            { label: 'APIs and headless' }
           ]
         },
         useCases: {
-          title: 'Use Cases',
+          title: 'Who it is for',
           items: [
-            { title: 'B2C / Retail', desc: 'Online stores for consumers.' },
-            { title: 'B2B Portal', desc: 'Platforms for resellers & partners.' },
-            { title: 'Marketplace', desc: 'Multi-stores & markets.' },
-            { title: 'Multilingual', desc: 'Support for multiple languages & countries.' }
+            { title: 'Retail (B2C)', desc: 'Online stores for consumers.' },
+            { title: 'B2B portal', desc: 'Platforms for resellers and partners.' },
+            { title: 'Marketplace', desc: 'Many sellers in one store.' },
+            { title: 'Multilingual', desc: 'Selling in more languages and countries.' }
           ]
         },
         uxFocus: {
-          title: 'UX Design Focus',
+          title: 'Where the design matters most',
           items: [
-            { title: 'Mobile-first', desc: 'Priority on mobile experience.' },
-            { title: 'Fast Checkout', desc: 'Instant and friendly purchase process.' },
-            { title: 'Real-time Warehouse', desc: 'Inventory management & tracking.' },
-            { title: 'Conversion Design', desc: 'Design aimed at making every purchase easy to complete.' }
+            { title: 'Phone first', desc: 'The phone experience comes first.' },
+            { title: 'Fast checkout', desc: 'A short, clear way to pay.' },
+            { title: 'Live stock', desc: 'Stock management and tracking.' },
+            { title: 'Made for buying', desc: 'Designed so every purchase is easy to complete.' }
           ]
         },
         portfolio: {
-          title: 'Live Projects with Online Payments & Bookings',
-          viewProject: 'View Project'
+          title: 'Live projects with online payments and bookings',
+          viewProject: 'View project'
         },
         finalCta: {
-          title: 'Turn visits into sales',
-          button: 'Get Started Now'
+          title: 'Want an online store that sells?',
+          button: 'Request a quote'
         }
       },
       videoAnimationProduction: {
         hero: {
-          title: 'Video & Animation Production That Impresses',
-          subtitle: 'Creative video and animation production for promotional, educational, or commercial purposes.',
-          cta: 'Request a Quote',
-          viewExamples: 'Video Types',
-          contact: 'Contact Us'
+          title: 'Video and animation production for businesses',
+          subtitle: 'Video and animation, made and edited for promotional, training or commercial use.',
+          cta: 'Request a quote',
+          viewExamples: 'Video types',
+          contact: 'Contact us'
         },
         offers: {
-          title: 'What We Offer',
+          title: 'What we take on',
           items: [
-            { title: 'Video Production & Editing' },
-            { title: '2D & 3D Animation' },
-            { title: 'Motion Graphics' },
-            { title: 'Promotional Videos' },
-            { title: 'Educational Videos' },
-            { title: 'Commercial & Product Videos' },
-            { title: 'Social Media Clips' },
-            { title: 'Video Content Strategy' }
+            { title: 'Video production and editing' },
+            { title: '2D and 3D animation' },
+            { title: 'Motion graphics' },
+            { title: 'Promotional videos' },
+            { title: 'Training videos' },
+            { title: 'Product videos' },
+            { title: 'Videos for social media' },
+            { title: 'Video content plan' }
           ]
         },
         process: {
-          title: 'Our Production Process',
+          title: 'How we work',
           items: [
-            { title: 'Consultation & Requirement Gathering' },
-            { title: 'Strategy & Scriptwriting' },
-            { title: 'Video & Animation Production' },
-            { title: 'Editing & Refinement' },
-            { title: 'Delivery & Support' }
+            { title: 'A talk about the goal' },
+            { title: 'Script and storyboard' },
+            { title: 'Filming and animation' },
+            { title: 'Editing and revisions' },
+            { title: 'Delivery in every format' }
           ]
         },
         whyUs: {
-          title: 'Why Choose DevTaskHub?',
+          title: 'Why choose us?',
           items: [
-            'Professional production quality',
-            'Creative and unique approach',
-            'Experience across video and animation types',
-            'Collaboration from concept to delivery',
-            'Compatible with all platforms and devices',
-            'Post-delivery support'
+            'One person in charge from idea to delivery',
+            'A script written for your own goal',
+            'Vertical and horizontal formats for every platform',
+            'Captions for people watching without sound',
+            'Revisions before the final delivery',
+            'Support after delivery'
           ]
         },
         videoTypes: {
-          title: 'Types of Video We Make',
+          title: 'Types of video we make',
           subtitle: 'The images are illustrative. Every video is planned from scratch around your goal.',
           items: [
             { title: 'Promo for your business', desc: 'Filming, editing and motion graphics that show your space, products or services.' },
@@ -366,36 +366,36 @@ export const en: Translation = {
           ]
         },
         finalCta: {
-          title: 'Have a project or idea for video & animation? Let\'s talk!',
-          button: 'Request a Quote',
-          callUs: 'Call Us'
+          title: 'Have an idea for a video? Let\'s talk it through.',
+          button: 'Request a quote',
+          callUs: 'Call us'
         }
       },
       socialMediaManagement: {
         hero: {
-          title: 'Social Media Management',
-          subtitle: 'Strategy & daily management of social profiles for professionals and businesses. We provide creative content, scheduled posts, strategy, community, analytics and advertising: all to grow your brand and increase engagement.',
-          cta: 'Request a Proposal',
-          viewTransformations: 'Sample Transformations'
+          title: 'Social media management',
+          subtitle: 'Strategy and day to day management of your social accounts: content, scheduled posts, replies to your audience, ads and a monthly report with the real numbers.',
+          cta: 'Request a proposal',
+          viewTransformations: 'See logo samples'
         },
         services: {
-          title: 'What We Offer',
+          title: 'What we take on',
           items: [
-            { title: 'Content Strategy & Planning', desc: 'Analytical strategy, themes, calendar and scheduled posts.' },
-            { title: 'Visual Content Creation', desc: 'Graphics, Reels, Stories, videos and photos that stand out.' },
-            { title: 'Social Ads', desc: 'Meta Ads, TikTok, Instagram, LinkedIn: campaigns with a clear goal and proper tracking.' },
-            { title: 'Community Management', desc: 'Interaction, responses, comment & DM management.' },
-            { title: 'Reports & Insights', desc: 'Detailed reports, statistics and improvement suggestions.' },
-            { title: 'AI-Enhanced Content', desc: 'Using AI for ideas, captions, hashtags and optimization.' }
+            { title: 'Strategy and posting plan', desc: 'A detailed strategy, themes, a calendar and scheduled posts.' },
+            { title: 'Visual content', desc: 'Graphics, Reels, Stories, videos and photos in the style of your brand.' },
+            { title: 'Social ads', desc: 'Meta Ads, TikTok, Instagram, LinkedIn: campaigns with a clear goal and proper tracking.' },
+            { title: 'Community management', desc: 'Replies to comments and messages.' },
+            { title: 'Reports and takeaways', desc: 'Detailed reports, statistics and suggestions for what to improve.' },
+            { title: 'Help from AI', desc: 'AI for ideas, first drafts and hashtags, with a final check by a person.' }
           ]
         },
         platforms: {
-          title: 'Platforms We Support'
+          title: 'Platforms we support'
         },
         logoTransformations: {
-          title: 'Your Logo in New Styles for Social Media',
+          title: 'Your logo in new styles for social media',
           subtitle: 'A logo has to stand out in a tiny profile picture and in a fast moving feed. See how one simple logo can take on different styles for posts, Reels and Stories, so people recognise your brand at a glance.',
-          whyUsTitle: 'How We Work on Social Media',
+          whyUsTitle: 'How we work on social media',
           whyUsItems: [
             'Strategic analysis of your audience and the trends',
             'Content made for each platform',
@@ -404,112 +404,112 @@ export const en: Translation = {
           ],
           promiseTitle: 'Honest reports',
           promiseDesc: 'You see the real numbers of your accounts, exactly as the platforms report them. We do not promise going viral, we work for steady progress.',
-          showcaseTitle: 'Logo Transformation Samples for Social Media',
+          showcaseTitle: 'Logo style samples for social media',
           items: [
-            { title: 'Knitted Style', desc: 'Logo in knitted style with texture that resembles knitted fabric.' },
-            { title: 'Balloon Style', desc: 'The same logo in balloon style with aerodynamic shapes and elasticity.' },
-            { title: 'Jersey Emblem Style', desc: 'Logo in jersey emblem style with sports appeal and team spirit.' },
-            { title: 'Water Style', desc: 'Logo in water style with fluid effects and flowing shapes.' },
-            { title: 'Skyscraper Windows Style', desc: 'Logo in style that resembles skyscraper windows with geometric shapes.' }
+            { title: 'Knitted style', desc: 'Logo in knitted style with texture that resembles knitted fabric.' },
+            { title: 'Balloon style', desc: 'The same logo in balloon style with aerodynamic shapes and elasticity.' },
+            { title: 'Jersey emblem style', desc: 'Logo in jersey emblem style with sports appeal and team spirit.' },
+            { title: 'Water style', desc: 'Logo in water style with fluid effects and flowing shapes.' },
+            { title: 'Skyscraper windows style', desc: 'Logo in style that resembles skyscraper windows with geometric shapes.' }
           ],
           clickToZoom: 'Click to zoom',
           closeModal: 'Close'
         },
         trends: {
-          title: 'Social Media Trends & Insights',
+          title: 'What is changing on social media',
           items: [
-            { title: 'Video Content Growth', desc: 'Video content dominates social media, increasing engagement and brand reach.' },
-            { title: 'Stories & Reels', desc: 'Stories and Reels offer instant interaction and create loyal audiences.' },
-            { title: 'AI & Automation', desc: 'Using AI for planning, analysis and content automation is now essential.' },
-            { title: 'Micro-Influencers', desc: 'Micro-influencers bring authenticity and higher engagement to specialized audiences.' },
-            { title: 'Analytics & Insights', desc: 'Data analysis leads to better decisions and strategy optimization.' },
-            { title: 'Personalized Content', desc: 'Personalized content increases interaction and connection with the brand.' }
+            { title: 'More video', desc: 'Video now leads on social media and gets brands more engagement and reach.' },
+            { title: 'Stories and Reels', desc: 'Stories and Reels get quick reactions and build a loyal audience.' },
+            { title: 'AI and automation', desc: 'AI now helps with planning, analysis and the routine parts of content.' },
+            { title: 'Micro influencers', desc: 'Micro-influencers bring authenticity and higher engagement to specialized audiences.' },
+            { title: 'Data and analysis', desc: 'Reading the data leads to better decisions and a better strategy.' },
+            { title: 'Personalised content', desc: 'Personalized content increases interaction and connection with the brand.' }
           ]
         },
         workflow: {
-          title: 'How We Work',
+          title: 'How we work',
           items: [
-            { title: 'Profile Analysis', desc: 'Reviewing presence & goals.' },
-            { title: 'Strategy Creation', desc: 'Planning & theme development.' },
-            { title: 'Creative & Content', desc: 'Producing visuals, videos, captions.' },
-            { title: 'Posting & Engagement', desc: 'Publishing & community management.' },
-            { title: 'Analytics & Optimization', desc: 'Reports & suggestions.' }
+            { title: 'Profile review', desc: 'A look at your current presence and goals.' },
+            { title: 'Strategy', desc: 'Plan, themes and calendar.' },
+            { title: 'Creative and content', desc: 'Visuals, videos and captions.' },
+            { title: 'Posting and audience', desc: 'Publishing, comments and messages.' },
+            { title: 'Report and improve', desc: 'What worked and what we change next month.' }
           ]
         },
         finalCta: {
-          title: 'Upgrade your socials. Contact us now.',
-          button: 'Get Started Today'
+          title: 'Want your social accounts to bring in customers?',
+          button: 'Request a proposal'
         }
       },
       uxUIDesign: {
         hero: {
           title: 'UX/UI Design',
-          subtitle: 'We design user-friendly and efficient interfaces with emphasis on usability and experience.',
-          cta: 'Request a Quote',
-          viewSamples: 'View Samples'
+          subtitle: 'We design clear, easy interfaces for websites and apps, so people find what they came for.',
+          cta: 'Request a quote',
+          viewSamples: 'See samples'
         },
         services: {
-          title: 'UX/UI Services',
-          description: 'We design premium interfaces for web & mobile, with emphasis on usability, aesthetics and results.',
+          title: 'UX/UI services',
+          description: 'Interfaces for web and mobile, built so the user quickly finds what they are looking for.',
           items: [
-            { title: 'Interface Design for Web & Mobile', desc: 'UI for websites, applications, SaaS, mobile.' },
-            { title: 'Interactive Prototypes', desc: 'Figma, Adobe XD, clickable prototypes.' },
-            { title: 'User Flows & Wireframing', desc: 'Flow diagrams, wireframes, architecture.' },
-            { title: 'UX Research & Personas', desc: 'User research, personas, user journeys.' },
-            { title: 'Existing UI Optimization', desc: 'Redesign, usability audit, improvements.' },
-            { title: 'Responsive Design', desc: 'Adaptation for every device & screen.' },
-            { title: 'Testing & Iteration', desc: 'A/B testing, feedback, continuous improvement.' }
+            { title: 'Interfaces for web and mobile', desc: 'UI for websites, applications, SaaS, mobile.' },
+            { title: 'Interactive prototypes', desc: 'Figma, Adobe XD, clickable prototypes.' },
+            { title: 'User flows and wireframes', desc: 'Flow diagrams, wireframes, architecture.' },
+            { title: 'User research and personas', desc: 'User research, personas, user journeys.' },
+            { title: 'Improving an existing UI', desc: 'Redesign, usability audit, improvements.' },
+            { title: 'Responsive design', desc: 'Works on every device and screen size.' },
+            { title: 'Testing and improvements', desc: 'A/B testing, feedback, continuous improvement.' }
           ]
         },
         methodology: {
           title: 'Methodology',
           items: [
-            { title: 'Understanding Needs', desc: 'Discussion, goals, analysis.' },
-            { title: 'User Research', desc: 'Personas, user journeys, pain points.' },
-            { title: 'Wireframe Design', desc: 'Structure, flows, wireframes.' },
-            { title: 'UI Creation with Design System', desc: 'Style, components, consistency.' },
-            { title: 'Adaptation & Evaluation', desc: 'Testing, feedback, iteration.' }
+            { title: 'Understanding the needs', desc: 'Discussion, goals, analysis.' },
+            { title: 'User research', desc: 'Personas, user journeys, pain points.' },
+            { title: 'Wireframes', desc: 'Structure, flows, wireframes.' },
+            { title: 'UI with a design system', desc: 'Style, components, consistency.' },
+            { title: 'Testing and review', desc: 'Testing, feedback, iteration.' }
           ]
         },
         samples: {
-          title: 'UI/UX Application Samples',
-          description: 'View some examples of modern UI/UX design for applications covering different needs and industries. Each sample is accompanied by a description and the corresponding graphic.',
+          title: 'Sample app screens',
+          description: 'Example screen designs for different industries. Tap a sample to see it larger.',
           apps: [
-            { title: 'Finance App', desc: 'Modern mobile UI for tracking personal finances. Includes dashboard with charts, transaction list, budget progress bar and button to add expenses. Clean light theme with teal and white tones.' },
-            { title: 'Food Ordering App', desc: 'Friendly UI for ordering food. Homepage with restaurants, popular dishes, search and filters. Vibrant colors (orange, red), clean food images and modern icons.' },
-            { title: 'Travel Planner App', desc: 'Beautiful UI for travel planning. Trip overview, daily schedule cards, weather forecast integration and maps. Minimalist style with blue and beige tones.' },
-            { title: 'Crypto Wallet App', desc: 'Futuristic UI for crypto wallet. Balance dashboard, recent transactions, coin value charts and send/receive interface. Dark theme with electric blue and modern typography.' },
-            { title: 'Smart Home Control App', desc: 'High-tech UI for smart home control. Switches for lights, temperature, cameras and devices. Sleek gradients, glassmorphism and icons for easy operation.' },
-            { title: 'Dating App', desc: 'Stylish UI for dating app. Profile cards with swipe, feed, messages and filters. Playful pink, purple and white with rounded elements.' },
-            { title: 'Book Reading App', desc: 'Warm and elegant UI for eBook reader. Library, reading progress, font settings and night mode. Warm tones (cream, brown) and serif fonts.' }
+            { title: 'Finance app', desc: 'Modern mobile UI for tracking personal finances. Includes dashboard with charts, transaction list, budget progress bar and button to add expenses. Clean light theme with teal and white tones.' },
+            { title: 'Food ordering app', desc: 'Friendly UI for ordering food. Homepage with restaurants, popular dishes, search and filters. Vibrant colors (orange, red), clean food images and modern icons.' },
+            { title: 'Travel planner app', desc: 'UI for travel planning. Trip overview, daily schedule cards, weather forecast integration and maps. Minimalist style with blue and beige tones.' },
+            { title: 'Crypto wallet app', desc: 'Futuristic UI for crypto wallet. Balance dashboard, recent transactions, coin value charts and send/receive interface. Dark theme with electric blue and modern typography.' },
+            { title: 'Smart home app', desc: 'High-tech UI for smart home control. Switches for lights, temperature, cameras and devices. Sleek gradients, glassmorphism and icons for easy operation.' },
+            { title: 'Dating app', desc: 'Stylish UI for dating app. Profile cards with swipe, feed, messages and filters. Playful pink, purple and white with rounded elements.' },
+            { title: 'Book reading app', desc: 'Warm and elegant UI for eBook reader. Library, reading progress, font settings and night mode. Warm tones (cream, brown) and serif fonts.' }
           ],
           closeModal: 'Close'
         },
         finalCta: {
-          title: 'Want to impress your users with flawless design?',
-          button: 'Request Free Consultation'
+          title: 'Want a design your users understand at first glance?',
+          button: 'Ask for free advice'
         }
       },
       seoWebsiteOptimization: {
         hero: {
-          title: 'SEO in Thessaloniki: Website Optimization for Google and AI',
-          subtitle: 'Boost your website\'s Google ranking with technical SEO, content optimization, and modern strategies. Professional analysis, measurable results, and increased organic traffic.',
-          cta: 'Request SEO Audit'
+          title: 'SEO in Thessaloniki: website optimization for Google and AI',
+          subtitle: 'Technical SEO, content and structured data, so your website shows up on Google and AI search tools mention it. With a written audit at the start and reports from your own data.',
+          cta: 'Request an SEO audit'
         },
         services: {
-          title: 'SEO Services',
+          title: 'What it includes',
           items: [
             { title: 'On-page SEO', desc: 'Content optimization, headers, meta tags.' },
-            { title: 'Technical SEO', desc: 'Speed, schema, mobile optimization, crawlability.' },
-            { title: 'Keyword Research', desc: 'Research and analysis of keywords.' },
-            { title: 'Competitor Analysis', desc: 'Comparison with competitors, opportunities.' },
-            { title: 'Google Search Console & Analytics', desc: 'Connection, monitoring, insights.' },
-            { title: 'Content Strategy', desc: 'Content strategy for SEO.' },
-            { title: 'SEO Reports & Dashboard', desc: 'Detailed reports and dashboards.' }
+            { title: 'Technical SEO', desc: 'Speed, schema, mobile display and correct indexing.' },
+            { title: 'Keyword research', desc: 'The searches your customers actually make.' },
+            { title: 'Competitor analysis', desc: 'Comparison with competitors, opportunities.' },
+            { title: 'Google Search Console and Analytics', desc: 'Connection, monitoring, insights.' },
+            { title: 'Content plan', desc: 'Which pages to write and what each one answers.' },
+            { title: 'SEO reports', desc: 'Detailed reports and dashboards.' }
           ]
         },
         measure: {
-          title: 'What We Measure and Improve',
+          title: 'What we measure and improve',
           subtitle: 'We do not promise numbers before we have seen your website. We track what shows whether SEO is working and show it to you with your own data.',
           items: [
             { title: 'Organic traffic', desc: 'How many people arrive from Google without ads, and which pages they land on.' },
@@ -520,7 +520,7 @@ export const en: Translation = {
           chartTitle: 'You see the progress in every report'
         },
         reporting: {
-          title: 'How You See the Progress',
+          title: 'How you see the progress',
           items: [
             { title: 'Initial SEO audit', desc: 'A written list of what we found on your website and what we fix first.' },
             { title: 'Data from the source', desc: 'The numbers come from Google Search Console and Google Analytics, not from our own estimates.' },
@@ -529,38 +529,38 @@ export const en: Translation = {
           ]
         },
         workflow: {
-          title: 'How We Work',
+          title: 'How we work',
           items: [
-            { title: 'SEO Audit', desc: 'Website analysis & technical review.' },
-            { title: 'Analysis & Strategy', desc: 'Research, goals, action plan.' },
-            { title: 'Technical Implementation', desc: 'Application of improvements & changes.' },
-            { title: 'Monitoring & Optimization', desc: 'Continuous analysis & adjustment.' }
+            { title: 'SEO audit', desc: 'Website analysis and technical review.' },
+            { title: 'Strategy', desc: 'Research, goals, action plan.' },
+            { title: 'Implementation', desc: 'The fixes and changes go live on the website.' },
+            { title: 'Monitoring', desc: 'We measure, report and adjust.' }
           ]
         },
         finalCta: {
-          title: 'Want to appear on Google\'s first page?',
-          button: 'Request Free SEO Analysis'
+          title: 'Want people to find you on Google?',
+          button: 'Request a free SEO review'
         }
       },
       chatbotsAIAgents: {
         hero: {
-          title: 'Chatbots & AI Agents for Businesses',
-          subtitle: 'Smart digital assistants that automate communication, improve customer experience and increase your business efficiency. Support for Facebook Messenger, WhatsApp, websites, mobile apps & custom platforms.',
-          cta: 'Request Demo'
+          title: 'Chatbots and AI agents for businesses',
+          subtitle: 'Digital assistants that answer your customers around the clock, book appointments and collect contact details. On your website, on WhatsApp, on Messenger or inside your app.',
+          cta: 'Request a demo'
         },
         advantages: {
-          title: 'Advantages & Applications',
+          title: 'What it can do for you',
           items: [
-            { title: 'Automatic customer service', desc: '24/7 responses, no waiting.' },
-            { title: 'Lead & booking collection', desc: 'Automatic collection of information and bookings.' },
-            { title: 'Sales via chat', desc: 'Increase sales with conversational commerce.' },
-            { title: 'FAQ & Support Bots', desc: 'Instant response to frequent questions.' },
-            { title: 'Internal bots', desc: 'Process automation for your team.' }
+            { title: 'Customer service on autopilot', desc: 'Answers at any hour, with no waiting.' },
+            { title: 'Contacts and bookings', desc: 'Collects contact details and bookings for you.' },
+            { title: 'Sales through chat', desc: 'Suggests products and guides the customer to checkout.' },
+            { title: 'Answers to common questions', desc: 'An instant reply to the questions you get every day.' },
+            { title: 'Bots for your team', desc: 'Automates internal routine tasks.' }
           ]
         },
         technologies: {
-          title: 'Technologies & Platforms',
-          subtitle: 'Chatbots and AI agents connect with the most modern communication platforms and technologies, such as Messenger, WhatsApp, Instagram, Webchat, Slack, and APIs. This way, your business can offer automated, instant and personalized service on every channel your customers use.',
+          title: 'Technologies and platforms',
+          subtitle: 'The same assistant can answer on Messenger, WhatsApp, Instagram, your website chat and your team\'s Slack.',
           items: [
             { name: 'Dialogflow' },
             { name: 'Rasa' },
@@ -575,110 +575,110 @@ export const en: Translation = {
           ]
         },
         future: {
-          title: 'The future of communication is here',
-          description: 'Chatbots and AI agents are transforming the way businesses communicate with their customers. They provide instant responses, automate processes, collect leads and offer personalized experience 24/7. They integrate easily into websites, social media and applications, providing competitive advantage and time savings.',
+          title: 'What the business gains',
+          description: 'The customer gets an answer right away, even at midnight. You win back the time spent on the same questions every day, and the hard cases go to a person.',
           items: [
-            'Automatic customer service & support',
-            'Lead collection and management',
-            'Personalized responses with AI',
-            'Integration on every platform',
-            'Conversation analysis & statistics'
+            'Customer service and support on autopilot',
+            'Contact details collected and organised',
+            'Answers based on your own content',
+            'Works on every channel you use',
+            'Conversation statistics'
           ]
         },
         collaboration: {
-          title: 'Collaborate with AI Agent',
-          description: 'Create your own digital assistant or chatbot with advanced AI capabilities, natural language and automations that match your business needs. Enhance service, automate processes and offer unique experience to your customers.',
+          title: 'Your own AI assistant',
+          description: 'We train it on your own texts, price lists and common questions, and connect it to the tools you already use.',
           items: [
-            'Personalized responses 24/7',
-            'Integration with social, site, apps',
-            'Lead & booking collection',
-            'Advanced conversation analysis',
-            'Easy management & training'
+            'Answers around the clock',
+            'Connected to social media, website and apps',
+            'Contacts and bookings',
+            'Conversation analysis',
+            'Easy to manage and update'
           ],
-          cta: 'Request a Quote'
+          cta: 'Request a quote'
         }
       },
       databaseCloudInfrastructure: {
         hero: {
-          title: 'Database & Cloud Infrastructure',
-          subtitle: 'We manage databases and implement secure, scalable cloud-based solutions.',
-          cta: 'Request a Quote',
-          learnMore: 'Learn More'
+          title: 'Databases and cloud infrastructure',
+          subtitle: 'We set up and look after databases and secure cloud infrastructure that grows with your business.',
+          cta: 'Request a quote',
+          learnMore: 'Learn more'
         },
         services: {
-          title: 'Our Services',
-          description: 'We deliver cloud infrastructure, database and security solutions for every need.',
+          title: 'What we take on',
+          description: 'Databases and cloud infrastructure for websites, apps and internal tools.',
           items: [
-            { title: 'Cloud Infrastructure Setup' },
-            { title: 'SQL & NoSQL Database Management' },
-            { title: 'Data Security & Backup Solutions' },
-            { title: 'Scalability & Performance Optimization' },
-            { title: 'Monitoring & Support' }
+            { title: 'Cloud infrastructure setup' },
+            { title: 'SQL and NoSQL databases' },
+            { title: 'Data security and backups' },
+            { title: 'Scaling and performance' },
+            { title: 'Monitoring and support' }
           ]
         },
         workflow: {
-          title: 'How We Work',
-          description: 'We follow a structured process to ensure project success.',
+          title: 'How we work',
+          description: 'Four steps, with a security check before anything goes to production.',
           items: [
-            { title: 'Infrastructure Design' },
-            { title: 'Implementation & Configuration' },
-            { title: 'Security Auditing' },
-            { title: 'Monitoring & Support' }
+            { title: 'Infrastructure design' },
+            { title: 'Setup and configuration' },
+            { title: 'Security check' },
+            { title: 'Monitoring and support' }
           ]
         },
         whoWeServe: {
-          title: 'Who We Serve',
+          title: 'Who we work with',
           items: [
             { title: 'Businesses with large data needs' },
             { title: 'Startups needing flexible solutions' },
-            { title: 'Developers & DevOps teams' }
+            { title: 'Developers and DevOps teams' }
           ]
         },
         whyUs: {
-          title: 'Why Choose Us?',
+          title: 'Why choose us?',
           items: [
             'Experience with Supabase, Neon, Netlify and Vercel',
-            'Secure & reliable implementations',
-            'Custom-tailored solutions',
+            'Secure and reliable setups',
+            'Built for your own needs',
             'Support 7 days a week',
             'Continuous performance tuning'
           ]
         },
         finalCta: {
-          title: 'Need secure, scalable database and cloud solutions? Contact us!',
-          button: 'Request a Quote',
-          backHome: 'Back to Home'
+          title: 'Need a database or cloud setup that holds up?',
+          button: 'Request a quote',
+          backHome: 'Back to home'
         }
       },
       gameDevelopment: {
         hero: {
-          title: 'Innovative Game Development Services',
-          subtitle: 'Develop your next successful game with expertise, creativity, and cutting-edge technology.',
-          cta: 'Start Your Game Project'
+          title: 'Game development',
+          subtitle: 'Games for mobile, web and VR, from the first idea to launch.',
+          cta: 'Request a quote'
         },
         services: {
-          title: 'Our Services',
+          title: 'What we take on',
           items: [
-            { title: 'Mobile Game Development', desc: 'Game creation for iOS & Android with top UX.' },
-            { title: 'VR/AR Experiences', desc: 'Immersive virtual & augmented reality experiences.' },
-            { title: 'Multiplayer Online Games', desc: 'Online multiplayer with stability & scaling.' },
-            { title: 'Game Design & Storytelling', desc: 'Gameplay, character & story design.' }
+            { title: 'Mobile games', desc: 'Games for iOS and Android with controls made for touch.' },
+            { title: 'VR and AR experiences', desc: 'Virtual and augmented reality for exhibitions and presentations.' },
+            { title: 'Online multiplayer', desc: 'Games for many players that stay stable as the audience grows.' },
+            { title: 'Game design and story', desc: 'Gameplay, characters and narrative.' }
           ]
         },
         process: {
-          title: 'Development Process',
+          title: 'How we work',
           items: [
-            { step: 'Concept & Storyboarding', desc: 'Idea, script, characters, wireframes.' },
-            { step: 'Prototype & Design', desc: 'Prototype creation, UI/UX & art assets.' },
-            { step: 'Development & Testing', desc: 'Implementation, testing & optimization.' },
-            { step: 'Launch & Support', desc: 'Launch, updates & support.' }
+            { step: 'Idea and storyboard', desc: 'Idea, script, characters, wireframes.' },
+            { step: 'Prototype and design', desc: 'A first prototype, UI and art assets.' },
+            { step: 'Development and testing', desc: 'Building, testing and tuning.' },
+            { step: 'Launch and support', desc: 'Launch, updates and support.' }
           ]
         },
         technologies: {
-          title: 'Technologies & Tools'
+          title: 'Technologies and tools'
         },
         gameTypes: {
-          title: 'What Kind of Games We Build',
+          title: 'What kind of games we build',
           subtitle: 'The images are illustrative. Every game starts from your own idea.',
           items: [
             { title: 'Mobile games', desc: 'Casual, puzzle and arcade games for iOS and Android, with controls made for touch.' },
@@ -688,58 +688,58 @@ export const en: Translation = {
           ]
         },
         whyUs: {
-          title: 'Why Choose Us?',
+          title: 'Why choose us?',
           items: [
             'A playable prototype early, so you can test the idea',
-            'Agile development methodology',
+            'Short rounds of work, with something to test after each one',
             'Modern engines such as Unity, Godot and Unreal',
-            'Player-centric design approach'
+            'Design that starts from the player'
           ]
         },
         finalCta: {
-          title: 'Ready to build your next hit game?',
-          subtitle: 'Contact us to start your next gaming project.',
-          button: 'Contact Us Today'
+          title: 'Have an idea for a game?',
+          subtitle: 'Tell us what you have in mind and we will suggest where to start.',
+          button: 'Contact us'
         }
       },
       aiIntegrationApplications: {
         hero: {
-          title: 'AI in Your Applications: From Vision to Implementation',
-          subtitle: 'We use machine learning techniques for data analysis, prediction creation, or smart application features.',
-          cta: 'Request a Quote'
+          title: 'AI in your applications',
+          subtitle: 'We add machine learning to your app or website, for data analysis, predictions or smarter features.',
+          cta: 'Request a quote'
         },
         services: {
-          title: 'AI Services',
+          title: 'What we can add',
           items: [
-            { icon: '📊', title: 'Data Analysis & Predictions with ML', desc: 'Extract insights and predictions from your data.' },
-            { icon: '🔍', title: 'Pattern Detection & Automation', desc: 'Pattern recognition and process automation.' },
-            { icon: '🤖', title: 'GPT & NLP Model Integration', desc: 'AI conversations, text understanding, automatic content generation.' },
-            { icon: '🎯', title: 'Custom Recommendation Engines', desc: 'Product/service recommendations with AI.' },
-            { icon: '✨', title: 'Content Personalization', desc: 'AI personalization for every user.' },
-            { icon: '💬', title: 'Real-time Chatbots & AI Agents', desc: 'Smart bots for support, sales, bookings.' }
+            { icon: '📊', title: 'Data analysis and predictions', desc: 'Extract insights and predictions from your data.' },
+            { icon: '🔍', title: 'Pattern detection and automation', desc: 'Pattern recognition and process automation.' },
+            { icon: '🤖', title: 'GPT and NLP models', desc: 'AI conversations, text understanding, automatic content generation.' },
+            { icon: '🎯', title: 'Product recommendations', desc: 'Product/service recommendations with AI.' },
+            { icon: '✨', title: 'Personalised content', desc: 'AI personalization for every user.' },
+            { icon: '💬', title: 'Chatbots and AI agents', desc: 'Smart bots for support, sales, bookings.' }
           ]
         },
         technologies: {
-          title: 'Technologies & Platforms',
+          title: 'Technologies and platforms',
           tabs: [
-            { label: 'AI Frameworks' },
+            { label: 'AI frameworks' },
             { label: 'Backend' },
             { label: 'APIs' }
           ]
         },
         workflow: {
-          title: 'How I Work',
+          title: 'How we work',
           items: [
-            { title: 'Needs Analysis', desc: 'Understanding goals, requirements, data.' },
-            { title: 'Data Collection & Cleaning', desc: 'Data gathering, cleaning, preparation.' },
-            { title: 'Model Training', desc: 'ML training, algorithm selection.' },
-            { title: 'Experimentation & Testing', desc: 'Evaluation, testing, fine-tuning.' },
-            { title: 'UI Integration', desc: 'API integration, frontend connection.' },
-            { title: 'Monitoring & Updates', desc: 'Continuous monitoring, improvements.' }
+            { title: 'Needs analysis', desc: 'Understanding goals, requirements, data.' },
+            { title: 'Data preparation', desc: 'Data gathering, cleaning, preparation.' },
+            { title: 'Choosing and training the model', desc: 'ML training, algorithm selection.' },
+            { title: 'Testing', desc: 'Evaluation, testing, fine-tuning.' },
+            { title: 'Adding it to the app', desc: 'API integration, frontend connection.' },
+            { title: 'Monitoring', desc: 'Continuous monitoring, improvements.' }
           ]
         },
         useCases: {
-          title: 'Use Cases',
+          title: 'Examples of use',
           subtitle: 'What AI can do for you',
           items: [
             { title: 'For e-shops', desc: 'Product suggestions based on what each customer views and buys, and search that understands what they are looking for.', tech: 'Python, TensorFlow' },
@@ -750,8 +750,8 @@ export const en: Translation = {
           techLabel: 'Technologies:'
         },
         finalCta: {
-          title: 'Give intelligence to your application',
-          button: 'Start Now'
+          title: 'Want to try AI in your app?',
+          button: 'Request a quote'
         }
       }
     }
