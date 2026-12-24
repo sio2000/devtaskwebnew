@@ -5,27 +5,21 @@ import { Link } from 'react-router-dom';
 import { FaInstagram, FaFacebook, FaTiktok, FaYoutube, FaLinkedin, FaGoogle } from 'react-icons/fa';
 import logo from '../assets/logo.webp';
 import Marquee from './ui/Marquee';
+import { servicesData } from '../services/servicesData';
 
 const Footer = memo(() => {
   const { language, t } = useLanguage();
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-  const servicesList = [
-    { label: t.footer.services.webDevelopment, slug: 'web-development' },
-    { label: t.footer.services.mobileAppDevelopment, slug: 'mobile-app-development' },
-    { label: t.footer.services.ecommerceDevelopment, slug: 'ecommerce-development' },
-    { label: t.footer.services.chatbotsAIAgents, slug: 'chatbots-ai-agents' },
-    { label: t.footer.services.aiIntegrationApplications, slug: 'ai-integration-applications' },
-    { label: t.footer.services.seoWebsiteOptimization, slug: 'seo-website-optimization' },
-    { label: language === 'el' ? 'Ανάπτυξη SaaS' : 'SaaS development', slug: 'saas-development' },
-  ];
-
-  // Company pages: in Greek only for now, labels follow the visitor's language
   const companyLinks = [
     { to: '/about', label: t.nav.about },
     { to: '/portfolio', label: t.nav.portfolio },
-    { to: '/odigoi', label: t.nav.guides },
-    { to: '/kataskevi-istoselidon-thessaloniki', label: language === 'el' ? 'Ιστοσελίδες Θεσσαλονίκη' : language === 'fr' ? 'Sites web à Thessalonique' : 'Websites in Thessaloniki' },
+    // these exist in Greek only
+    ...(language === 'el' ? [
+      { to: '/odigoi', label: t.nav.guides },
+      { to: '/kataskevi-istoselidon-thessaloniki', label: 'Ιστοσελίδες Θεσσαλονίκη' },
+      { to: '/istoselides-gia-psychologous-kai-giatrous', label: 'Για ψυχολόγους και γιατρούς' },
+    ] : []),
     { to: '/terms', label: t.footer.terms },
   ];
   const companyTitle = language === 'el' ? 'Εταιρεία' : language === 'fr' ? 'Entreprise' : 'Company';
@@ -41,7 +35,7 @@ const Footer = memo(() => {
     { Icon: FaGoogle, label: 'Google', href: 'https://www.google.com/maps?cid=11768498020634389953', tile: 'bg-white text-[#4285F4]' },
   ];
 
-  const ctaWord = language === 'el' ? 'ΕΧΕΙΣ ΙΔΕΑ; ΑΣ ΤΗΝ ΥΛΟΠΟΙΗΣΟΥΜΕ' : language === 'fr' ? 'UNE IDÉE ? CONSTRUISONS-LA' : "GOT AN IDEA? LET'S BUILD IT";
+  const ctaWord = language === 'el' ? 'ΕΧΕΤΕ ΙΔΕΑ; ΑΣ ΤΗΝ ΥΛΟΠΟΙΗΣΟΥΜΕ' : language === 'fr' ? 'UNE IDÉE ? CONSTRUISONS-LA' : "GOT AN IDEA? LET'S BUILD IT";
 
   return (
     <footer className="surface-ink relative overflow-hidden border-t border-[var(--line)]">
@@ -91,10 +85,10 @@ const Footer = memo(() => {
           <div>
             <h2 className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.nav.services}</h2>
             <ul className="space-y-3">
-              {servicesList.map((service) => (
+              {servicesData.map((service) => (
                 <li key={service.slug}>
                   <Link to={`/services/${service.slug}`} className="link-underline text-paper-dim transition-colors hover:text-paper">
-                    {service.label}
+                    {service.title[language]}
                   </Link>
                 </li>
               ))}
@@ -123,6 +117,9 @@ const Footer = memo(() => {
               <a href="tel:+306971982563" className="link-underline block transition-colors hover:text-paper">{t.contact.info.phone}</a>
               <a href="mailto:info@devtaskhub.com" className="link-underline block transition-colors hover:text-paper">{t.contact.info.email}</a>
               <p className="text-sm text-paper-muted">{hours}</p>
+              <a href="https://www.google.com/maps?cid=11768498020634389953" target="_blank" rel="noopener noreferrer" className="link-underline block transition-colors hover:text-paper">
+                {language === 'el' ? 'Κριτικές πελατών στη Google' : language === 'fr' ? 'Avis clients sur Google' : 'Client reviews on Google'}
+              </a>
               <Link to="/contact" className="link-underline block text-paper transition-colors hover:text-iris-bright">{t.nav.contact}</Link>
             </div>
           </div>

@@ -3,9 +3,9 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/odigoi/efarmogi-app-store-google-play',
   kind: 'guide',
-  title: 'Εφαρμογή σε App Store και Google Play: βήματα και χρόνοι | DevTaskHub',
+  title: 'Εφαρμογή σε App Store και Google Play | DevTaskHub',
   description:
-    'Λογαριασμοί developer, έλεγχος από Apple και Google, δοκιμαστικοί χρήστες, πολιτική απορρήτου και screenshots: τι χρειάζεται για να δημοσιευτεί μια εφαρμογή iOS και Android.',
+    'Λογαριασμοί developer, έλεγχος από Apple και Google, δοκιμαστικοί χρήστες, screenshots: τι χρειάζεται για να δημοσιευτεί μια εφαρμογή.',
   crumb: 'Εφαρμογή σε App Store και Google Play',
   parents: [{ name: 'Οδηγοί', path: '/odigoi' }],
   eyebrow: 'Οδηγός',
@@ -13,7 +13,7 @@ const page: ContentPage = {
   lead:
     'Όταν η εφαρμογή σας είναι έτοιμη, απομένει ένα βήμα που πολλοί υποτιμούν: η δημοσίευση. Η Apple και η Google ελέγχουν κάθε εφαρμογή πριν τη δείξουν στο κοινό και ζητούν λογαριασμούς, κείμενα, εικόνες και πολιτικές. Τα παρακάτω προέρχονται από τη δημοσίευση των δικών μας εφαρμογών, όπως το [LifeMuseum](/portfolio/lifemuseum) και το [T-Parking](/portfolio/t-parking).',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   minutes: 8,
   sections: [
     {
@@ -128,6 +128,7 @@ const page: ContentPage = {
     { q: 'Μπορώ να έχω μία εφαρμογή για iPhone και Android;', a: 'Ναι. Με React Native (Expo) γράφουμε έναν κώδικα που τρέχει και στις δύο πλατφόρμες, όπως στο LifeMuseum και στο T-Parking. Δείτε την υπηρεσία [εφαρμογές κινητών](/services/mobile-app-development).' },
   ],
   related: [
+    { href: '/odigoi/kostos-efarmogis', label: 'Πόσο κοστίζει μια εφαρμογή για κινητά', desc: 'Τι ανεβάζει και τι κατεβάζει το κόστος.' },
     { href: '/services/mobile-app-development', label: 'Κατασκευή εφαρμογών κινητών', desc: 'Από τον σχεδιασμό μέχρι τη δημοσίευση.' },
     { href: '/portfolio/lifemuseum', label: 'LifeMuseum', desc: 'Εφαρμογή iOS και Android, δημοσιευμένη και στα δύο stores.' },
     { href: '/portfolio/t-parking', label: 'T-Parking', desc: 'Εφαρμογή στάθμευσης σε πραγματικό χρόνο.' },

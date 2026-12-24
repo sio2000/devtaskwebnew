@@ -5,22 +5,26 @@ const page: ContentPage = {
   kind: 'case',
   title: 'GetFit SKG: εφαρμογή γυμναστηρίου | Έργο DevTaskHub',
   description:
-    'Η εφαρμογή του γυμναστηρίου GetFit στη Θεσσαλονίκη: μέλη, προγράμματα, κράτηση θέσης, πληρωμές και είσοδος με QR. Χτισμένη με React, Capacitor και Supabase, στο App Store.',
+    'Η εφαρμογή του γυμναστηρίου GetFit στη Θεσσαλονίκη: μέλη, προγράμματα, κράτηση θέσης, πληρωμές και είσοδος με QR. Με React, Capacitor και Supabase.',
   crumb: 'GetFit SKG',
-  parents: [{ name: 'Portfolio', path: '/portfolio' }],
+  parents: [{ name: 'Έργα', path: '/portfolio' }],
   eyebrow: 'Έργο · Εφαρμογή γυμναστηρίου',
   h1: 'GetFit SKG: το γυμναστήριο στο κινητό',
   lead:
     'Για το γυμναστήριο GetFit στη Θεσσαλονίκη φτιάξαμε μια εφαρμογή που συγκεντρώνει σε ένα σημείο ό,τι χρειάζονται τα μέλη και το προσωπικό: συνδρομές, προγράμματα, ραντεβού και πληρωμές.',
+  image: '/og/getfit-skg.jpg',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
     { k: 'Τύπος', v: 'Εφαρμογή γυμναστηρίου και πίνακας διαχείρισης' },
     { k: 'Πλατφόρμες', v: 'iOS (App Store) και web' },
     { k: 'Τεχνολογίες', v: 'React, TypeScript, Capacitor, Supabase' },
     { k: 'Πόλη', v: 'Θεσσαλονίκη' },
   ],
-  links: [{ href: 'https://apps.apple.com/us/app/getfit-skg/id6753928093', label: 'App Store' }],
+  links: [
+    { href: 'https://apps.apple.com/us/app/getfit-skg/id6753928093', label: 'App Store' },
+    { href: 'https://storied-sunshine-4d46b3.netlify.app/', label: 'Web εφαρμογή' },
+  ],
   sections: [
     {
       h2: 'Τι χρειάζεται ένα γυμναστήριο από μια εφαρμογή',

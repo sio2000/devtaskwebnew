@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { ArrowUpRight, Phone } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../hooks/useLanguage';
 import { useIsMobile } from '../hooks/useIsMobile';
@@ -8,6 +8,7 @@ import Marquee from './ui/Marquee';
 import MagneticButton from './ui/MagneticButton';
 import AuroraField from './ui/AuroraField';
 import HeroVisual, { type HeroFocus } from './ui/HeroVisual';
+import heroMobile from '../assets/hero-mobile.webp';
 
 const SLIDE_INTERVAL = 6500;
 
@@ -21,11 +22,11 @@ const Hero: React.FC = () => {
   useEffect(() => { if (current !== 0) setRotated(true); }, [current]);
   const raw = t.hero.slides;
 
-  // CTA tied to each slide's identity (by original index): 0=websites, 1=mobile, 2=team
+  // Second button follows the slide (by original index): 1=mobile shows the apps, the rest the work.
+  // The first one never changes: it is the free quote.
+  const showWork = { label: t.hero.websiteSamples, target: 'portfolio' };
   const ctaByIndex: Record<number, { label: string; target: string }> = {
-    0: { label: t.hero.websiteSamples, target: 'portfolio' },
     1: { label: 'iOS & Android', target: 'getfit-app-showcase' },
-    2: { label: t.hero.cta, target: 'services' },
   };
   // Display order requested: team first, then mobile, then websites
   const displayOrder = raw.length >= 3 ? [2, 1, 0] : raw.map((_, i: number) => i);
@@ -33,7 +34,7 @@ const Hero: React.FC = () => {
   const slides = displayOrder.map((idx) => ({
     ...raw[idx],
     focus: focusByIndex[idx] ?? 'team',
-    cta: ctaByIndex[idx] ?? { label: t.hero.cta, target: 'services' },
+    cta: ctaByIndex[idx] ?? showWork,
   }));
 
   useEffect(() => {
@@ -45,7 +46,7 @@ const Hero: React.FC = () => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   }, []);
 
-  const primary = slides[current].cta;
+  const secondary = slides[current].cta;
 
   const marqueeByLang: Record<string, string[]> = {
     el: ['Ιστοσελίδες', 'Mobile Εφαρμογές', 'Αυτοματισμοί', 'SEO', 'AI', 'E-shop', 'Android & iOS', 'Web Apps', 'UX/UI Design', 'Chatbots'],
@@ -63,11 +64,11 @@ const Hero: React.FC = () => {
       {!isMobile ? (
         <AuroraField />
       ) : (
-        <div
-          className="pointer-events-none absolute inset-0"
-          aria-hidden="true"
-          style={{ background: 'radial-gradient(120% 80% at 15% 0%, rgba(110,86,248,0.28), transparent 60%)' }}
-        />
+        // Phones: a wall of our own projects, one light image, lit in the brand colours
+        <div className="hero-wall pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+          <img src={heroMobile} alt="" width={720} height={1440} decoding="async" className="hero-wall-img" />
+          <div className="hero-wall-light absolute inset-0" />
+        </div>
       )}
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-[0.55]" aria-hidden="true" />
       {/* Bottom vignette to seat the marquee */}
@@ -78,7 +79,9 @@ const Hero: React.FC = () => {
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-center gap-10 px-5 pt-28 pb-10 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:pt-32">
-        <div>
+        <div className={isMobile ? 'relative isolate' : undefined}>
+        {/* Phones: darkens the wall only behind the text, wherever the text sits */}
+        {isMobile && <div className="hero-wall-scrim pointer-events-none absolute -z-10" aria-hidden="true" />}
         {/* Headline: rotates per slide */}
         <div className="min-h-[13.5rem] max-w-5xl sm:min-h-[14.5rem] lg:min-h-[17rem]">
           <AnimatePresence mode="wait" initial={false}>
@@ -111,20 +114,19 @@ const Hero: React.FC = () => {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <MagneticButton>
               <button
-                onClick={() => scrollToSection(primary.target)}
+                onClick={() => scrollToSection('contact')}
                 className="btn-accent group px-8 py-4 text-base"
               >
-                <span>{primary.label}</span>
+                <span>{t.hero.cta}</span>
                 <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </MagneticButton>
             <MagneticButton strength={0.25}>
               <button
-                onClick={() => scrollToSection('contact')}
+                onClick={() => scrollToSection(secondary.target)}
                 className="btn-ghost group px-7 py-4 text-base"
               >
-                <Phone className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
-                <span>{t.hero.contact}</span>
+                <span>{secondary.label}</span>
               </button>
             </MagneticButton>
           </div>

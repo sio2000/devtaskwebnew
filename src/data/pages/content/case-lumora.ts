@@ -3,19 +3,20 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/portfolio/lumora',
   kind: 'case',
-  title: 'Lumora Predictions: web εφαρμογή με πληρωμές | Έργο DevTaskHub',
+  title: 'Lumora Predictions: web εφαρμογή | DevTaskHub',
   description:
     'Η Lumora Predictions είναι web εφαρμογή με λογαριασμούς χρηστών, σύνδεση με Google, online πληρωμές και admin panel. Χτισμένη με Next.js, Supabase και Stripe.',
   crumb: 'Lumora Predictions',
-  parents: [{ name: 'Portfolio', path: '/portfolio' }],
+  parents: [{ name: 'Έργα', path: '/portfolio' }],
   eyebrow: 'Έργο · Web εφαρμογή',
   h1: 'Lumora Predictions: web εφαρμογή από την ιδέα μέχρι τις πληρωμές',
   lead:
     'Η Lumora Predictions είναι web εφαρμογή ψυχαγωγίας με ταρώ, φλιτζάνι και κρυστάλλινη σφαίρα. Πίσω από το θέμα της βρίσκονται όλα τα κομμάτια ενός σύγχρονου ψηφιακού προϊόντος: λογαριασμοί, πληρωμές, διαχείριση.',
+  image: '/og/lumora.jpg',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
-    { k: 'Τύπος', v: 'Web εφαρμογή' },
+    { k: 'Τύπος', v: 'Δικό μας προϊόν, web εφαρμογή' },
     { k: 'Πλατφόρμα', v: 'Web, για υπολογιστή και κινητό' },
     { k: 'Τεχνολογίες', v: 'Next.js, React, Supabase, Stripe' },
     { k: 'Live', v: '[lumorapredictions.com](https://lumorapredictions.com/)' },

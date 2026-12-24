@@ -3,9 +3,9 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/services/saas-development',
   kind: 'service',
-  title: 'Ανάπτυξη SaaS και Web Εφαρμογών | DevTaskHub Θεσσαλονίκη',
+  title: 'Ανάπτυξη SaaS και Web Εφαρμογών | DevTaskHub',
   description:
-    'Ανάπτυξη SaaS πλατφορμών και web εφαρμογών: λογαριασμοί χρηστών, συνδρομές με Stripe, πίνακας διαχείρισης, πολλές γλώσσες. Από την DevTaskHub στη Θεσσαλονίκη.',
+    'Ανάπτυξη SaaS και web εφαρμογών: λογαριασμοί χρηστών, συνδρομές με Stripe, πίνακας διαχείρισης, πολλές γλώσσες. Ζητήστε δωρεάν προσφορά.',
   crumb: 'Ανάπτυξη SaaS',
   parents: [{ name: 'Υπηρεσίες', path: '/services' }],
   eyebrow: 'Υπηρεσία',
@@ -13,7 +13,7 @@ const page: ContentPage = {
   lead:
     'Ένα SaaS (Software as a Service) είναι λογισμικό που οι πελάτες σας χρησιμοποιούν από τον browser ή το κινητό, συνήθως με συνδρομή. Σχεδιάζουμε και αναπτύσσουμε τέτοιες πλατφόρμες από την ιδέα μέχρι την πρώτη πληρωμή, όπως το [Hournook](/portfolio/hournook) και το [Lumora Predictions](/portfolio/lumora).',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
     { k: 'Για ποιον', v: 'startups, επιχειρήσεις με εσωτερικές διαδικασίες, ιδέες προϊόντων με συνδρομή' },
     { k: 'Τεχνολογίες', v: 'Next.js, React, TypeScript, PostgreSQL, Stripe' },

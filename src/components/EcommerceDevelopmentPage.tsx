@@ -5,9 +5,9 @@ import { ServicePage, Hero, HeroImage, Section, IndexList, Tiles, Chips, MediaGr
 
 // Names only, one row per tab label in the copy (same order)
 const techGroups = [
-  ['WooCommerce', 'Shopify', 'Magento', 'Laravel', 'Next.js'],
-  ['Stripe', 'PayPal', 'Viva Wallet', 'Skroutz Analytics'],
-  ['REST APIs', 'GraphQL', 'Headless CMS'],
+  ['React', 'Next.js', 'TypeScript'],
+  ['Stripe', 'Apple Pay', 'Google Pay'],
+  ['PostgreSQL', 'Supabase', 'REST APIs'],
 ];
 
 export default function EcommerceDevelopmentPage() {
@@ -23,7 +23,7 @@ export default function EcommerceDevelopmentPage() {
         subtitle={p.hero.subtitle}
         primary={{ to: '/contact', label: p.hero.cta }}
         secondary={{ href: '#live', label: p.portfolio.title }}
-        visual={<HeroImage src={eshopImg} alt={p.hero.title} caption="Viva · Stripe · PayPal" />}
+        visual={<HeroImage src={eshopImg} alt={p.hero.title} caption="Stripe · Apple Pay · Google Pay" />}
       />
 
       <Section index={1} title={p.offers.title}>
@@ -34,7 +34,7 @@ export default function EcommerceDevelopmentPage() {
         <MediaGrid
           label={p.portfolio.title}
           feature={live.length > 2}
-          items={live.map((s) => ({ img: s.image, title: s.title[language], desc: s.description[language], href: s.url }))}
+          items={live.map((s) => ({ img: s.image, imgSmall: s.imageSmall, title: s.title[language], desc: s.description[language], href: s.url }))}
         />
       </Section>
 

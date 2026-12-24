@@ -7,15 +7,16 @@ const page: ContentPage = {
   description:
     'Το LifeMuseum κάνει τις στιγμές της ζωής σας εκθέματα και τη χρονιά σας ταινία. Εφαρμογή React Native για iOS και Android, offline, με ιστοσελίδα σε 6 γλώσσες.',
   crumb: 'LifeMuseum',
-  parents: [{ name: 'Portfolio', path: '/portfolio' }],
+  parents: [{ name: 'Έργα', path: '/portfolio' }],
   eyebrow: 'Έργο · Εφαρμογή κινητών',
   h1: 'LifeMuseum: η ζωή σας, σαν μουσείο',
   lead:
     'Το LifeMuseum είναι εφαρμογή για iPhone και Android όπου κάθε στιγμή που μέτρησε γίνεται έκθεμα. Τη βρίσκετε σε δευτερόλεπτα και βλέπετε τη χρονιά σας σαν ταινία. Τη σχεδιάσαμε, την αναπτύξαμε και τη δημοσιεύσαμε και στα δύο stores, μαζί με την ιστοσελίδα της.',
+  image: '/og/lifemuseum.jpg',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
-    { k: 'Τύπος', v: 'Εφαρμογή κινητών και ιστοσελίδα' },
+    { k: 'Τύπος', v: 'Δικό μας προϊόν, εφαρμογή κινητών και ιστοσελίδα' },
     { k: 'Πλατφόρμες', v: 'iOS, Android, web' },
     { k: 'Τεχνολογίες', v: 'React Native (Expo), Next.js, Supabase' },
     { k: 'Ιστοσελίδα', v: '6 γλώσσες και κονσόλα διαχείρισης' },

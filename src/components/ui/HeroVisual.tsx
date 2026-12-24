@@ -10,7 +10,7 @@ const ROTATE_INTERVAL = 4200;
 
 const sites = newSiteProjects.map((p) => ({
   src: p.image,
-  host: p.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+  host: (p.url ?? '').replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
 }));
 const screens = appProjects.map((a) => a.screens[0].src);
 

@@ -27,6 +27,7 @@ function getVisitId(): string {
 function forgetStoredIds() {
   try {
     localStorage.removeItem('dth_vid');
+    localStorage.removeItem('language');
     sessionStorage.removeItem('dth_sid');
     sessionStorage.removeItem('dth_attr');
   } catch {

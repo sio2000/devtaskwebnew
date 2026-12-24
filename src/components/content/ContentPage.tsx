@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useReducer, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Clock, ExternalLink } from 'lucide-react';
@@ -6,9 +6,9 @@ import Seo from '../Seo';
 import { Rich, Sections, FaqList, RelatedCards, sectionId } from './Rich';
 import type { ContentPage as Page } from '../../data/pages/types';
 import { contentPageJsonLd } from '../../data/pages/schema';
-
-// One chunk per page: a page's text is downloaded only when someone opens it
-const modules = import.meta.glob<{ default: Page }>('../../data/pages/content/*.ts');
+import { cachedContent, loadContent } from '../../data/pages/load';
+import { pageLabels } from '../../data/pages/labels';
+import { useLanguage } from '../../hooks/useLanguage';
 
 const formatDate = (iso: string) => {
   const [y, m, d] = iso.split('-').map(Number);
@@ -16,7 +16,7 @@ const formatDate = (iso: string) => {
 };
 
 /** "On this page": jump links to the h2 sections, the one being read is highlighted. Desktop only. */
-const Toc: React.FC<{ sections: Page['sections'] }> = ({ sections }) => {
+const Toc: React.FC<{ sections: Page['sections']; label: string }> = ({ sections, label }) => {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const els = sections.map((s, i) => document.getElementById(sectionId(s, i))).filter((e): e is HTMLElement => !!e);
@@ -32,8 +32,8 @@ const Toc: React.FC<{ sections: Page['sections'] }> = ({ sections }) => {
   }, [sections]);
 
   return (
-    <nav aria-label="Σε αυτή τη σελίδα" className="hidden rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 lg:block">
-      <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">Σε αυτή τη σελίδα</p>
+    <nav aria-label={label} className="hidden rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 lg:block">
+      <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">{label}</p>
       <ol className="mt-3 space-y-0.5 border-l border-[var(--line)]">
         {sections.map((s, i) => (
           <li key={s.h2}>
@@ -54,26 +54,29 @@ const Toc: React.FC<{ sections: Page['sections'] }> = ({ sections }) => {
 };
 
 const ContentPage: React.FC<{ file: string }> = ({ file }) => {
-  const [page, setPage] = useState<Page | null>(null);
+  const { language } = useLanguage();
+  const labels = pageLabels[language];
+  const page = cachedContent(file, language);
+  const [, rerender] = useReducer((n: number) => n + 1, 0);
 
   useEffect(() => {
+    if (page) return;
     let alive = true;
-    setPage(null);
-    modules[`../../data/pages/content/${file}.ts`]?.().then((m) => alive && setPage(m.default));
+    loadContent(file, language).then(() => alive && rerender());
     return () => {
       alive = false;
     };
-  }, [file]);
+  }, [file, language, page]);
 
   if (!page) return <div className="min-h-screen bg-ink" aria-busy="true" />;
 
   const authored = page.kind === 'guide' || page.kind === 'case';
 
   return (
-    <article lang="el" className="surface-ink relative overflow-hidden">
+    <article className="surface-ink relative overflow-hidden">
       <Seo title={page.title} description={page.description} path={page.path} />
       <Helmet>
-        <script type="application/ld+json">{JSON.stringify(contentPageJsonLd(page))}</script>
+        <script type="application/ld+json">{JSON.stringify(contentPageJsonLd(page, language))}</script>
       </Helmet>
 
       <div className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[34rem] opacity-[0.4]" aria-hidden="true" />
@@ -128,13 +131,24 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
             ))}
           </div>
         )}
+
+        {page.kind === 'case' && page.image && (
+          <img
+            src={page.image}
+            alt={`Στιγμιότυπο από το έργο ${page.crumb}`}
+            width={1200}
+            height={630}
+            decoding="async"
+            className="mt-10 h-auto w-full rounded-2xl border border-[var(--line)]"
+          />
+        )}
       </header>
 
       <div className="relative z-10 mx-auto grid max-w-5xl gap-12 px-5 pb-24 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <div className="min-w-0 max-w-3xl">
           <Sections sections={page.sections} />
-          <FaqList items={page.faq} />
-          <RelatedCards items={page.related} />
+          <FaqList items={page.faq} title={labels.faq} />
+          <RelatedCards items={page.related} title={labels.related} />
 
           {page.cta && (
             <section className="mt-14 relative isolate overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-ink-800 p-7 sm:p-10">
@@ -152,9 +166,9 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
         </div>
 
         {((page.facts && page.facts.length > 0) || page.sections.length >= 3) && (
-          <aside className="order-first lg:order-none" aria-label="Βασικά στοιχεία">
+          <aside className="order-first lg:order-none" aria-label={labels.facts}>
             <div className="space-y-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]">
-            {page.sections.length >= 3 && <Toc sections={page.sections} />}
+            {page.sections.length >= 3 && <Toc sections={page.sections} label={labels.toc} />}
             {page.facts && page.facts.length > 0 && (
             <dl className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5">
               {page.facts.map((f) => (

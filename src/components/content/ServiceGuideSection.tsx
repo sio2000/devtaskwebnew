@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Rich, Sections, FaqList, RelatedCards } from './Rich';
+import { pageLabels } from '../../data/pages/labels';
 import type { ServiceGuide } from '../../data/pages/types';
 
 const modules = import.meta.glob<{ default: ServiceGuide }>('../../data/pages/services/*.ts');
 
-/** In-depth part of a service page: who it is for, what is delivered, how it works, FAQ, links. */
+/** In-depth part of a service page, in Greek only: who it is for, what is delivered, how it works, FAQ, links. */
 const ServiceGuideSection: React.FC<{ slug: string }> = ({ slug }) => {
   const [guide, setGuide] = useState<ServiceGuide | null>(null);
 
@@ -35,8 +36,8 @@ const ServiceGuideSection: React.FC<{ slug: string }> = ({ slug }) => {
         <div className="mt-14">
           <Sections sections={guide.sections} />
         </div>
-        <FaqList items={guide.faq} />
-        <RelatedCards items={guide.related} />
+        <FaqList items={guide.faq} title={pageLabels.el.faq} />
+        <RelatedCards items={guide.related} title={pageLabels.el.related} />
       </div>
     </section>
   );

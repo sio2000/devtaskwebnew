@@ -47,6 +47,8 @@ export interface ContentPage {
   /** ISO dates (YYYY-MM-DD) */
   published: string;
   updated: string;
+  /** screenshot in public/og (1200x630): social preview, and shown on case studies. The site cover when missing. */
+  image?: string;
   /** read time in minutes, for guides */
   minutes?: number;
   /** key facts shown in a side panel (case studies, about) */

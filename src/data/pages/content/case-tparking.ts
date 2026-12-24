@@ -3,19 +3,20 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/portfolio/t-parking',
   kind: 'case',
-  title: 'T-Parking: ελεύθερο parking σε πραγματικό χρόνο | Έργο DevTaskHub',
+  title: 'T-Parking: εφαρμογή στάθμευσης | DevTaskHub',
   description:
-    'Το T-Parking δείχνει ελεύθερες θέσεις στάθμευσης στον δρόμο σε πραγματικό χρόνο. Εφαρμογή iOS και Android με React Native και Supabase, χάρτη, πλοήγηση, πόντους και κουπόνια.',
+    'Το T-Parking δείχνει ελεύθερες θέσεις στάθμευσης σε πραγματικό χρόνο. Εφαρμογή iOS και Android με χάρτη, πλοήγηση, πόντους και κουπόνια.',
   crumb: 'T-Parking',
-  parents: [{ name: 'Portfolio', path: '/portfolio' }],
+  parents: [{ name: 'Έργα', path: '/portfolio' }],
   eyebrow: 'Έργο · Εφαρμογή κινητών',
   h1: 'T-Parking: ελεύθερο parking στον δρόμο, σε πραγματικό χρόνο',
   lead:
     'Το T-Parking είναι δωρεάν εφαρμογή για iPhone και Android που δείχνει σε χάρτη ελεύθερες θέσεις στάθμευσης στον δρόμο. Οι οδηγοί μοιράζονται τις θέσεις που αφήνουν και κερδίζουν πόντους και κουπόνια.',
+  image: '/og/t-parking.jpg',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
-    { k: 'Τύπος', v: 'Εφαρμογή κινητών με χάρτη σε πραγματικό χρόνο' },
+    { k: 'Τύπος', v: 'Δικό μας προϊόν, εφαρμογή κινητών με χάρτη σε πραγματικό χρόνο' },
     { k: 'Πλατφόρμες', v: 'iOS, Android, web' },
     { k: 'Τεχνολογίες', v: 'React Native (Expo), Supabase (PostgreSQL, realtime)' },
     { k: 'Κόστος για τον χρήστη', v: 'Δωρεάν' },

@@ -334,7 +334,7 @@ export const Steps: React.FC<{ items: readonly Item[] }> = ({ items }) => {
 
 /* ---------------------------------------------------------------- media */
 
-export type Media = { img: string; title: string; desc?: string; href?: string; alt?: string };
+export type Media = { img: string; imgSmall?: string; title: string; desc?: string; href?: string; alt?: string };
 
 /** Image cards. Desktop: grid (first card wide when `feature`). Phones: one swipe row. */
 export const MediaGrid: React.FC<{ items: readonly Media[]; zoom?: boolean; feature?: boolean; label: string; aspect?: string }> = ({
@@ -353,6 +353,8 @@ export const MediaGrid: React.FC<{ items: readonly Media[]; zoom?: boolean; feat
       <div className={`relative overflow-hidden rounded-2xl border border-[var(--line)] bg-ink-700 ${wide ? 'aspect-[16/9]' : aspect}`}>
         <img
           src={m.img}
+          srcSet={m.imgSmall && `${m.imgSmall} 800w, ${m.img} 1200w`}
+          sizes={m.imgSmall && (wide ? '(min-width: 1024px) 66vw, 92vw' : '(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw')}
           alt={m.alt ?? m.title}
           className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           loading="lazy"

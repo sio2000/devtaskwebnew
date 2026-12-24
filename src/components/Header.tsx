@@ -3,6 +3,8 @@ import { Menu, X, Globe, ArrowUpRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../hooks/useLanguage';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { isTranslated } from '../data/pages';
+import { localPath, type Language } from '../utils/lang';
 import logo from '../assets/logo.webp';
 import Flag from './ui/Flag';
 
@@ -10,8 +12,12 @@ const Header = memo(() => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
   const location = useLocation();
+  // The same page in the other language, or its home page when that page exists only in Greek
+  const path = location.pathname.replace(/\/+$/, '') || '/';
+  const languageHref = (code: Language) => localPath(code, isTranslated(path) ? path : '/');
+  const menuLabel = { el: ['Άνοιγμα μενού', 'Κλείσιμο μενού'], en: ['Open menu', 'Close menu'], fr: ['Ouvrir le menu', 'Fermer le menu'] }[language][isMenuOpen ? 1 : 0];
 
   const languages = [
     { code: 'el' as const, label: 'Ελληνικά' },
@@ -45,7 +51,7 @@ const Header = memo(() => {
     { to: '/portfolio', label: t.nav.portfolio },
     { to: '/services/mobile-app-development', label: t.nav.mobileAppSamples },
     { to: '/about', label: t.nav.about },
-    { to: '/odigoi', label: t.nav.guides },
+    ...(language === 'el' ? [{ to: '/odigoi', label: t.nav.guides }] : []),
   ];
   const desktopLink = ({ isActive }: { isActive: boolean }) =>
     `link-underline px-3 py-2 text-sm font-medium transition-colors hover:text-paper ${isActive ? 'text-paper' : 'text-paper-dim'}`;
@@ -98,6 +104,7 @@ const Header = memo(() => {
                 className="flex h-10 items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.03] px-3 text-paper-dim transition-colors hover:border-[var(--line-strong)] hover:text-paper"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
+                aria-expanded={isLangMenuOpen}
                 aria-label={`${language.toUpperCase()}: ${language === 'el' ? 'αλλαγή γλώσσας' : language === 'fr' ? 'changer de langue' : 'change language'}`}
               >
                 <Flag code={language} className="h-3.5 w-[21px]" />
@@ -114,12 +121,12 @@ const Header = memo(() => {
                     transition={{ duration: 0.2 }}
                   >
                     {languages.map((lang) => (
-                      <button
+                      <a
                         key={lang.code}
-                        onClick={() => {
-                          setLanguage(lang.code);
-                          setIsLangMenuOpen(false);
-                        }}
+                        href={languageHref(lang.code)}
+                        hrefLang={lang.code}
+                        lang={lang.code}
+                        aria-current={language === lang.code ? 'true' : undefined}
                         className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/5 ${
                           language === lang.code ? 'border-l-2 border-iris text-paper' : 'text-paper-dim'
                         }`}
@@ -127,7 +134,7 @@ const Header = memo(() => {
                         <Flag code={lang.code} className="h-4 w-6" />
                         <span className="flex-1 text-sm">{lang.label}</span>
                         {language === lang.code && <span className="h-1.5 w-1.5 rounded-full bg-iris" />}
-                      </button>
+                      </a>
                     ))}
                   </motion.div>
                 )}
@@ -147,7 +154,8 @@ const Header = memo(() => {
             <button
               onClick={() => setIsMenuOpen((v) => !v)}
               className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--line)] text-paper lg:hidden"
-              aria-label="Toggle menu"
+              aria-label={menuLabel}
+              aria-expanded={isMenuOpen}
             >
               <AnimatePresence mode="wait" initial={false}>
                 {isMenuOpen ? (
@@ -195,9 +203,11 @@ const Header = memo(() => {
                 {/* Language row */}
                 <div className="mt-2 flex items-center gap-2 border-t border-[var(--line)] pt-3">
                   {languages.map((lang) => (
-                    <button
+                    <a
                       key={lang.code}
-                      onClick={() => setLanguage(lang.code)}
+                      href={languageHref(lang.code)}
+                      hrefLang={lang.code}
+                      aria-current={language === lang.code ? 'true' : undefined}
                       className={`flex flex-1 items-center justify-center gap-2 rounded-xl border px-2 py-2.5 text-sm transition-colors ${
                         language === lang.code
                           ? 'border-iris/60 bg-iris/10 text-paper'
@@ -206,7 +216,7 @@ const Header = memo(() => {
                     >
                       <Flag code={lang.code} className="h-3.5 w-[21px]" />
                       {lang.code.toUpperCase()}
-                    </button>
+                    </a>
                   ))}
                 </div>
               </div>

@@ -3,19 +3,20 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/portfolio/hournook',
   kind: 'case',
-  title: 'Hournook: πλατφόρμα online ραντεβού σε 15 γλώσσες | Έργο DevTaskHub',
+  title: 'Hournook: πλατφόρμα online ραντεβού | DevTaskHub',
   description:
-    'Πώς χτίσαμε το Hournook, SaaS πλατφόρμα online ραντεβού για επαγγελματίες: σελίδα κρατήσεων σε λίγα λεπτά, 15 γλώσσες, σύνδεση με Google, πληρωμές με Stripe.',
+    'Πώς χτίσαμε το Hournook, πλατφόρμα online ραντεβού για επαγγελματίες: σελίδα κρατήσεων, 15 γλώσσες, σύνδεση με Google, πληρωμές με Stripe.',
   crumb: 'Hournook',
-  parents: [{ name: 'Portfolio', path: '/portfolio' }],
+  parents: [{ name: 'Έργα', path: '/portfolio' }],
   eyebrow: 'Έργο · SaaS',
   h1: 'Hournook: πλατφόρμα online ραντεβού για επαγγελματίες',
   lead:
     'Το Hournook δίνει σε κάθε επαγγελματία, από κομμωτήρια μέχρι συμβούλους, τη δική του σελίδα κρατήσεων σε λίγα λεπτά. Οι πελάτες κλείνουν ραντεβού online, στη γλώσσα τους, χωρίς τηλέφωνα.',
+  image: '/og/hournook.jpg',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
-    { k: 'Τύπος', v: 'SaaS πλατφόρμα κρατήσεων' },
+    { k: 'Τύπος', v: 'Δικό μας προϊόν, SaaS πλατφόρμα κρατήσεων' },
     { k: 'Πλατφόρμα', v: 'Web, για υπολογιστή και κινητό' },
     { k: 'Γλώσσες', v: '15' },
     { k: 'Τεχνολογίες', v: 'Next.js, React, TypeScript, PostgreSQL, Stripe' },
@@ -65,7 +66,7 @@ const page: ContentPage = {
   ],
   related: [
     { href: '/services/saas-development', label: 'Ανάπτυξη SaaS', desc: 'Πλατφόρμες με λογαριασμούς και συνδρομές.' },
-    { href: '/services/ecommerce-development', label: 'E-shop και κρατήσεις', desc: 'Online πληρωμές και συστήματα ραντεβού.' },
+    { href: '/services/booking-systems', label: 'Συστήματα ραντεβού και κρατήσεων', desc: 'Για ιατρεία, καταλύματα και επαγγελματίες.' },
     { href: '/portfolio/lumora', label: 'Lumora Predictions', desc: 'Άλλη web εφαρμογή με λογαριασμούς και πληρωμές.' },
     { href: '/portfolio', label: 'Όλα τα έργα' },
   ],

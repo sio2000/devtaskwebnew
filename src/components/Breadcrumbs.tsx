@@ -4,6 +4,7 @@ import { Home, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { BreadcrumbSchema } from './SchemaMarkup';
 import { crumbFor } from '../data/pages';
+import { pageUrl } from '../utils/lang';
 
 interface BreadcrumbItem {
   name: string;
@@ -27,7 +28,7 @@ const Breadcrumbs: React.FC = () => {
       
       // Map paths to display names
       let displayName = path;
-      const contentName = crumbFor(currentPath);
+      const contentName = crumbFor(currentPath, language);
       if (contentName) {
         displayName = contentName;
       } else if (path === 'services') {
@@ -57,7 +58,7 @@ const Breadcrumbs: React.FC = () => {
       } else if (path === 'contact' || path === 'contactme') {
         displayName = t.nav.contact;
       } else if (path === 'portfolio') {
-        displayName = 'Portfolio';
+        displayName = t.nav.portfolio;
       } else if (path === 'terms') {
         displayName = t.footer.terms;
       }
@@ -80,7 +81,7 @@ const Breadcrumbs: React.FC = () => {
 
   const breadcrumbItems = breadcrumbs.map(item => ({
     name: item.name,
-    url: `https://devtaskhub.com${item.url}`
+    url: pageUrl(language, item.url)
   }));
 
   return (

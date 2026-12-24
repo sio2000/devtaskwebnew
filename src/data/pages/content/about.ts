@@ -3,16 +3,16 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/about',
   kind: 'about',
-  title: 'Ποιοι είμαστε: Θεοχάρης Σιώζος, ιδρυτής της DevTaskHub | Θεσσαλονίκη',
+  title: 'Ποιοι είμαστε | DevTaskHub, Θεσσαλονίκη',
   description:
-    'Η DevTaskHub είναι στούντιο ανάπτυξης λογισμικού στη Θεσσαλονίκη, από το 2022. Ο ιδρυτής Θεοχάρης Σιώζος αναλαμβάνει σχεδιασμό, ανάπτυξη και παράδοση κάθε έργου.',
+    'Η DevTaskHub αναπτύσσει λογισμικό στη Θεσσαλονίκη από το 2022. Ο ιδρυτής Θεοχάρης Σιώζος έχει τον σχεδιασμό, την ανάπτυξη και την παράδοση.',
   crumb: 'Ποιοι είμαστε',
   eyebrow: 'Ποιοι είμαστε',
   h1: 'Η DevTaskHub και ο άνθρωπος πίσω από κάθε έργο',
   lead:
     'Η DevTaskHub σχεδιάζει και αναπτύσσει ιστοσελίδες, e-shop, web εφαρμογές και εφαρμογές κινητών για iOS και Android. Έδρα μας είναι η Θεσσαλονίκη και δουλεύουμε με επιχειρήσεις σε όλη την Ελλάδα και το εξωτερικό από το 2022.',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   facts: [
     { k: 'Ιδρυτής', v: 'Θεοχάρης Σιώζος, full-stack developer' },
     { k: 'Έτος ίδρυσης', v: '2022' },
@@ -40,7 +40,7 @@ const page: ContentPage = {
         {
           list: [
             { t: 'Ιστοσελίδες', d: 'εταιρικές ιστοσελίδες και landing pages, γρήγορες, προσαρμοσμένες στο κινητό και στημένες σωστά για τη Google. [Κατασκευή ιστοσελίδων](/services/web-development).' },
-            { t: 'E-shop και κρατήσεις', d: 'ηλεκτρονικά καταστήματα, συστήματα ραντεβού και κρατήσεων με online πληρωμές και πίνακα διαχείρισης. [Κατασκευή e-shop](/services/ecommerce-development).' },
+            { t: 'E-shop και κρατήσεις', d: 'ηλεκτρονικά καταστήματα, και σελίδες ραντεβού ή κρατήσεων με πίνακα διαχείρισης. [Κατασκευή e-shop](/services/ecommerce-development), [συστήματα κρατήσεων](/services/booking-systems).' },
             { t: 'Εφαρμογές κινητών', d: 'εφαρμογές για iPhone και Android, από τον σχεδιασμό μέχρι τη δημοσίευση στο App Store και στο Google Play. [Εφαρμογές κινητών](/services/mobile-app-development).' },
             { t: 'Web εφαρμογές και SaaS', d: 'πλατφόρμες με λογαριασμούς χρηστών, συνδρομές και διαχείριση. [Ανάπτυξη SaaS](/services/saas-development).' },
             { t: 'AI και αυτοματισμοί', d: 'chatbots και ενσωμάτωση τεχνητής νοημοσύνης σε υπάρχουσες εφαρμογές. [Chatbots και AI agents](/services/chatbots-ai-agents).' },
@@ -53,7 +53,7 @@ const page: ContentPage = {
       h2: 'Έργα που μπορείτε να δείτε live',
       blocks: [
         {
-          p: 'Δεν σας ζητάμε να μας πιστέψετε στον λόγο μας. Τα έργα μας είναι online και μπορείτε να τα δοκιμάσετε μόνοι σας: την πλατφόρμα ραντεβού [Hournook](/portfolio/hournook), την εφαρμογή [LifeMuseum](/portfolio/lifemuseum) για iOS και Android, την εφαρμογή στάθμευσης [T-Parking](/portfolio/t-parking), την εφαρμογή γυμναστηρίου [GetFit SKG](/portfolio/getfit-skg), την πλατφόρμα κρατήσεων [Leonidion Houses](/portfolio/leonidion-houses) και τη web εφαρμογή [Lumora Predictions](/portfolio/lumora). Όλα τα έργα βρίσκονται στο [portfolio](/portfolio).',
+          p: 'Δεν σας ζητάμε να μας πιστέψετε στον λόγο μας. Τα βασικά μας έργα είναι online και μπορείτε να τα δοκιμάσετε μόνοι σας: την πλατφόρμα ραντεβού [Hournook](/portfolio/hournook), την εφαρμογή [LifeMuseum](/portfolio/lifemuseum) για iOS και Android, την εφαρμογή στάθμευσης [T-Parking](/portfolio/t-parking), την εφαρμογή γυμναστηρίου [GetFit SKG](/portfolio/getfit-skg), το site καταλυμάτων [Leonidion Houses](/portfolio/leonidion-houses) και τη web εφαρμογή [Lumora Predictions](/portfolio/lumora). Όλα τα έργα βρίσκονται στο [portfolio](/portfolio).',
         },
       ],
     },
@@ -112,7 +112,7 @@ const page: ContentPage = {
     { q: 'Πότε μπορώ να επικοινωνήσω;', a: 'Δευτέρα έως Κυριακή, 09:00 έως 21:00, στο τηλέφωνο [+30 697 198 2563](tel:+306971982563), στο [info@devtaskhub.com](mailto:info@devtaskhub.com) ή μέσω της [φόρμας επικοινωνίας](/contact).' },
   ],
   related: [
-    { href: '/portfolio', label: 'Όλα τα έργα', desc: 'Ιστοσελίδες, e-shop και εφαρμογές που είναι live σήμερα.' },
+    { href: '/portfolio', label: 'Όλα τα έργα', desc: 'Ιστοσελίδες, e-shop, ψηφιακά μενού και εφαρμογές.' },
     { href: '/services', label: 'Υπηρεσίες', desc: 'Όλα όσα αναλαμβάνουμε, με αναλυτική περιγραφή.' },
     { href: '/odigoi', label: 'Οδηγοί', desc: 'Πρακτικοί οδηγοί για όποιον σχεδιάζει ιστοσελίδα, e-shop ή εφαρμογή.' },
     { href: '/kataskevi-istoselidon-thessaloniki', label: 'Κατασκευή ιστοσελίδων στη Θεσσαλονίκη', desc: 'Για επιχειρήσεις της πόλης και της Κεντρικής Μακεδονίας.' },

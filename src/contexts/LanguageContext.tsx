@@ -1,57 +1,29 @@
-import React, { createContext, useContext, useState, useEffect, useCallback, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useMemo, ReactNode } from 'react';
 import { el, type Translation } from '../data/i18n/el';
+import type { Language } from '../utils/lang';
 
-export type Language = 'el' | 'en' | 'fr';
+export type { Language };
 
 interface LanguageContextType {
   language: Language;
   /** copy for the current language */
   t: Translation;
-  setLanguage: (lang: Language) => void;
-  toggleLanguage: () => void;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-// Greek ships with the app (it is the site's language and what crawlers read). English and
-// French are separate chunks, fetched only when a visitor picks them.
-const cache: Partial<Record<Language, Translation>> = { el };
-const loaders: Record<Exclude<Language, 'el'>, () => Promise<Translation>> = {
-  en: () => import('../data/i18n/en').then((m) => m.en),
-  fr: () => import('../data/i18n/fr').then((m) => m.fr),
-};
-const load = async (lang: Language): Promise<Translation> =>
-  cache[lang] ?? (cache[lang] = await loaders[lang as Exclude<Language, 'el'>]());
+/** Greek ships with the app; English and French are separate chunks, fetched for /en and /fr only. */
+export const loadTranslation = async (lang: Language): Promise<Translation> =>
+  lang === 'en' ? (await import('../data/i18n/en')).en : lang === 'fr' ? (await import('../data/i18n/fr')).fr : el;
 
-const isLanguage = (v: unknown): v is Language => v === 'el' || v === 'en' || v === 'fr';
-
-export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  // The page always paints in Greek first; a saved other language swaps in once its chunk arrives.
-  const [state, setState] = useState<{ language: Language; t: Translation }>({ language: 'el', t: el });
-
-  const setLanguage = useCallback((lang: Language) => {
-    try { localStorage.setItem('language', lang); } catch { /* private mode */ }
-    load(lang).then((t) => setState({ language: lang, t }));
-  }, []);
-
+/** The language comes from the address (main.tsx) and stays fixed: changing it opens the other language's page. */
+export const LanguageProvider: React.FC<LanguageContextType & { children: ReactNode }> = ({ language, t, children }) => {
   useEffect(() => {
-    let saved: string | null = null;
-    try { saved = localStorage.getItem('language'); } catch { /* private mode */ }
-    if (isLanguage(saved) && saved !== 'el') setLanguage(saved);
-  }, [setLanguage]);
+    document.documentElement.lang = language;
+  }, [language]);
 
-  useEffect(() => {
-    document.documentElement.lang = state.language;
-  }, [state.language]);
-
-  const toggleLanguage = () =>
-    setLanguage(state.language === 'el' ? 'en' : state.language === 'en' ? 'fr' : 'el');
-
-  return (
-    <LanguageContext.Provider value={{ ...state, setLanguage, toggleLanguage }}>
-      {children}
-    </LanguageContext.Provider>
-  );
+  const value = useMemo(() => ({ language, t }), [language, t]);
+  return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };
 
 export const useLanguage = () => {

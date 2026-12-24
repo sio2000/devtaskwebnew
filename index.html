@@ -33,7 +33,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="DevTaskHub: κατασκευή ιστοσελίδων και εφαρμογών στη Θεσσαλονίκη" />
-    <meta property="og:locale" content="el_GR" />
+    <meta property="og:locale" content="el_GR" data-rh="true" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -62,6 +62,7 @@
       .pr main{padding-top:3.5rem}
       .pr h1{font-size:clamp(2.4rem,9.6vw,5.2rem);font-weight:700;letter-spacing:-.02em;margin:.2em 0 .35em}
       .pr h1+p{font-size:clamp(1.4rem,5vw,1.65rem);line-height:1.6;max-width:44rem;margin:0 0 2.5rem}
+      .pr img{display:block;max-width:100%;height:auto;border-radius:1rem;margin:.6em 0}
       .pr h2{font-size:1.6rem;margin:2.2em 0 .5em}
       .pr h3{font-size:1.15rem;margin:1.3em 0 .3em}
       .pr a{color:#8B78FF}
@@ -146,7 +147,7 @@
           "url": "https://devtaskhub.com/",
           "name": "DevTaskHub",
           "alternateName": ["DevTaskHub.com", "Dev Task Hub"],
-          "inLanguage": "el",
+          "inLanguage": ["el", "en", "fr"],
           "publisher": { "@id": "https://devtaskhub.com/#organization" }
         },
         {
@@ -158,6 +159,7 @@
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/mobile-app-development#service", "name": "Κατασκευή Εφαρμογών iOS και Android", "url": "https://devtaskhub.com/services/mobile-app-development" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/ecommerce-development#service", "name": "Κατασκευή E-shop", "url": "https://devtaskhub.com/services/ecommerce-development" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/saas-development#service", "name": "Ανάπτυξη SaaS και Web Εφαρμογών", "url": "https://devtaskhub.com/services/saas-development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/booking-systems#service", "name": "Συστήματα Ραντεβού και Κρατήσεων", "url": "https://devtaskhub.com/services/booking-systems" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/chatbots-ai-agents#service", "name": "Chatbots & AI Agents", "url": "https://devtaskhub.com/services/chatbots-ai-agents" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/ai-integration-applications#service", "name": "Ενσωμάτωση AI σε Εφαρμογές", "url": "https://devtaskhub.com/services/ai-integration-applications" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://devtaskhub.com/services/seo-website-optimization#service", "name": "SEO και Βελτιστοποίηση Ιστοσελίδων", "url": "https://devtaskhub.com/services/seo-website-optimization" } },
@@ -199,7 +201,7 @@
                 "@type": "MobileApplication",
                 "name": "T-Parking",
                 "url": "https://t-parking.com/",
-                "description": "Η πρώτη εφαρμογή στην Ελλάδα που δείχνει ελεύθερες θέσεις parking στον δρόμο σε πραγματικό χρόνο.",
+                "description": "Εφαρμογή που δείχνει ελεύθερες θέσεις στάθμευσης στον δρόμο σε πραγματικό χρόνο.",
                 "creator": {
                   "@id": "https://devtaskhub.com/#organization"
                 },
@@ -217,7 +219,7 @@
               "item": {
                 "@type": "MobileApplication",
                 "name": "GetFit SKG",
-                "url": "https://getfitskg.com/",
+                "url": "https://storied-sunshine-4d46b3.netlify.app/",
                 "description": "Εφαρμογή γυμναστηρίου για μέλη, προγράμματα, ραντεβού και πληρωμές.",
                 "creator": {
                   "@id": "https://devtaskhub.com/#organization"
@@ -278,8 +280,8 @@
               "item": {
                 "@type": "WebSite",
                 "name": "Advanced Derma",
-                "url": "https://advanced-derma.com/",
-                "description": "Ιστοσελίδα δερματολογικού ιατρείου σε Αθήνα και Πειραιά, με online ραντεβού.",
+                "url": "https://meek-gecko-f5e398.netlify.app/",
+                "description": "Ιστοσελίδα δερματολογικού ιατρείου, με αναλυτική παρουσίαση των θεραπειών.",
                 "creator": {
                   "@id": "https://devtaskhub.com/#organization"
                 }
@@ -292,7 +294,7 @@
                 "@type": "WebSite",
                 "name": "Leonidion Houses",
                 "url": "https://www.leonidionhouses.com/",
-                "description": "Πλατφόρμα κρατήσεων για 6 καταλύματα, με online πληρωμές.",
+                "description": "Ιστοσελίδα για έξι σπίτια διακοπών, με ημερολόγιο διαθεσιμότητας και αιτήματα απευθείας στους ιδιοκτήτες.",
                 "creator": {
                   "@id": "https://devtaskhub.com/#organization"
                 }
@@ -349,6 +351,21 @@
                   "@id": "https://devtaskhub.com/#organization"
                 }
               }
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "item": {
+                "@type": "WebApplication",
+                "name": "Η Αυλή στο Φάληρο",
+                "url": "https://cerulean-swan-4f32ab.netlify.app/",
+                "description": "Ψηφιακό μενού για χώρο εστίασης στη Θεσσαλονίκη, στα ελληνικά και στα αγγλικά, με αναζήτηση και πίνακα διαχείρισης.",
+                "creator": {
+                  "@id": "https://devtaskhub.com/#organization"
+                },
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web"
+              }
             }
           ]
         }
@@ -364,6 +381,7 @@
     <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input type="text" name="name" />
       <input type="email" name="email" />
+      <input type="tel" name="phone" />
       <input type="text" name="service" />
       <input type="text" name="subject" />
       <textarea name="message"></textarea>

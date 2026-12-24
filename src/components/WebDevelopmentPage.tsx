@@ -50,7 +50,7 @@ export default function WebDevelopmentPage() {
         <MediaGrid
           label={p.samples.title}
           feature
-          items={siteProjects.map((s) => ({ img: s.image, title: s.title[language], desc: s.description[language], href: s.url }))}
+          items={siteProjects.map((s) => ({ img: s.image, imgSmall: s.imageSmall, title: s.title[language], desc: s.description[language], href: s.url }))}
         />
       </Section>
 

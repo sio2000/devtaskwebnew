@@ -4,9 +4,9 @@ import { ServicePage, Hero, HeroImage, Section, IndexList, Tiles, Steps, Chips, 
 
 // Names only, one row per tab label in the copy (same order)
 const techGroups = [
-  ['TensorFlow', 'PyTorch', 'OpenAI', 'LangChain'],
-  ['Python', 'Flask', 'Django', 'Databases'],
-  ['REST', 'GraphQL'],
+  ['OpenAI', 'Claude', 'Gemini'],
+  ['Node.js', 'TypeScript', 'PostgreSQL'],
+  ['REST APIs', 'Webhooks'],
 ];
 
 export default function AIIntegrationApplicationsPage() {

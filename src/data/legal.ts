@@ -106,12 +106,12 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'controller',
         title: 'Πολιτική Απορρήτου: Υπεύθυνος Επεξεργασίας',
-        content: `Υπεύθυνος επεξεργασίας των προσωπικών σας δεδομένων είναι η επιχείρηση <b>${B.legalName}</b> (${B.tradeName}), ${B.address.el}, email ${mail}.<p class="mt-3">Επεξεργαζόμαστε δεδομένα σύμφωνα με τον Κανονισμό (ΕΕ) 2016/679 (GDPR) και τον Ν. 4624/2019: νόμιμα και με διαφάνεια, μόνο όσα χρειάζονται, μόνο για όσο χρειάζονται. Δεν έχει οριστεί Υπεύθυνος Προστασίας Δεδομένων (DPO), επειδή δεν απαιτείται για τη δραστηριότητά μας. Για κάθε σχετικό θέμα απευθυνθείτε στα παραπάνω στοιχεία.</p>`,
+        content: `Υπεύθυνος επεξεργασίας των προσωπικών σας δεδομένων είναι η επιχείρηση <b>${B.legalName}</b> (${B.tradeName}), ${B.address.el}, email ${mail}, τηλέφωνο ${tel}.<p class="mt-3">Επεξεργαζόμαστε δεδομένα σύμφωνα με τον Κανονισμό (ΕΕ) 2016/679 (GDPR) και τον Ν. 4624/2019: νόμιμα και με διαφάνεια, μόνο όσα χρειάζονται, μόνο για όσο χρειάζονται. Δεν έχει οριστεί Υπεύθυνος Προστασίας Δεδομένων (DPO), επειδή δεν απαιτείται για τη δραστηριότητά μας. Για κάθε σχετικό θέμα απευθυνθείτε στα παραπάνω στοιχεία.</p>`,
       },
       {
         id: 'dataCollection',
         title: 'Ποια Δεδομένα Συλλέγουμε',
-        content: `<ul class="list-disc space-y-2 pl-5"><li><b>Φόρμα επικοινωνίας:</b> όνομα, email, θέμα, μήνυμα και προαιρετικά η υπηρεσία που σας ενδιαφέρει. Αν ήρθατε από σύνδεσμο καμπάνιας, το μήνυμα συνοδεύεται από την ετικέτα του συνδέσμου.</li><li><b>Email και τηλέφωνο:</b> όσα στοιχεία μας δίνετε εσείς όταν επικοινωνείτε μαζί μας.</li><li><b>Chat:</b> ό,τι γράφετε στο παράθυρο συνομιλίας, μόνο αν το ανοίξετε.</li><li><b>Στατιστικά επισκεψιμότητας:</b> σελίδα, διάρκεια επίσκεψης, τύπος συσκευής, περιηγητής, λειτουργικό, γλώσσα, πηγή αναφοράς, ετικέτες καμπάνιας, χώρα και πόλη κατά προσέγγιση, και ένα τυχαίο αναγνωριστικό που υπάρχει μόνο στη μνήμη της σελίδας και χάνεται όταν κλείσει η καρτέλα. Δεν αποθηκεύεται τίποτα στη συσκευή σας και δεν αναγνωρίζουμε τον ίδιο επισκέπτη από τη μία επίσκεψη στην επόμενη.</li><li><b>Τεχνικά δεδομένα:</b> διεύθυνση IP και αρχεία καταγραφής του παρόχου φιλοξενίας, για την ασφάλεια και τη λειτουργία της ιστοσελίδας.</li></ul><p class="mt-3">Δεν ζητάμε ειδικές κατηγορίες δεδομένων και η ιστοσελίδα δεν απευθύνεται σε ανηλίκους. Δεν πουλάμε και δεν νοικιάζουμε προσωπικά δεδομένα.</p>`,
+        content: `<ul class="list-disc space-y-2 pl-5"><li><b>Φόρμα επικοινωνίας:</b> όνομα, email, μήνυμα και, προαιρετικά, τηλέφωνο, θέμα και η υπηρεσία που σας ενδιαφέρει. Αν ήρθατε από σύνδεσμο καμπάνιας, το μήνυμα συνοδεύεται από την ετικέτα του συνδέσμου.</li><li><b>Email και τηλέφωνο:</b> όσα στοιχεία μας δίνετε εσείς όταν επικοινωνείτε μαζί μας.</li><li><b>Chat:</b> ό,τι γράφετε στο παράθυρο συνομιλίας, μόνο αν το ανοίξετε.</li><li><b>Στατιστικά επισκεψιμότητας:</b> σελίδα, διάρκεια επίσκεψης, τύπος συσκευής, περιηγητής, λειτουργικό, γλώσσα, πηγή αναφοράς, ετικέτες καμπάνιας, χώρα και πόλη κατά προσέγγιση, αν πατήθηκε το τηλέφωνο ή το email ή στάλθηκε η φόρμα, και ένα τυχαίο αναγνωριστικό που υπάρχει μόνο στη μνήμη της σελίδας και χάνεται όταν κλείσει η καρτέλα. Δεν αποθηκεύεται τίποτα στη συσκευή σας και δεν αναγνωρίζουμε τον ίδιο επισκέπτη από τη μία επίσκεψη στην επόμενη.</li><li><b>Τεχνικά δεδομένα:</b> διεύθυνση IP και αρχεία καταγραφής του παρόχου φιλοξενίας, για την ασφάλεια και τη λειτουργία της ιστοσελίδας.</li></ul><p class="mt-3">Δεν ζητάμε ειδικές κατηγορίες δεδομένων και η ιστοσελίδα δεν απευθύνεται σε ανηλίκους. Δεν πουλάμε και δεν νοικιάζουμε προσωπικά δεδομένα.</p>`,
       },
       {
         id: 'legalBasis',
@@ -121,7 +121,7 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'recipients',
         title: 'Ποιοι Λαμβάνουν τα Δεδομένα',
-        content: `Τα δεδομένα τα βλέπουμε μόνο εμείς και οι πάροχοι που χρειάζονται για τη λειτουργία της ιστοσελίδας, οι οποίοι ενεργούν για λογαριασμό μας:<ul ${UL}><li><b>Netlify:</b> φιλοξενία της ιστοσελίδας και αποθήκευση των στατιστικών.</li><li><b>Resend:</b> αποστολή των μηνυμάτων της φόρμας επικοινωνίας.</li><li><b>ImprovMX και Google (Gmail):</b> παραλαβή και αποθήκευση της αλληλογραφίας.</li><li><b>Google Fonts:</b> οι γραμματοσειρές φορτώνονται από διακομιστές της Google, που λαμβάνουν τη διεύθυνση IP σας για να τις παραδώσουν.</li><li><b>FastBots:</b> παράθυρο συνομιλίας, μόνο αν το ανοίξετε. Ισχύει και η πολιτική του παρόχου.</li></ul><p class="mt-3">Δεδομένα δίνονται σε λογιστή ή σε δημόσιες αρχές μόνο όταν το επιβάλλει ο νόμος.</p>`,
+        content: `Τα δεδομένα τα βλέπουμε μόνο εμείς και οι πάροχοι που χρειάζονται για τη λειτουργία της ιστοσελίδας, οι οποίοι ενεργούν για λογαριασμό μας:<ul ${UL}><li><b>Netlify:</b> φιλοξενία της ιστοσελίδας και αποθήκευση των στατιστικών.</li><li><b>Resend:</b> αποστολή των μηνυμάτων της φόρμας επικοινωνίας.</li><li><b>ImprovMX και Google (Gmail):</b> παραλαβή και αποθήκευση της αλληλογραφίας.</li><li><b>FastBots:</b> παράθυρο συνομιλίας, μόνο αν το ανοίξετε. Ισχύει και η πολιτική του παρόχου.</li></ul><p class="mt-3">Δεδομένα δίνονται σε λογιστή ή σε δημόσιες αρχές μόνο όταν το επιβάλλει ο νόμος.</p>`,
       },
       {
         id: 'internationalTransfers',
@@ -143,7 +143,7 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'cookies',
         title: 'Cookies & Τοπική Αποθήκευση',
-        content: `Η ιστοσελίδα δεν τοποθετεί δικά της cookies και δεν χρησιμοποιεί cookies διαφήμισης ή παρακολούθησης.<ul ${UL}><li><b>Τοπική αποθήκευση (localStorage):</b> μόνο η γλώσσα που επιλέξατε. Είναι απαραίτητη για τη λειτουργία που ζητήσατε και δεν χρειάζεται συγκατάθεση.</li><li><b>Στατιστικά:</b> δικά μας, χωρίς cookies και χωρίς αποθήκευση στη συσκευή σας.</li><li><b>Παράθυρο συνομιλίας:</b> φορτώνεται μόνο αν το ανοίξετε. Ο πάροχός του μπορεί τότε να τοποθετήσει δικά του cookies.</li></ul><p class="mt-3">Μπορείτε να διαγράψετε την τοπική αποθήκευση από τις ρυθμίσεις του περιηγητή σας.</p>`,
+        content: `Η ιστοσελίδα δεν τοποθετεί δικά της cookies και δεν χρησιμοποιεί cookies διαφήμισης ή παρακολούθησης.<ul ${UL}><li><b>Τοπική αποθήκευση:</b> καμία. Η γλώσσα που διαβάζετε φαίνεται στη διεύθυνση της σελίδας και δεν αποθηκεύεται στη συσκευή σας.</li><li><b>Στατιστικά:</b> δικά μας, χωρίς cookies και χωρίς αποθήκευση στη συσκευή σας.</li><li><b>Παράθυρο συνομιλίας:</b> φορτώνεται μόνο αν το ανοίξετε. Ο πάροχός του μπορεί τότε να τοποθετήσει δικά του cookies.</li></ul><p class="mt-3">Μπορείτε να διαγράψετε cookies τρίτων από τις ρυθμίσεις του περιηγητή σας.</p>`,
       },
       {
         id: 'dataSecurity',
@@ -169,7 +169,7 @@ export const legal: Record<Lang, LegalCopy> = {
       },
     ],
     acceptance: 'Χρησιμοποιώντας την ιστοσελίδα αποδέχεστε τους παραπάνω όρους χρήσης.',
-    lastUpdate: 'Τελευταία ενημέρωση: Οκτώβριος 2026',
+    lastUpdate: 'Τελευταία ενημέρωση: Δεκέμβριος 2026',
   },
 
   en: {
@@ -214,12 +214,12 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'controller',
         title: 'Privacy Policy: Data Controller',
-        content: `The controller of your personal data is the business <b>${B.legalName}</b> (${B.tradeName}), ${B.address.en}, email ${mail}.<p class="mt-3">We process data in line with Regulation (EU) 2016/679 (GDPR) and Greek Law 4624/2019: lawfully and transparently, only what is needed, only for as long as it is needed. No Data Protection Officer (DPO) has been appointed, as one is not required for our activity. For any related matter use the contact details above.</p>`,
+        content: `The controller of your personal data is the business <b>${B.legalName}</b> (${B.tradeName}), ${B.address.en}, email ${mail}, phone ${tel}.<p class="mt-3">We process data in line with Regulation (EU) 2016/679 (GDPR) and Greek Law 4624/2019: lawfully and transparently, only what is needed, only for as long as it is needed. No Data Protection Officer (DPO) has been appointed, as one is not required for our activity. For any related matter use the contact details above.</p>`,
       },
       {
         id: 'dataCollection',
         title: 'What We Collect',
-        content: `<ul class="list-disc space-y-2 pl-5"><li><b>Contact form:</b> name, email, subject, message and, optionally, the service you are interested in. If you arrived from a campaign link, the message carries the tag of that link.</li><li><b>Email and phone:</b> whatever details you give us when you contact us.</li><li><b>Chat:</b> what you type in the chat window, only if you open it.</li><li><b>Visit statistics:</b> page, visit duration, device type, browser, operating system, language, referrer, campaign tags, approximate country and city, and a random identifier that exists only in the memory of the page and is lost when the tab closes. Nothing is stored on your device and we do not recognise the same visitor from one visit to the next.</li><li><b>Technical data:</b> IP address and hosting provider logs, for the security and operation of the website.</li></ul><p class="mt-3">We do not ask for special categories of data and the website is not aimed at minors. We do not sell or rent personal data.</p>`,
+        content: `<ul class="list-disc space-y-2 pl-5"><li><b>Contact form:</b> name, email, message and, optionally, phone number, subject and the service you are interested in. If you arrived from a campaign link, the message carries the tag of that link.</li><li><b>Email and phone:</b> whatever details you give us when you contact us.</li><li><b>Chat:</b> what you type in the chat window, only if you open it.</li><li><b>Visit statistics:</b> page, visit duration, device type, browser, operating system, language, referrer, campaign tags, approximate country and city, whether the phone or email link was tapped or the form was sent, and a random identifier that exists only in the memory of the page and is lost when the tab closes. Nothing is stored on your device and we do not recognise the same visitor from one visit to the next.</li><li><b>Technical data:</b> IP address and hosting provider logs, for the security and operation of the website.</li></ul><p class="mt-3">We do not ask for special categories of data and the website is not aimed at minors. We do not sell or rent personal data.</p>`,
       },
       {
         id: 'legalBasis',
@@ -229,7 +229,7 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'recipients',
         title: 'Who Receives the Data',
-        content: `The data is seen only by us and by the providers needed to run the website, who act on our behalf:<ul ${UL}><li><b>Netlify:</b> website hosting and storage of the statistics.</li><li><b>Resend:</b> delivery of contact form messages.</li><li><b>ImprovMX and Google (Gmail):</b> receiving and storing correspondence.</li><li><b>Google Fonts:</b> the fonts are loaded from Google servers, which receive your IP address in order to deliver them.</li><li><b>FastBots:</b> chat window, only if you open it. The provider's own policy also applies.</li></ul><p class="mt-3">Data is given to an accountant or to public authorities only when the law requires it.</p>`,
+        content: `The data is seen only by us and by the providers needed to run the website, who act on our behalf:<ul ${UL}><li><b>Netlify:</b> website hosting and storage of the statistics.</li><li><b>Resend:</b> delivery of contact form messages.</li><li><b>ImprovMX and Google (Gmail):</b> receiving and storing correspondence.</li><li><b>FastBots:</b> chat window, only if you open it. The provider's own policy also applies.</li></ul><p class="mt-3">Data is given to an accountant or to public authorities only when the law requires it.</p>`,
       },
       {
         id: 'internationalTransfers',
@@ -251,7 +251,7 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'cookies',
         title: 'Cookies & Local Storage',
-        content: `The website sets no cookies of its own and uses no advertising or tracking cookies.<ul ${UL}><li><b>Local storage (localStorage):</b> only the language you chose. It is necessary for the function you asked for and needs no consent.</li><li><b>Statistics:</b> our own, with no cookies and nothing stored on your device.</li><li><b>Chat window:</b> loaded only if you open it. Its provider may then set its own cookies.</li></ul><p class="mt-3">You can clear local storage in your browser settings.</p>`,
+        content: `The website sets no cookies of its own and uses no advertising or tracking cookies.<ul ${UL}><li><b>Local storage:</b> none. The language you are reading is part of the page address and is not stored on your device.</li><li><b>Statistics:</b> our own, with no cookies and nothing stored on your device.</li><li><b>Chat window:</b> loaded only if you open it. Its provider may then set its own cookies.</li></ul><p class="mt-3">You can delete third-party cookies in your browser settings.</p>`,
       },
       {
         id: 'dataSecurity',
@@ -277,7 +277,7 @@ export const legal: Record<Lang, LegalCopy> = {
       },
     ],
     acceptance: 'By using the website you accept the terms of use above.',
-    lastUpdate: 'Last update: October 2026',
+    lastUpdate: 'Last update: December 2026',
   },
 
   fr: {
@@ -322,12 +322,12 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'controller',
         title: 'Politique de confidentialité : responsable du traitement',
-        content: `Le responsable du traitement de vos données personnelles est l'entreprise <b>${B.legalName}</b> (${B.tradeName}), ${B.address.fr}, email ${mail}.<p class="mt-3">Nous traitons les données conformément au Règlement (UE) 2016/679 (RGPD) et à la loi grecque 4624/2019 : de manière licite et transparente, uniquement ce qui est nécessaire, uniquement le temps nécessaire. Aucun délégué à la protection des données (DPO) n'a été désigné, car notre activité ne l'exige pas. Pour toute question, utilisez les coordonnées ci-dessus.</p>`,
+        content: `Le responsable du traitement de vos données personnelles est l'entreprise <b>${B.legalName}</b> (${B.tradeName}), ${B.address.fr}, email ${mail}, téléphone ${tel}.<p class="mt-3">Nous traitons les données conformément au Règlement (UE) 2016/679 (RGPD) et à la loi grecque 4624/2019 : de manière licite et transparente, uniquement ce qui est nécessaire, uniquement le temps nécessaire. Aucun délégué à la protection des données (DPO) n'a été désigné, car notre activité ne l'exige pas. Pour toute question, utilisez les coordonnées ci-dessus.</p>`,
       },
       {
         id: 'dataCollection',
         title: 'Données collectées',
-        content: `<ul class="list-disc space-y-2 pl-5"><li><b>Formulaire de contact :</b> nom, email, sujet, message et, en option, le service qui vous intéresse. Si vous arrivez par un lien de campagne, le message porte l'étiquette de ce lien.</li><li><b>Email et téléphone :</b> les informations que vous nous donnez lorsque vous nous contactez.</li><li><b>Chat :</b> ce que vous écrivez dans la fenêtre de discussion, uniquement si vous l'ouvrez.</li><li><b>Statistiques de visite :</b> page, durée de visite, type d'appareil, navigateur, système d'exploitation, langue, référent, étiquettes de campagne, pays et ville approximatifs, et un identifiant aléatoire qui n'existe que dans la mémoire de la page et disparaît à la fermeture de l'onglet. Rien n'est stocké sur votre appareil et nous ne reconnaissons pas un même visiteur d'une visite à l'autre.</li><li><b>Données techniques :</b> adresse IP et journaux de l'hébergeur, pour la sécurité et le fonctionnement du site.</li></ul><p class="mt-3">Nous ne demandons aucune catégorie particulière de données et le site ne s'adresse pas aux mineurs. Nous ne vendons ni ne louons de données personnelles.</p>`,
+        content: `<ul class="list-disc space-y-2 pl-5"><li><b>Formulaire de contact :</b> nom, email, message et, en option, numéro de téléphone, sujet et service qui vous intéresse. Si vous arrivez par un lien de campagne, le message porte l'étiquette de ce lien.</li><li><b>Email et téléphone :</b> les informations que vous nous donnez lorsque vous nous contactez.</li><li><b>Chat :</b> ce que vous écrivez dans la fenêtre de discussion, uniquement si vous l'ouvrez.</li><li><b>Statistiques de visite :</b> page, durée de visite, type d'appareil, navigateur, système d'exploitation, langue, référent, étiquettes de campagne, pays et ville approximatifs, le fait d'avoir touché le lien du téléphone ou de l'email ou envoyé le formulaire, et un identifiant aléatoire qui n'existe que dans la mémoire de la page et disparaît à la fermeture de l'onglet. Rien n'est stocké sur votre appareil et nous ne reconnaissons pas un même visiteur d'une visite à l'autre.</li><li><b>Données techniques :</b> adresse IP et journaux de l'hébergeur, pour la sécurité et le fonctionnement du site.</li></ul><p class="mt-3">Nous ne demandons aucune catégorie particulière de données et le site ne s'adresse pas aux mineurs. Nous ne vendons ni ne louons de données personnelles.</p>`,
       },
       {
         id: 'legalBasis',
@@ -337,7 +337,7 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'recipients',
         title: 'Destinataires des données',
-        content: `Les données ne sont vues que par nous et par les prestataires nécessaires au fonctionnement du site, qui agissent pour notre compte :<ul ${UL}><li><b>Netlify :</b> hébergement du site et stockage des statistiques.</li><li><b>Resend :</b> envoi des messages du formulaire de contact.</li><li><b>ImprovMX et Google (Gmail) :</b> réception et conservation de la correspondance.</li><li><b>Google Fonts :</b> les polices sont chargées depuis les serveurs de Google, qui reçoivent votre adresse IP pour les fournir.</li><li><b>FastBots :</b> fenêtre de discussion, uniquement si vous l'ouvrez. La politique du prestataire s'applique également.</li></ul><p class="mt-3">Des données ne sont communiquées à un comptable ou aux autorités publiques que lorsque la loi l'impose.</p>`,
+        content: `Les données ne sont vues que par nous et par les prestataires nécessaires au fonctionnement du site, qui agissent pour notre compte :<ul ${UL}><li><b>Netlify :</b> hébergement du site et stockage des statistiques.</li><li><b>Resend :</b> envoi des messages du formulaire de contact.</li><li><b>ImprovMX et Google (Gmail) :</b> réception et conservation de la correspondance.</li><li><b>FastBots :</b> fenêtre de discussion, uniquement si vous l'ouvrez. La politique du prestataire s'applique également.</li></ul><p class="mt-3">Des données ne sont communiquées à un comptable ou aux autorités publiques que lorsque la loi l'impose.</p>`,
       },
       {
         id: 'internationalTransfers',
@@ -359,7 +359,7 @@ export const legal: Record<Lang, LegalCopy> = {
       {
         id: 'cookies',
         title: 'Cookies & stockage local',
-        content: `Le site ne dépose aucun cookie propre et n'utilise aucun cookie publicitaire ou de suivi.<ul ${UL}><li><b>Stockage local (localStorage) :</b> uniquement la langue que vous avez choisie. Il est nécessaire à la fonction demandée et ne requiert pas de consentement.</li><li><b>Statistiques :</b> les nôtres, sans cookies et sans rien stocker sur votre appareil.</li><li><b>Fenêtre de discussion :</b> chargée uniquement si vous l'ouvrez. Son prestataire peut alors déposer ses propres cookies.</li></ul><p class="mt-3">Vous pouvez effacer le stockage local dans les paramètres de votre navigateur.</p>`,
+        content: `Le site ne dépose aucun cookie propre et n'utilise aucun cookie publicitaire ou de suivi.<ul ${UL}><li><b>Stockage local :</b> aucun. La langue de lecture figure dans l'adresse de la page et n'est pas enregistrée sur votre appareil.</li><li><b>Statistiques :</b> les nôtres, sans cookies et sans rien stocker sur votre appareil.</li><li><b>Fenêtre de discussion :</b> chargée uniquement si vous l'ouvrez. Son prestataire peut alors déposer ses propres cookies.</li></ul><p class="mt-3">Vous pouvez supprimer les cookies tiers dans les paramètres de votre navigateur.</p>`,
       },
       {
         id: 'dataSecurity',
@@ -385,6 +385,6 @@ export const legal: Record<Lang, LegalCopy> = {
       },
     ],
     acceptance: 'En utilisant le site, vous acceptez les conditions d\'utilisation ci-dessus.',
-    lastUpdate: 'Dernière mise à jour : octobre 2026',
+    lastUpdate: 'Dernière mise à jour : décembre 2026',
   },
 };

@@ -13,7 +13,7 @@ const guide: ServiceGuide = {
         {
           list: [
             { t: 'Eshop προϊόντων', d: 'κατηγορίες, φίλτρα, καλάθι, ταμείο, κόστη αποστολής και διαχείριση παραγγελιών.' },
-            { t: 'Κρατήσεις καταλυμάτων', d: 'διαθεσιμότητα ανά ημερομηνία και πληρωμή κατά την κράτηση, όπως στο [Leonidion Houses](/portfolio/leonidion-houses).' },
+            { t: 'Κρατήσεις καταλυμάτων', d: 'διαθεσιμότητα ανά ημερομηνία, με αυτόματη κράτηση ή με αίτημα προς τον ιδιοκτήτη, όπως στα [Leonidion Houses](/portfolio/leonidion-houses).' },
             { t: 'Ραντεβού για επαγγελματίες', d: 'υπηρεσίες, διάρκειες και ώρες, όπως στο [Hournook](/portfolio/hournook).' },
             { t: 'Πώληση ψηφιακών υπηρεσιών', d: 'λογαριασμοί και πληρωμές για πρόσβαση σε υπηρεσία, όπως στη [Lumora](/portfolio/lumora).' },
           ],
@@ -58,7 +58,7 @@ const guide: ServiceGuide = {
   ],
   related: [
     { href: '/odigoi/eshop-i-marketplace', label: 'E-shop ή marketplace;', desc: 'Τι συμφέρει τη δική σας επιχείρηση.' },
-    { href: '/portfolio/leonidion-houses', label: 'Leonidion Houses', desc: 'Απευθείας κρατήσεις για 6 καταλύματα.' },
+    { href: '/portfolio/leonidion-houses', label: 'Leonidion Houses', desc: 'Έξι σπίτια διακοπών, αιτήματα απευθείας στους ιδιοκτήτες.' },
     { href: '/portfolio/hournook', label: 'Hournook', desc: 'Online ραντεβού για επαγγελματίες.' },
     { href: '/odigoi/kostos-istoselidas', label: 'Τι επηρεάζει το κόστος', desc: 'Οι παράγοντες της τιμής.' },
   ],

@@ -2,23 +2,43 @@
 // the portfolio grid, the app showcases, the service pages and the hero visual.
 // Copy is deliberately short: one line per project.
 import hournookImg from '../assets/work/hournook.webp';
+import hournookImgSmall from '../assets/work/hournook-800.webp';
 import lumoraImg from '../assets/work/lumora.webp';
+import lumoraImgSmall from '../assets/work/lumora-800.webp';
 import klinaritiImg from '../assets/work/klinariti.webp';
+import klinaritiImgSmall from '../assets/work/klinariti-800.webp';
 import lifemuseumSiteImg from '../assets/work/lifemuseum-site.webp';
+import lifemuseumSiteImgSmall from '../assets/work/lifemuseum-site-800.webp';
 import advancedDermaImg from '../assets/work/advanceddermaimage.webp';
+import advancedDermaImgSmall from '../assets/work/advanceddermaimage-800.webp';
 import tparkingSiteImg from '../assets/work/tparking.webp';
+import tparkingSiteImgSmall from '../assets/work/tparking-800.webp';
 import leonidionHousesImg from '../assets/work/leonidionhouses.webp';
+import leonidionHousesImgSmall from '../assets/work/leonidionhouses-800.webp';
 import clinicImg from '../assets/work/clinic.webp';
+import clinicImgSmall from '../assets/work/clinic-800.webp';
 import architectureImg from '../assets/work/architecture.webp';
+import architectureImgSmall from '../assets/work/architecture-800.webp';
 import hydrogenImg from '../assets/work/hydrogen.webp';
+import hydrogenImgSmall from '../assets/work/hydrogen-800.webp';
 import hotelImg from '../assets/work/hotel.webp';
+import hotelImgSmall from '../assets/work/hotel-800.webp';
 import jewelsImg from '../assets/work/jewels.webp';
+import jewelsImgSmall from '../assets/work/jewels-800.webp';
 import bagImg from '../assets/work/bag.webp';
+import bagImgSmall from '../assets/work/bag-800.webp';
 import cryptoImg from '../assets/work/crypto.webp';
+import cryptoImgSmall from '../assets/work/crypto-800.webp';
 import wellbeingImg from '../assets/work/wellbeing.webp';
+import wellbeingImgSmall from '../assets/work/wellbeing-800.webp';
 import mariaSoniImg from '../assets/work/mariasoni.webp';
+import mariaSoniImgSmall from '../assets/work/mariasoni-800.webp';
 import betweenMindsImg from '../assets/work/betweenminds.webp';
+import betweenMindsImgSmall from '../assets/work/betweenminds-800.webp';
 import elataImg from '../assets/work/elata.webp';
+import elataImgSmall from '../assets/work/elata-800.webp';
+import avliImg from '../assets/work/avli.webp';
+import avliImgSmall from '../assets/work/avli-800.webp';
 
 import lmIcon from '../assets/work/lm-icon.png';
 import lmHome from '../assets/work/lm-home.webp';
@@ -56,13 +76,20 @@ export interface SiteProject {
   kind: L;
   description: L;
   tags: string[];
-  url: string;
+  /** left out when the project is no longer online at an address of its own */
+  url?: string;
+  /** screenshot, 1200px wide */
   image: string;
+  /** the same, 800px wide */
+  imageSmall: string;
   /** newest work: listed in the hero strip and hero visual */
   isNew?: boolean;
-  /** has online booking / payments: also listed on the e-commerce page */
+  /** online booking, payments or a product catalogue: also listed on the e-commerce page */
   commerce?: boolean;
 }
+
+/** `sizes` of the three-column project grid. Shared by the app and the static page. */
+export const GRID_SIZES = '(min-width: 1280px) 392px, (min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw';
 
 export const siteProjects: SiteProject[] = [
   {
@@ -70,13 +97,14 @@ export const siteProjects: SiteProject[] = [
     title: { el: 'Hournook', en: 'Hournook', fr: 'Hournook' },
     kind: { el: 'SaaS πλατφόρμα', en: 'SaaS platform', fr: 'Plateforme SaaS' },
     description: {
-      el: 'Online ραντεβού για επαγγελματίες. Δική σου σελίδα κρατήσεων σε λίγα λεπτά, σε 15 γλώσσες.',
+      el: 'Online ραντεβού για επαγγελματίες. Δική σας σελίδα κρατήσεων σε λίγα λεπτά, σε 15 γλώσσες.',
       en: 'Online booking for professionals. Your own booking page in minutes, in 15 languages.',
       fr: 'Réservation en ligne pour les professionnels. Votre page de réservation en quelques minutes, en 15 langues.',
     },
     tags: ['Next.js', 'Booking', 'Stripe'],
     url: 'https://www.hournook.com/',
     image: hournookImg,
+    imageSmall: hournookImgSmall,
     isNew: true,
     commerce: true,
   },
@@ -96,21 +124,22 @@ export const siteProjects: SiteProject[] = [
     tags: ['React', 'Booking'],
     url: 'https://onlineparentteenclinic.com/',
     image: clinicImg,
+    imageSmall: clinicImgSmall,
     commerce: true,
   },
   {
     key: 'leonidionHouses',
     title: { el: 'Leonidion Houses', en: 'Leonidion Houses', fr: 'Leonidion Houses' },
-    kind: { el: 'Booking καταλυμάτων', en: 'Property booking', fr: 'Réservation de logements' },
+    kind: { el: 'Site καταλυμάτων', en: 'Holiday homes website', fr: 'Site de location de vacances' },
     description: {
-      el: 'Κρατήσεις για 6 καταλύματα, με online πληρωμές και admin panel.',
-      en: 'Bookings for 6 properties, with online payments and an admin panel.',
-      fr: 'Réservations pour 6 logements, avec paiements en ligne et panneau admin.',
+      el: 'Έξι σπίτια διακοπών στο Λεωνίδιο, με ημερολόγιο διαθεσιμότητας και αιτήματα απευθείας στους ιδιοκτήτες.',
+      en: 'Six holiday homes in Leonidio, with availability calendars and enquiries sent directly to the owners.',
+      fr: 'Six maisons de vacances à Leonidio, avec calendrier de disponibilité et demandes adressées directement aux propriétaires.',
     },
-    tags: ['Booking', 'Payments'],
+    tags: ['React', 'Booking'],
     url: 'https://www.leonidionhouses.com/',
     image: leonidionHousesImg,
-    commerce: true,
+    imageSmall: leonidionHousesImgSmall,
   },
   {
     key: 'architecture',
@@ -128,6 +157,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['React', 'SEO'],
     url: 'https://in-mavridis.gr/',
     image: architectureImg,
+    imageSmall: architectureImgSmall,
   },
   {
     key: 'lumora',
@@ -141,6 +171,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['Next.js', 'Supabase', 'Stripe'],
     url: 'https://lumorapredictions.com/',
     image: lumoraImg,
+    imageSmall: lumoraImgSmall,
     isNew: true,
     commerce: true,
   },
@@ -156,21 +187,36 @@ export const siteProjects: SiteProject[] = [
     tags: ['Next.js', 'i18n', 'Supabase'],
     url: 'https://lifemuseumapp.com/',
     image: lifemuseumSiteImg,
+    imageSmall: lifemuseumSiteImgSmall,
     isNew: true,
+  },
+  {
+    key: 'avli',
+    title: { el: 'Η Αυλή στο Φάληρο', en: 'Η Αυλή στο Φάληρο', fr: 'Η Αυλή στο Φάληρο' },
+    kind: { el: 'Ψηφιακό μενού καταστήματος', en: 'Digital restaurant menu', fr: 'Menu numérique de restaurant' },
+    description: {
+      el: 'Ψηφιακό μενού για χώρο εστίασης στη Θεσσαλονίκη, στα ελληνικά και στα αγγλικά. Κατηγορίες, άμεση αναζήτηση και πίνακας διαχείρισης.',
+      en: 'Digital menu for a food and drinks venue in Thessaloniki, in Greek and English. Categories, instant search and an admin panel.',
+      fr: 'Menu numérique pour un établissement de restauration à Thessalonique, en grec et en anglais. Catégories, recherche instantanée et panneau de gestion.',
+    },
+    tags: ['React', 'TypeScript', 'Admin'],
+    url: 'https://cerulean-swan-4f32ab.netlify.app/',
+    image: avliImg,
+    imageSmall: avliImgSmall,
   },
   {
     key: 'advancedDerma',
     title: { el: 'Advanced Derma', en: 'Advanced Derma', fr: 'Advanced Derma' },
     kind: { el: 'Ιατρείο', en: 'Clinic', fr: 'Cabinet médical' },
     description: {
-      el: 'Δερματολογικό ιατρείο σε Αθήνα και Πειραιά, με online ραντεβού.',
-      en: 'Dermatology clinic in Athens and Piraeus, with online appointments.',
-      fr: 'Cabinet de dermatologie à Athènes et au Pirée, avec rendez-vous en ligne.',
+      el: 'Ιστοσελίδα δερματολογικού ιατρείου, με αναλυτική παρουσίαση των θεραπειών.',
+      en: 'Website for a dermatology clinic, with a detailed presentation of its treatments.',
+      fr: "Site d'un cabinet de dermatologie, avec une présentation détaillée des traitements.",
     },
-    tags: ['React', 'Booking'],
-    url: 'https://advanced-derma.com/',
+    tags: ['React'],
+    url: 'https://meek-gecko-f5e398.netlify.app/',
     image: advancedDermaImg,
-    commerce: true,
+    imageSmall: advancedDermaImgSmall,
   },
   {
     key: 'klinariti',
@@ -184,6 +230,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['React', 'Motion', '3D'],
     url: 'https://klinariti.com/',
     image: klinaritiImg,
+    imageSmall: klinaritiImgSmall,
     isNew: true,
   },
   {
@@ -198,6 +245,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['Landing', 'Maps'],
     url: 'https://t-parking.com/',
     image: tparkingSiteImg,
+    imageSmall: tparkingSiteImgSmall,
   },
   {
     key: 'mariaSoni',
@@ -211,6 +259,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['React', 'Tailwind', 'SEO'],
     url: 'https://mariasoni.com/',
     image: mariaSoniImg,
+    imageSmall: mariaSoniImgSmall,
     isNew: true,
   },
   {
@@ -225,6 +274,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['React', 'i18n', 'SEO'],
     url: 'https://ismailipaola.com/',
     image: betweenMindsImg,
+    imageSmall: betweenMindsImgSmall,
     isNew: true,
   },
   {
@@ -239,62 +289,66 @@ export const siteProjects: SiteProject[] = [
     tags: ['Local SEO', 'i18n', 'Landing'],
     url: 'https://fysikoelatoglyfadas.com/',
     image: elataImg,
+    imageSmall: elataImgSmall,
     isNew: true,
   },
   {
     key: 'wellness',
     title: { el: 'HydrogenLife', en: 'HydrogenLife', fr: 'HydrogenLife' },
-    kind: { el: 'Κέντρο ευεξίας', en: 'Wellness center', fr: 'Centre de bien-être' },
+    kind: { el: 'Εταιρική ιστοσελίδα', en: 'Company website', fr: "Site d'entreprise" },
     description: {
-      el: 'Κέντρο ευεξίας με παρουσίαση υπηρεσιών και online κρατήσεις.',
-      en: 'Wellness center with services and online bookings.',
-      fr: 'Centre de bien-être avec services et réservations en ligne.',
+      el: 'Ενημερωτική ιστοσελίδα για το μοριακό υδρογόνο και το υδρογονωμένο νερό.',
+      en: 'Informational website about molecular hydrogen and hydrogen water.',
+      fr: "Site d'information sur l'hydrogène moléculaire et l'eau hydrogénée.",
     },
-    tags: ['Booking', 'CMS'],
+    tags: ['Content'],
     url: 'https://hydrogenlife.eu/',
     image: hydrogenImg,
-    commerce: true,
+    imageSmall: hydrogenImgSmall,
   },
   {
     key: 'hotel',
     title: { el: 'Serenity Hotel', en: 'Serenity Hotel', fr: 'Serenity Hotel' },
     kind: { el: 'Ξενοδοχείο', en: 'Hotel', fr: 'Hôtel' },
     description: {
-      el: 'Ξενοδοχείο με gallery δωματίων και online κρατήσεις.',
-      en: 'Hotel with a room gallery and online bookings.',
-      fr: 'Hôtel avec galerie de chambres et réservations en ligne.',
+      el: 'Ιστοσελίδα ξενοδοχείου με gallery δωματίων και φόρμα κράτησης.',
+      en: 'Hotel website with a room gallery and a booking form.',
+      fr: "Site d'hôtel avec galerie de chambres et formulaire de réservation.",
     },
     tags: ['React', 'Booking'],
     url: 'https://serenity-hotel-lux.netlify.app/',
     image: hotelImg,
+    imageSmall: hotelImgSmall,
     commerce: true,
   },
   {
     key: 'jewelry',
     title: { el: 'Κοσμηματοπωλείο Πολυτελείας', en: 'Luxury Jewelry Store', fr: 'Joaillerie de luxe' },
-    kind: { el: 'E-shop', en: 'E-shop', fr: 'E-shop' },
+    kind: { el: 'Κατάλογος προϊόντων', en: 'Product catalogue', fr: 'Catalogue de produits' },
     description: {
-      el: 'E-shop για κοσμήματα και ρολόγια πολυτελείας.',
-      en: 'E-shop for luxury jewelry and watches.',
-      fr: 'E-shop de bijoux et montres de luxe.',
+      el: 'Online κατάλογος για κοσμήματα και ρολόγια, με φίλτρα ανά κατηγορία.',
+      en: 'Online catalogue for jewelry and watches, with category filters.',
+      fr: 'Catalogue en ligne de bijoux et de montres, avec filtres par catégorie.',
     },
-    tags: ['E-commerce', 'Luxury'],
+    tags: ['Catalogue', 'Luxury'],
     url: 'https://stsrr.netlify.app/',
     image: jewelsImg,
+    imageSmall: jewelsImgSmall,
     commerce: true,
   },
   {
     key: 'handmadeBags',
     title: { el: 'HANDSTUFF', en: 'HANDSTUFF', fr: 'HANDSTUFF' },
-    kind: { el: 'E-shop', en: 'E-shop', fr: 'E-shop' },
+    kind: { el: 'Κατάλογος προϊόντων', en: 'Product catalogue', fr: 'Catalogue de produits' },
     description: {
-      el: 'E-shop για χειροποίητες δερμάτινες τσάντες.',
-      en: 'E-shop for handmade leather bags.',
-      fr: 'E-shop de sacs en cuir faits main.',
+      el: 'Online κατάλογος για χειροποίητες δερμάτινες τσάντες, με αίτημα εξατομικευμένης παραγγελίας.',
+      en: 'Online catalogue for handmade leather bags, with custom order requests.',
+      fr: 'Catalogue en ligne de sacs en cuir faits main, avec demande de commande personnalisée.',
     },
-    tags: ['E-commerce', 'Branding'],
+    tags: ['Catalogue', 'Branding'],
     url: 'https://idyllic-mermaid-415d9f.netlify.app/',
     image: bagImg,
+    imageSmall: bagImgSmall,
     commerce: true,
   },
   {
@@ -307,8 +361,9 @@ export const siteProjects: SiteProject[] = [
       fr: 'Landing page animée pour une cryptomonnaie sur mesure.',
     },
     tags: ['Landing', 'Animation'],
-    url: 'https://panitoscryptocoin.com/',
+    url: 'https://perentteenonlineclinic.com/',
     image: cryptoImg,
+    imageSmall: cryptoImgSmall,
   },
   {
     key: 'blog',
@@ -322,6 +377,7 @@ export const siteProjects: SiteProject[] = [
     tags: ['Blog', 'Content'],
     url: 'https://clever-peony-930036.netlify.app/',
     image: wellbeingImg,
+    imageSmall: wellbeingImgSmall,
   },
 ];
 
@@ -347,12 +403,12 @@ export const appProjects: AppProject[] = [
     name: 'LifeMuseum',
     logo: lmIcon,
     tagline: {
-      el: 'Η ζωή σου, σαν μουσείο.',
+      el: 'Η ζωή σας, σαν μουσείο.',
       en: 'Your life, like a museum.',
       fr: 'Votre vie, comme un musée.',
     },
     description: {
-      el: 'Κάθε στιγμή που μέτρησε γίνεται έκθεμα. Τη βρίσκεις σε δευτερόλεπτα και βλέπεις τη χρονιά σου σαν ταινία.',
+      el: 'Κάθε στιγμή που μέτρησε γίνεται έκθεμα. Τη βρίσκετε σε δευτερόλεπτα και βλέπετε τη χρονιά σας σαν ταινία.',
       en: 'Every moment that mattered becomes an exhibit. Find it in seconds and watch your year as a film.',
       fr: 'Chaque moment qui a compté devient une pièce de musée. Retrouvez-le en quelques secondes et regardez votre année comme un film.',
     },
@@ -378,14 +434,14 @@ export const appProjects: AppProject[] = [
     name: 'T-Parking',
     logo: tparkingLogo,
     tagline: {
-      el: 'Βρες parking στον δρόμο, σε πραγματικό χρόνο.',
+      el: 'Βρείτε parking στον δρόμο, σε πραγματικό χρόνο.',
       en: 'Find street parking, in real time.',
       fr: 'Trouvez une place dans la rue, en temps réel.',
     },
     description: {
-      el: 'Η πρώτη εφαρμογή στην Ελλάδα που δείχνει ελεύθερες θέσεις στον δρόμο. Δωρεάν, με πόντους και κουπόνια.',
-      en: 'The first app in Greece that shows free street parking spots. Free to use, with points and coupons.',
-      fr: 'La première application en Grèce qui montre les places libres dans la rue. Gratuite, avec points et coupons.',
+      el: 'Δείχνει ελεύθερες θέσεις στάθμευσης στον δρόμο, από την κοινότητα των οδηγών. Δωρεάν, με πόντους και κουπόνια.',
+      en: 'Shows free street parking spots, shared by the driver community. Free to use, with points and coupons.',
+      fr: 'Montre les places libres dans la rue, partagées par la communauté des conducteurs. Gratuite, avec points et coupons.',
     },
     features: {
       el: ['Χάρτης θέσεων real-time', 'Πλοήγηση με ένα tap', 'Πόντοι και κουπόνια', 'Ειδοποιήσεις για κοντινές θέσεις'],
@@ -393,9 +449,9 @@ export const appProjects: AppProject[] = [
       fr: ['Carte des places en temps réel', 'Navigation en un geste', 'Points et coupons', 'Alertes pour les places proches'],
     },
     badges: {
-      el: ['1η στην Ελλάδα', 'Real-time', '100% δωρεάν'],
-      en: ['1st in Greece', 'Real-time', '100% free'],
-      fr: ['1re en Grèce', 'Temps réel', '100% gratuite'],
+      el: ['Real-time', '100% δωρεάν'],
+      en: ['Real-time', '100% free'],
+      fr: ['Temps réel', '100 % gratuite'],
     },
     ios: 'https://apps.apple.com/gr/app/t-parking/id6756634872',
     android: 'https://play.google.com/store/apps/details?id=com.tparking.app',
@@ -428,7 +484,7 @@ export const appProjects: AppProject[] = [
       fr: ['Gestion des membres', "Programmes d'entraînement", 'Système de réservation', 'Rapports et statistiques'],
     },
     ios: 'https://apps.apple.com/us/app/getfit-skg/id6753928093',
-    web: 'https://getfitskg.com/',
+    web: 'https://storied-sunshine-4d46b3.netlify.app/',
     screens: [v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12].map((src, i) => ({
       src,
       alt: `GetFit: screen ${i + 1}`,

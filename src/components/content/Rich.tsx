@@ -108,7 +108,7 @@ export const Sections: React.FC<{ sections: Section[] }> = ({ sections }) => (
   </>
 );
 
-export const FaqList: React.FC<{ items: Page['faq']; title?: string }> = ({ items, title = 'Συχνές ερωτήσεις' }) =>
+export const FaqList: React.FC<{ items: Page['faq']; title: string }> = ({ items, title }) =>
   items && items.length ? (
     <section className="pt-14">
       <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{title}</h2>
@@ -125,7 +125,7 @@ export const FaqList: React.FC<{ items: Page['faq']; title?: string }> = ({ item
     </section>
   ) : null;
 
-export const RelatedCards: React.FC<{ items: Page['related']; title?: string }> = ({ items, title = 'Δείτε επίσης' }) =>
+export const RelatedCards: React.FC<{ items: Page['related']; title: string }> = ({ items, title }) =>
   items && items.length ? (
     <section className="pt-14">
       <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{title}</h2>

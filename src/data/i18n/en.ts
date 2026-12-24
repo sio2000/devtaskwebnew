@@ -18,9 +18,9 @@ export const en: Translation = {
     title: 'We build modern and functional',
     titleHighlight: 'websites',
     subtitle: 'Full-Stack Developers in Thessaloniki specializing in web applications, mobile apps, and AI solutions',
-    cta: 'View Our Services',
+    cta: 'Get a free quote',
     contact: 'Contact Us',
-    websiteSamples: 'Website Samples',
+    websiteSamples: 'See our work',
     slides: [
       {
         title: 'Websites that bring customers',
@@ -39,8 +39,23 @@ export const en: Translation = {
   // Services
   services: {
     title: 'Web & Mobile Development Services',
-    subtitle: 'Everything your business needs online: website, e-shop, app, AI chatbot and SEO.',
-    more: 'More',
+    subtitle: 'Everything your business needs online: website, e-shop, bookings, app, AI chatbot and SEO.',
+    more: 'Learn more',
+    choose: {
+      title: 'Which service fits you',
+      intro: 'If you are not sure where to start, find the need that sounds like yours.',
+      items: [
+        { need: 'I want people to find me on Google and get in touch', slug: 'web-development', text: 'A website with your services, your contact details and proper SEO from the start.' },
+        { need: 'I want to sell products online', slug: 'ecommerce-development', text: 'An online store with payments, shipping and order management.' },
+        { need: 'I take appointments or bookings and lose time on the phone', slug: 'booking-systems', text: 'A booking page with availability, confirmations and a deposit where it is needed.' },
+        { need: 'My customers need something on their phone every day', slug: 'mobile-app-development', text: 'An app for iPhone and Android, published on the App Store and Google Play.' },
+        { need: 'I have an idea for a platform with accounts or subscriptions', slug: 'saas-development', text: 'A first version with the essentials, to try with real users.' },
+        { need: 'I keep answering the same questions', slug: 'chatbots-ai-agents', text: 'A chatbot that answers from your own information and hands the conversation over when needed.' },
+        { need: 'I have a website, but nobody finds it', slug: 'seo-website-optimization', text: 'A check and repair of technical SEO, content and speed.' }
+      ],
+      ctaTitle: 'Not seeing what you need?',
+      ctaText: 'Describe it to us. We will tell you whether and how it can be done, with a free quote.'
+    },
     items: {
       web: {
         title: 'Web Development',
@@ -216,8 +231,8 @@ export const en: Translation = {
           title: 'Tools and technologies'
         },
         uiSamples: {
-          title: 'Sample app screens',
-          description: 'Example screen designs for different industries. Tap a sample to see it larger.',
+          title: 'Concept screens',
+          description: 'Design concepts for different industries, not released apps. Tap a sample to see it larger.',
           apps: {
             finance: {
               title: 'Finance app',
@@ -272,7 +287,7 @@ export const en: Translation = {
             { title: 'Right on every screen', desc: 'Buying is just as easy on a phone, a tablet and a computer.' },
             { title: 'ERP and CRM connection', desc: 'Integration with the systems you already use.' },
             { title: 'Automated flows', desc: 'Orders handled automatically.' },
-            { title: 'Payments', desc: 'Viva, PayPal, cards and other methods.' },
+            { title: 'Payments', desc: 'Cards, Stripe, Viva, PayPal and other methods.' },
             { title: 'Product management', desc: 'Products, categories and stock from one simple panel.' },
             { title: 'Ready for Google', desc: 'Built so search engines can read every product page.' }
           ]
@@ -280,9 +295,9 @@ export const en: Translation = {
         technologies: {
           title: 'Technologies',
           tabs: [
-            { label: 'E-commerce platforms' },
-            { label: 'Payments and analytics' },
-            { label: 'APIs and headless' }
+            { label: 'Store' },
+            { label: 'Payments' },
+            { label: 'Data and connections' }
           ]
         },
         useCases: {
@@ -416,14 +431,14 @@ export const en: Translation = {
           closeModal: 'Close'
         },
         trends: {
-          title: 'What is changing on social media',
+          title: 'What we pay attention to',
           items: [
-            { title: 'More video', desc: 'Video now leads on social media and gets brands more engagement and reach.' },
-            { title: 'Stories and Reels', desc: 'Stories and Reels get quick reactions and build a loyal audience.' },
-            { title: 'AI and automation', desc: 'AI now helps with planning, analysis and the routine parts of content.' },
-            { title: 'Micro influencers', desc: 'Micro-influencers bring authenticity and higher engagement to specialized audiences.' },
-            { title: 'Data and analysis', desc: 'Reading the data leads to better decisions and a better strategy.' },
-            { title: 'Personalised content', desc: 'Personalized content increases interaction and connection with the brand.' }
+            { title: 'More video', desc: 'Short vertical videos, with captions for people who watch without sound.' },
+            { title: 'Stories and Reels', desc: 'Stories for the everyday life of the business, Reels so new people find you.' },
+            { title: 'Planned ahead', desc: 'Posts are prepared and approved early, so there are no gaps.' },
+            { title: 'Working with creators', desc: 'When it suits your audience, we suggest creators from your own field.' },
+            { title: 'Decisions from the data', desc: 'We look at what your audience watched and saved before planning the next month.' },
+            { title: 'Topics from your customers', desc: 'We answer the questions people already ask you, not generic topics.' }
           ]
         },
         workflow: {
@@ -453,7 +468,7 @@ export const en: Translation = {
           description: 'Interfaces for web and mobile, built so the user quickly finds what they are looking for.',
           items: [
             { title: 'Interfaces for web and mobile', desc: 'UI for websites, applications, SaaS, mobile.' },
-            { title: 'Interactive prototypes', desc: 'Figma, Adobe XD, clickable prototypes.' },
+            { title: 'Interactive prototypes', desc: 'Prototypes you can click, so you can try the flow before any code.' },
             { title: 'User flows and wireframes', desc: 'Flow diagrams, wireframes, architecture.' },
             { title: 'User research and personas', desc: 'User research, personas, user journeys.' },
             { title: 'Improving an existing UI', desc: 'Redesign, usability audit, improvements.' },
@@ -472,8 +487,8 @@ export const en: Translation = {
           ]
         },
         samples: {
-          title: 'Sample app screens',
-          description: 'Example screen designs for different industries. Tap a sample to see it larger.',
+          title: 'Concept screens',
+          description: 'Design concepts for different industries, not released apps. Tap a sample to see it larger.',
           apps: [
             { title: 'Finance app', desc: 'Modern mobile UI for tracking personal finances. Includes dashboard with charts, transaction list, budget progress bar and button to add expenses. Clean light theme with teal and white tones.' },
             { title: 'Food ordering app', desc: 'Friendly UI for ordering food. Homepage with restaurants, popular dishes, search and filters. Vibrant colors (orange, red), clean food images and modern icons.' },
@@ -722,7 +737,7 @@ export const en: Translation = {
         technologies: {
           title: 'Technologies and platforms',
           tabs: [
-            { label: 'AI frameworks' },
+            { label: 'AI models' },
             { label: 'Backend' },
             { label: 'APIs' }
           ]
@@ -732,7 +747,7 @@ export const en: Translation = {
           items: [
             { title: 'Needs analysis', desc: 'Understanding goals, requirements, data.' },
             { title: 'Data preparation', desc: 'Data gathering, cleaning, preparation.' },
-            { title: 'Choosing and training the model', desc: 'ML training, algorithm selection.' },
+            { title: 'Choosing the model', desc: 'We pick an existing AI model that fits the job and the running cost.' },
             { title: 'Testing', desc: 'Evaluation, testing, fine-tuning.' },
             { title: 'Adding it to the app', desc: 'API integration, frontend connection.' },
             { title: 'Monitoring', desc: 'Continuous monitoring, improvements.' }
@@ -742,10 +757,10 @@ export const en: Translation = {
           title: 'Examples of use',
           subtitle: 'What AI can do for you',
           items: [
-            { title: 'For e-shops', desc: 'Product suggestions based on what each customer views and buys, and search that understands what they are looking for.', tech: 'Python, TensorFlow' },
+            { title: 'For e-shops', desc: 'Product suggestions based on what each customer views and buys, and search that understands what they are looking for.', tech: 'PostgreSQL, OpenAI' },
             { title: 'For customer support', desc: 'An assistant that answers common questions from your own content and hands the tricky ones to a person.', tech: 'OpenAI, LangChain' },
             { title: 'For content', desc: 'First drafts of product descriptions, posts and newsletters, always checked by a person before they go live.', tech: 'OpenAI' },
-            { title: 'For internal processes', desc: 'Automatic reading and sorting of emails, invoices and forms, so there is more time for the work that matters.', tech: 'Python, REST API' }
+            { title: 'For internal processes', desc: 'Automatic reading and sorting of emails, invoices and forms, so there is more time for the work that matters.', tech: 'OpenAI, REST API' }
           ],
           techLabel: 'Technologies:'
         },
@@ -763,12 +778,14 @@ export const en: Translation = {
     description: 'We design and build websites, apps and e-shops, from the first idea to launch. We work with clients across Greece and abroad.',
     experience: 'Expertise',
     experienceItems: [
-      'Modern JavaScript/TypeScript & React',
-      'Backend Development (Node.js, Python)',
-      'Mobile Development (React Native, Flutter)',
-      'AI/ML Integration & Chatbots',
-      'Cloud Infrastructure (Supabase, Netlify)',
-      'Database Design & Optimization'
+      'Website development',
+      'iOS & Android apps',
+      'E-shops',
+      'Automation',
+      'AI chatbots',
+      'Social media management',
+      'Game development',
+      'SEO'
     ],
     stats: {
       projects: 'Projects in our portfolio',
@@ -778,8 +795,8 @@ export const en: Translation = {
   },
   // Portfolio (projects themselves live in src/data/work.ts)
   portfolio: {
-    title: 'Portfolio',
-    subtitle: 'Projects that are live right now. Tap any of them to see it.',
+    title: 'Our work',
+    subtitle: 'Websites, web apps and mobile apps we designed and built. Tap a project to open it.',
     viewProject: 'Visit',
     appShowcase: {
       title: 'Apps in the stores'
@@ -797,8 +814,8 @@ export const en: Translation = {
       ],
       hours: 'Contact hours: Monday to Sunday, 09:00 to 21:00. Based in Thessaloniki, working with all of Greece.'
     },
-    subtitle: 'Are you ready to start your next project or have questions?\nFill out the form or contact us directly for immediate response and technical reliability.',
-    description: 'Are you ready to start your next project or have questions?\nFill out the form or contact us directly for immediate response and technical reliability.',
+    subtitle: 'Tell us what you want to build, or ask us anything.\nFill in the form, call us or send an email. The quote is free.',
+    description: 'Tell us what you want to build, or ask us anything.\nFill in the form, call us or send an email. The quote is free.',
     form: {
       name: 'Name',
       nameLabel: 'Name',
@@ -829,10 +846,13 @@ export const en: Translation = {
     services: {
       web: 'Web Development',
       mobile: 'iOS & Android App',
-      eshop: 'e-shop',
-      ai: 'AI',
-      social: 'Social Media',
-      other: 'Other..'
+      eshop: 'E-shop',
+      booking: 'Booking or appointment system',
+      saas: 'SaaS or web app',
+      ai: 'AI or chatbot',
+      seo: 'SEO',
+      social: 'Social media or video',
+      other: 'Something else'
     },
     info: {
       location: 'Thessaloniki, Greece',
@@ -902,7 +922,7 @@ export const en: Translation = {
       },
       {
         q: 'Do you build e-shops with online payments?',
-        a: 'Yes. We build e-shops and booking platforms with online payments and an admin panel. Examples: Hournook, Lumora Predictions, Leonidion Houses.'
+        a: 'Yes. We build e-shops and booking platforms with online payments and an admin panel. Examples with online payments: Hournook and Lumora Predictions.'
       },
       {
         q: 'Do you offer support after delivery?',
@@ -913,6 +933,14 @@ export const en: Translation = {
         a: 'Yes. We are based in Thessaloniki and work remotely with clients across Greece and abroad.'
       },
       {
+        q: 'Who owns the website and the accounts?',
+        a: 'You do. The domain, the hosting, the store accounts and Stripe are opened in your name. The rights to the code are written in the quote.'
+      },
+      {
+        q: 'Do you build digital menus for restaurants and cafés?',
+        a: 'Yes. A menu that opens on the phone, with categories, search, a second language and a panel where you change products and prices yourself. Example: Η Αυλή στο Φάληρο, in Thessaloniki.'
+      },
+      {
         q: 'How do we get started?',
         a: 'Tell us what you need by phone, email or the form. You get a free quote and a timeline, and you see the design before the first line of code is written.'
       }
@@ -921,64 +949,64 @@ export const en: Translation = {
   // Meta tags for pages
   meta: {
     home: {
-      title: 'Website & App Development Thessaloniki | DevTaskHub',
-      description: 'Websites, e-shops and iOS & Android apps built in Thessaloniki, Greece. AI chatbots and SEO. See our live work and get a free quote.'
+      title: 'DevTaskHub: Websites, E-shops & Apps | Thessaloniki, Greece',
+      description: 'DevTaskHub designs and builds websites, e-shops and iOS & Android apps in Thessaloniki, for clients across Greece and abroad. Get a free quote.'
     },
     services: {
-      title: 'Website & App Development Services | DevTaskHub',
-      description: 'Websites, e-shops, iOS and Android apps, AI chatbots and SEO from Thessaloniki, Greece. See what we do and get a free quote.'
+      title: 'Services: Websites, E-shops, Apps & AI | DevTaskHub',
+      description: 'Everything DevTaskHub does: websites, e-shops, booking systems, SaaS, iOS and Android apps, AI, SEO, design and video. Find the service that fits you.'
     },
     webDevelopment: {
-      title: 'Website Development Thessaloniki | React, Next.js | DevTaskHub',
-      description: 'Modern website development with React & Next.js in Thessaloniki. Fast, Secure, SEO-Optimized. Contact for a quote!'
+      title: 'Custom Website Development in Greece | DevTaskHub',
+      description: 'Custom websites for businesses: your own design, built for phones first and ready for Google. You see the design before any code is written. Free quote.'
     },
     mobileAppDevelopment: {
-      title: 'Mobile Apps Thessaloniki | iOS & Android Development | DevTaskHub',
-      description: 'Mobile app development for iOS & Android in Thessaloniki. Native & Cross-platform. Contact for a quote!'
+      title: 'Mobile App Development in Thessaloniki | DevTaskHub',
+      description: 'iOS and Android app development in Thessaloniki, from the first idea to the stores. See apps we have built: LifeMuseum, T-Parking and GetFit.'
     },
     chatbotsAIAgents: {
-      title: 'Chatbots & AI Agents Thessaloniki | DevTaskHub',
-      description: 'Smart chatbots and AI agents for communication automation in Thessaloniki. 24/7 customer support. Request a quote!'
+      title: 'AI Chatbots & AI Agents for Business | DevTaskHub',
+      description: 'AI chatbots and agents that answer your customers around the clock from your own content, and hand over to a person when needed. Request a free quote.'
     },
     socialMediaManagement: {
-      title: 'Social Media Management Thessaloniki | DevTaskHub',
-      description: 'Social media management and content creation in Thessaloniki. Increase engagement & conversions. Contact us!'
+      title: 'Social Media Management in Thessaloniki | DevTaskHub',
+      description: 'Social media management for businesses: a steady posting schedule, short videos, graphics, replies and a monthly report with the real numbers.'
     },
     videoAnimationProduction: {
-      title: 'Video & Animation Production Thessaloniki | DevTaskHub',
-      description: 'Professional video and animation production in Thessaloniki. Promotion, education, advertising. Request a quote!'
+      title: 'Video & Animation Production for Business | DevTaskHub',
+      description: 'Promo videos, motion graphics, animation and vertical videos for social media, from the script to the final file. Made in Thessaloniki, Greece.'
     },
     seoWebsiteOptimization: {
-      title: 'SEO Thessaloniki | Website Optimization | DevTaskHub',
-      description: 'SEO and website optimization in Thessaloniki. Increase organic traffic & conversions. Contact us!'
+      title: 'SEO & Website Optimization in Greece | DevTaskHub',
+      description: 'Technical SEO, speed, structured data and content, for Google and for AI search. We start with a written audit and report with your own data.'
     },
     uxUIDesign: {
-      title: 'UX/UI Design Thessaloniki | DevTaskHub',
-      description: 'UX/UI interface design in Thessaloniki. User-friendly & efficient designs. Contact for a quote!'
+      title: 'UX/UI Design for Websites & Apps | DevTaskHub',
+      description: 'User flows, wireframes, prototypes and finished interfaces for websites and mobile apps. You see and approve the design before any code is written.'
     },
     databaseCloudInfrastructure: {
-      title: 'Database & Cloud Infrastructure Thessaloniki | DevTaskHub',
-      description: 'Database management & cloud solutions in Thessaloniki. Scalable & secure. Contact for a quote!'
+      title: 'Databases & Cloud Infrastructure | DevTaskHub',
+      description: 'Database design, cloud hosting, backups and monitoring for websites, apps and internal tools. Built on PostgreSQL, Supabase, Neon and Netlify.'
     },
     aiIntegrationApplications: {
-      title: 'AI Integration Applications Thessaloniki | DevTaskHub',
-      description: 'AI & machine learning integration in applications in Thessaloniki. Data analysis & automation. Request a quote!'
+      title: 'AI Integration for Apps & Websites | DevTaskHub',
+      description: 'We add AI to your app or website: smarter search, product suggestions, document reading and automation, always with human review where it matters.'
     },
     ecommerceDevelopment: {
-      title: 'E-shop & E-commerce Development Thessaloniki | DevTaskHub',
-      description: 'E-shop and online store development in Thessaloniki. Complete e-commerce solution. Contact us!'
+      title: 'E-shop Development in Thessaloniki, Greece | DevTaskHub',
+      description: 'E-shops with online payments, stock, shipping and an easy admin panel. Fast on phones and ready for Google. Request a free quote from DevTaskHub.'
     },
     gameDevelopment: {
-      title: 'Game Development Thessaloniki | Web, Mobile Games | DevTaskHub',
-      description: 'Interactive game development in Thessaloniki. Web, desktop & mobile platforms. Request a quote!'
+      title: 'Game Development for Web & Mobile | DevTaskHub',
+      description: 'Interactive games for the browser and for phones, from the idea and a playable prototype to launch and support. Tell us about your game idea.'
     },
     contact: {
-      title: 'Contact | DevTaskHub Thessaloniki',
-      description: 'Contact DevTaskHub in Thessaloniki for a free quote. Phone, email or contact form.'
+      title: 'Contact & Free Quote | DevTaskHub Thessaloniki',
+      description: 'Talk to DevTaskHub about your website, e-shop or app. Phone +30 697 198 2563, email info@devtaskhub.com or the contact form. The quote is free.'
     },
     portfolio: {
-      title: 'Work & Portfolio | Websites and Apps | DevTaskHub',
-      description: 'Live work by DevTaskHub: LifeMuseum, Hournook, Lumora, KLINARITI, T-Parking, Advanced Derma and more. Websites, e-shops and iOS & Android apps.'
+      title: 'Our Work: Websites, E-shops & Apps | DevTaskHub',
+      description: 'Work by DevTaskHub: LifeMuseum, T-Parking, GetFit, Hournook, Lumora and more. Websites, web apps, digital menus and iOS & Android apps.'
     },
     notFound: {
       title: 'Page not found | DevTaskHub',
@@ -987,8 +1015,8 @@ export const en: Translation = {
       cta: 'Back to home'
     },
     terms: {
-      title: 'Terms & Conditions | DevTaskHub',
-      description: 'Terms of use and conditions for DevTaskHub services.'
+      title: 'Terms of Use & Privacy Policy | DevTaskHub',
+      description: 'Terms of use, privacy policy and cookies of DevTaskHub: what the contact form collects, why, for how long, and what your rights are under the GDPR.'
     }
   },
   // HomeShowcase Section

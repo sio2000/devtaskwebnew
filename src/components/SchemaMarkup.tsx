@@ -1,37 +1,31 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { SITE_URL } from './Seo';
+import { SITE_URL, areaServed, type Language } from '../utils/lang';
 
 // Route-level JSON-LD. scripts/prerender-meta.mjs imports these same builders for the static
 // HTML (tagged data-rh), and Helmet swaps those copies for identical ones on mount, so
 // crawlers with and without JavaScript read the same data. The site-wide Organization graph
 // lives in index.html.
 
-/** Owner decision: only the city and the service area, never a street address. */
-export const AREA_SERVED = [
-  { '@type': 'City', name: 'Θεσσαλονίκη' },
-  { '@type': 'AdministrativeArea', name: 'Κεντρική Μακεδονία' },
-  { '@type': 'Country', name: 'Ελλάδα' },
-];
-
 type ServiceInput = {
-  /** route path, e.g. "/services/web-development" */
-  path: string;
+  /** full address of the page in its language */
+  url: string;
   name: string;
   description: string;
   serviceType: string;
+  lang: Language;
 };
 
-export const serviceJsonLd = ({ path, name, description, serviceType }: ServiceInput) => ({
+export const serviceJsonLd = ({ url, name, description, serviceType, lang }: ServiceInput) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
-  '@id': `${SITE_URL}${path}#service`,
+  '@id': `${url}#service`,
   name,
   description,
   serviceType,
-  url: `${SITE_URL}${path}`,
+  url,
   provider: { '@id': `${SITE_URL}/#organization` },
-  areaServed: AREA_SERVED,
+  areaServed: areaServed(lang),
 });
 
 export const breadcrumbJsonLd = (items: Array<{ name: string; url: string }>) => ({

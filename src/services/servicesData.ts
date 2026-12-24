@@ -1,5 +1,5 @@
 import { IconType } from 'react-icons';
-import { FaGlobe, FaMobileAlt, FaRobot, FaUsers, FaVideo, FaSearch, FaPalette, FaDatabase, FaBrain, FaShoppingCart, FaGamepad, FaLayerGroup } from 'react-icons/fa';
+import { FaGlobe, FaMobileAlt, FaRobot, FaUsers, FaVideo, FaSearch, FaPalette, FaDatabase, FaBrain, FaShoppingCart, FaGamepad, FaLayerGroup, FaCalendarCheck } from 'react-icons/fa';
 
 export interface Service {
   slug: string;
@@ -341,6 +341,30 @@ export const servicesData: Service[] = [
     },
     visual: 'ecommerce.jpg',
     ctaText: { el: 'Ξεκινήστε το E-Shop σας σήμερα' },
+  },
+  {
+    slug: 'booking-systems',
+    title: {
+      el: 'Συστήματα Ραντεβού & Κρατήσεων',
+      en: 'Appointment & Booking Systems',
+      fr: 'Systèmes de Rendez-vous & Réservation'
+    },
+    shortDescription: {
+      el: 'Online ραντεβού και κρατήσεις για ιατρεία, καταλύματα και επαγγελματίες.',
+      en: 'Online appointments and bookings for clinics, rentals and professionals.',
+      fr: 'Rendez-vous et réservations en ligne pour cabinets, locations et professionnels.'
+    },
+    description: {
+      el: 'Σχεδιάζουμε και αναπτύσσουμε σελίδες κρατήσεων με διαθεσιμότητα, επιβεβαιώσεις και πληρωμή όπου χρειάζεται.',
+      en: 'We design and build booking pages with availability, confirmations and payment where needed.',
+      fr: 'Nous concevons des pages de réservation avec disponibilités, confirmations et paiement si nécessaire.'
+    },
+    icon: FaCalendarCheck,
+    breadcrumbs: {
+      el: ['Υπηρεσίες', 'Συστήματα Ραντεβού & Κρατήσεων'],
+      en: ['Services', 'Appointment & Booking Systems'],
+      fr: ['Services', 'Systèmes de Rendez-vous & Réservation']
+    },
   },
   {
     slug: 'saas-development',

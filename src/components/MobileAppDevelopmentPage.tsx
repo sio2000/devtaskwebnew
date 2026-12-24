@@ -14,7 +14,7 @@ import UIsmarthome from '../assets/UIsmarthome.webp';
 import UItravellerapp from '../assets/UItravellerapp.webp';
 import { ServicePage, Hero, HeroPair, Section, IndexList, Steps, Chips, MediaGrid, FinalCta } from './service/Kit';
 
-const tools = ['Flutter', 'React Native', 'Expo', 'Swift', 'Kotlin', 'Firebase', 'Supabase', 'App Store Connect', 'Google Play Console'];
+const tools = ['React Native', 'Expo', 'Capacitor', 'TypeScript', 'Supabase', 'PostgreSQL', 'App Store Connect', 'Google Play Console'];
 
 export default function MobileAppDevelopmentPage() {
   const { t } = useLanguage();
@@ -44,10 +44,14 @@ export default function MobileAppDevelopmentPage() {
         subtitle={p.hero.subtitle}
         primary={{ to: '/contact', label: p.hero.cta }}
         secondary={{ href: '#apps', label: p.portfolio.title }}
-        visual={<HeroPair a={{ src: phoneImg, alt: 'Εφαρμογή σε κινητό' }} b={{ src: smartphoneImg, alt: 'Οθόνη smartphone' }} />}
+        visual={<HeroPair a={{ src: phoneImg, alt: p.hero.title }} b={{ src: smartphoneImg, alt: '' }} />}
       />
 
-      <Section index={1} title={p.appTypes.title} intro={p.appTypes.description}>
+      <Section id="apps" index={1} title={p.portfolio.title}>
+        <AppShowcases compact />
+      </Section>
+
+      <Section index={2} title={p.appTypes.title} intro={p.appTypes.description}>
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] md:grid-cols-3">
           {appTypes.map(({ Icon, card }, i) => (
             <Reveal as="li" key={card.title} delay={i * 0.06} className="flex flex-col bg-ink p-6 md:p-8">
@@ -66,12 +70,8 @@ export default function MobileAppDevelopmentPage() {
         </ul>
       </Section>
 
-      <Section index={2} title={p.advantages.title}>
+      <Section index={3} title={p.advantages.title}>
         <IndexList items={p.advantages.items} />
-      </Section>
-
-      <Section id="apps" index={3} title={p.portfolio.title}>
-        <AppShowcases compact />
       </Section>
 
       <Section index={4} title={p.process.title} intro={p.process.description}>

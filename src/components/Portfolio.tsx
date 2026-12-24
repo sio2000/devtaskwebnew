@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
-import { siteProjects } from '../data/work';
+import { GRID_SIZES, siteProjects } from '../data/work';
 import Reveal from './ui/Reveal';
 import TiltCard from './ui/TiltCard';
 import SectionHeading from './ui/SectionHeading';
@@ -16,18 +16,19 @@ type PortfolioProps = {
 };
 
 const copy = {
-  el: { kicker: 'ζωντανά έργα', apps: 'Εφαρμογές Κινητών', more: 'Δες όλα τα έργα', cases: 'Πώς φτιάχτηκαν', casesTitle: 'Έργα αναλυτικά' },
-  en: { kicker: 'live projects', apps: 'Mobile Apps', more: 'See all projects', cases: 'Case studies', casesTitle: 'Projects in detail' },
-  fr: { kicker: 'projets en ligne', apps: 'Applications Mobiles', more: 'Voir tous les projets', cases: 'Études de cas', casesTitle: 'Projets en détail' },
+  el: { kicker: 'σε web και κινητά', apps: 'Εφαρμογές Κινητών', more: 'Δείτε όλα τα έργα', cases: 'Πώς φτιάχτηκαν', casesTitle: 'Έργα αναλυτικά' },
+  en: { kicker: 'on web and mobile', apps: 'Mobile Apps', more: 'See all projects', cases: 'Case studies', casesTitle: 'Projects in detail' },
+  fr: { kicker: 'web et mobile', apps: 'Applications Mobiles', more: 'Voir tous les projets', cases: 'Études de cas', casesTitle: 'Projets en détail' },
 } as const;
 
-// Case study pages (src/data/pages/content/case-*.ts), written in Greek
+// Case study pages (src/data/pages/content/case-*.ts), written in Greek: shown on the Greek site only
 const caseStudies = [
   { to: '/portfolio/hournook', name: 'Hournook', desc: 'SaaS πλατφόρμα online ραντεβού σε 15 γλώσσες' },
   { to: '/portfolio/lifemuseum', name: 'LifeMuseum', desc: 'Εφαρμογή iOS και Android που λειτουργεί και offline' },
   { to: '/portfolio/t-parking', name: 'T-Parking', desc: 'Θέσεις στάθμευσης σε πραγματικό χρόνο' },
   { to: '/portfolio/getfit-skg', name: 'GetFit SKG', desc: 'Εφαρμογή γυμναστηρίου στη Θεσσαλονίκη' },
-  { to: '/portfolio/leonidion-houses', name: 'Leonidion Houses', desc: 'Απευθείας κρατήσεις για 6 καταλύματα' },
+  { to: '/portfolio/leonidion-houses', name: 'Leonidion Houses', desc: 'Έξι σπίτια διακοπών, αιτήματα απευθείας στους ιδιοκτήτες' },
+  { to: '/portfolio/avli-sto-faliro', name: 'Η Αυλή στο Φάληρο', desc: 'Ψηφιακό μενού με διαχείριση από το κατάστημα' },
   { to: '/portfolio/lumora', name: 'Lumora Predictions', desc: 'Web εφαρμογή με λογαριασμούς και πληρωμές' },
 ];
 
@@ -40,7 +41,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
   // on /portfolio the h1 is the page title, so the project names are the next level down
   const CardTitle = standalone ? 'h2' : 'h3';
 
-  const caseBlock = (
+  const caseBlock = language === 'el' && (
     <div className={standalone ? 'mb-16 md:mb-24' : 'mx-auto mt-16 max-w-7xl px-5 sm:px-8 md:mt-24'}>
       <SectionHeading index="05" label={c.cases} title={c.casesTitle} align="center" className="mb-8 md:mb-12" titleClassName="!text-[clamp(1.8rem,4vw,3rem)]" />
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -82,18 +83,21 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
         {standalone && caseBlock}
 
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {visible.map(({ key, image, tags, title, kind, description, url }, i) => (
+          {visible.map(({ key, image, imageSmall, tags, title, kind, description, url }, i) => {
+            // a project without a live address stays in the grid as a plain card
+            const Card = url ? 'a' : 'div';
+            return (
             <Reveal key={key} delay={(i % 3) * 0.07}>
               <TiltCard max={5} className="h-full">
-                <a
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Card
+                  {...(url && { href: url, target: '_blank', rel: 'noopener noreferrer' })}
                   className="card-ink group flex h-full flex-col overflow-hidden"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden">
                     <img
                       src={image}
+                      srcSet={`${imageSmall} 800w, ${image} 1200w`}
+                      sizes={GRID_SIZES}
                       alt={`${title[language]}: ${kind[language]}`}
                       width={1200}
                       height={750}
@@ -102,9 +106,11 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
                       decoding="async"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-45" />
-                    <span className="absolute right-4 top-4 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full bg-paper text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                      <ArrowUpRight className="h-5 w-5" />
-                    </span>
+                    {url && (
+                      <span className="absolute right-4 top-4 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full bg-paper text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                        <ArrowUpRight className="h-5 w-5" />
+                      </span>
+                    )}
                   </div>
                   <div className="flex flex-1 flex-col p-6">
                     <p className="text-xs font-medium uppercase tracking-[0.18em] text-paper-muted">{kind[language]}</p>
@@ -116,16 +122,19 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
                           <span key={tech} className="tag-ink">{tech}</span>
                         ))}
                       </div>
-                      <span className="inline-flex flex-shrink-0 items-center gap-1 text-sm font-medium text-paper-dim transition-colors group-hover:text-iris-bright">
-                        {t.portfolio.viewProject}
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
+                      {url && (
+                        <span className="inline-flex flex-shrink-0 items-center gap-1 text-sm font-medium text-paper-dim transition-colors group-hover:text-iris-bright">
+                          {t.portfolio.viewProject}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      )}
                     </div>
                   </div>
-                </a>
+                </Card>
               </TiltCard>
             </Reveal>
-          ))}
+            );
+          })}
         </div>
 
         {!expanded && siteProjects.length > INITIAL_COUNT && (

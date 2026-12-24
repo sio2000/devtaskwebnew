@@ -3,7 +3,7 @@ import type { ContentPage } from '../types';
 const page: ContentPage = {
   path: '/odigoi/eshop-i-marketplace',
   kind: 'guide',
-  title: 'E-shop ή marketplace; Τι συμφέρει μια μικρή επιχείρηση | DevTaskHub',
+  title: 'E-shop ή marketplace; Τι συμφέρει | DevTaskHub',
   description:
     'Δικό σας e-shop ή πωλήσεις σε marketplace όπως Skroutz, eBay ή Etsy; Πλεονεκτήματα, μειονεκτήματα, κόστη και πότε αξίζει να έχετε και τα δύο.',
   crumb: 'E-shop ή marketplace',
@@ -13,7 +13,7 @@ const page: ContentPage = {
   lead:
     'Για να πουλήσετε online έχετε δύο βασικούς δρόμους: το δικό σας ηλεκτρονικό κατάστημα ή μια πλατφόρμα που φέρνει ήδη αγοραστές, όπως το Skroutz, το eBay, το Etsy ή το Amazon. Δεν είναι απαραίτητο να διαλέξετε μόνο έναν. Εδώ εξηγούμε τι κερδίζετε και τι χάνετε με τον καθένα.',
   published: '2026-12-03',
-  updated: '2026-12-03',
+  updated: '2026-12-24',
   minutes: 6,
   sections: [
     {
@@ -69,7 +69,7 @@ const page: ContentPage = {
           ],
         },
         {
-          p: 'Τα δικά μας έργα που πουλάνε ή κλείνουν κρατήσεις online, όπως το [Leonidion Houses](/portfolio/leonidion-houses) και το [Hournook](/portfolio/hournook), δείχνουν αυτό το πλεονέκτημα: η κράτηση γίνεται απευθείας με την επιχείρηση, χωρίς μεσάζοντα.',
+          p: 'Δύο δικά μας έργα δείχνουν αυτό το πλεονέκτημα: στο [Hournook](/portfolio/hournook) ο πελάτης κλείνει ραντεβού απευθείας με τον επαγγελματία και στα [Leonidion Houses](/portfolio/leonidion-houses) ο επισκέπτης στέλνει αίτημα απευθείας στους ιδιοκτήτες, χωρίς μεσάζοντα.',
         },
       ],
     },
@@ -105,7 +105,7 @@ const page: ContentPage = {
   related: [
     { href: '/services/ecommerce-development', label: 'Κατασκευή e-shop', desc: 'Ηλεκτρονικά καταστήματα με online πληρωμές.' },
     { href: '/odigoi/kostos-istoselidas', label: 'Τι επηρεάζει το κόστος', desc: 'Οι παράγοντες που καθορίζουν την τιμή.' },
-    { href: '/portfolio/leonidion-houses', label: 'Leonidion Houses', desc: 'Κρατήσεις και πληρωμές απευθείας, χωρίς μεσάζοντα.' },
+    { href: '/portfolio/leonidion-houses', label: 'Leonidion Houses', desc: 'Αιτήματα απευθείας στους ιδιοκτήτες, χωρίς μεσάζοντα.' },
     { href: '/services/seo-website-optimization', label: 'SEO', desc: 'Για να φέρνει επισκέπτες το δικό σας κατάστημα.' },
   ],
   cta: {

@@ -2,8 +2,8 @@
 // (#website) nodes live in index.html on every page; these nodes point at them by @id.
 import type { ContentPage } from './types';
 import { plain } from './inline';
+import { SITE_URL as SITE, areaServed, pageUrl, type Language } from '../../utils/lang';
 
-const SITE = 'https://devtaskhub.com';
 const ORG = { '@id': `${SITE}/#organization` };
 const FOUNDER = { '@id': `${SITE}/#founder` };
 const WEBSITE = { '@id': `${SITE}/#website` };
@@ -17,15 +17,15 @@ const pageType: Record<ContentPage['kind'], string> = {
   hub: 'CollectionPage',
 };
 
-export function contentPageJsonLd(page: ContentPage): Record<string, unknown> {
-  const url = SITE + page.path;
+export function contentPageJsonLd(page: ContentPage, lang: Language): Record<string, unknown> {
+  const url = pageUrl(lang, page.path);
   const webPage: Record<string, unknown> = {
     '@type': pageType[page.kind],
     '@id': `${url}#webpage`,
     url,
     name: page.title,
     description: page.description,
-    inLanguage: 'el',
+    inLanguage: lang,
     isPartOf: WEBSITE,
     about: ORG,
     datePublished: page.published,
@@ -43,18 +43,18 @@ export function contentPageJsonLd(page: ContentPage): Record<string, unknown> {
       '@id': `${url}#article`,
       headline: page.h1,
       description: page.description,
-      inLanguage: 'el',
+      inLanguage: lang,
       mainEntityOfPage: { '@id': `${url}#webpage` },
       author: FOUNDER,
       publisher: ORG,
       datePublished: page.published,
       dateModified: page.updated,
-      image: `${SITE}/og-cover.jpg`,
+      image: SITE + (page.image ?? '/og-cover.jpg'),
       ...(page.minutes ? { timeRequired: `PT${page.minutes}M` } : {}),
       articleSection: 'Οδηγοί',
     });
   }
-  if (page.kind === 'landing') {
+  if (page.kind === 'landing' || page.kind === 'service') {
     webPage.mainEntity = { '@id': `${url}#service` };
     graph.push({
       '@type': 'Service',
@@ -62,13 +62,11 @@ export function contentPageJsonLd(page: ContentPage): Record<string, unknown> {
       name: page.h1,
       description: plain(page.lead),
       provider: ORG,
-      areaServed: [
-        { '@type': 'City', name: 'Θεσσαλονίκη' },
-        { '@type': 'Country', name: 'Ελλάδα' },
-      ],
+      areaServed: areaServed(lang),
       url,
     });
   }
+  if (page.kind === 'case' && page.image) webPage.primaryImageOfPage = SITE + page.image;
   graph.push(...(page.schema ?? []));
   return { '@context': 'https://schema.org', '@graph': graph };
 }

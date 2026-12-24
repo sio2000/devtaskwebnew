@@ -27,6 +27,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
   const [errors, setErrors] = useState({ name: false, email: false, phone: false, message: false });
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [botField, setBotField] = useState('');
 
   const validate = () => {
@@ -59,6 +60,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
     if (!validate()) return;
     setLoading(true);
     setSuccess(false);
+    setFailed(false);
     try {
       const response = await fetch('/.netlify/functions/send-contact', {
         method: 'POST',
@@ -79,6 +81,8 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
       setSuccess(true);
       setFormData({ name: '', email: '', phone: '', service: '', subject: '', message: '' });
     } catch {
+      // the visitor may have no mail app, so say it as well
+      setFailed(true);
       openMailtoFallback();
     } finally {
       setLoading(false);
@@ -88,14 +92,14 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
   const basicTile = 'bg-gradient-to-br from-iris-bright to-iris-deep text-white';
   const contactLinks = [
     { icon: FaEnvelope, value: 'info@devtaskhub.com', href: 'mailto:info@devtaskhub.com', tile: basicTile },
-    { icon: FaPhoneAlt, value: '+30 6971982563', href: 'tel:+306971982563', tile: basicTile },
+    { icon: FaPhoneAlt, value: '+30 697 198 2563', href: 'tel:+306971982563', tile: basicTile },
     { icon: FaInstagram, value: 'Instagram', href: 'https://www.instagram.com/devtaskhub/', tile: 'bg-[linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)] text-white' },
     { icon: FaFacebook, value: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61594834146080', tile: 'bg-[#1877F2] text-white' },
     { icon: FaTiktok, value: 'TikTok', href: 'https://www.tiktok.com/@devtaskhub', tile: 'bg-white text-black' },
     { icon: FaYoutube, value: 'YouTube', href: 'https://www.youtube.com/@Devtaskhub', tile: 'bg-[#FF0000] text-white' },
     { icon: FaLinkedin, value: 'LinkedIn', href: 'https://www.linkedin.com/company/devtaskhub/', tile: 'bg-[#0A66C2] text-white' },
     { icon: FaGoogle, value: language === 'el' ? 'Google: κριτικές' : language === 'fr' ? 'Google : avis' : 'Google reviews', href: 'https://www.google.com/maps?cid=11768498020634389953', tile: 'bg-white text-[#4285F4]' },
-    { icon: FaMapMarkerAlt, value: 'Θεσσαλονίκη, Ελλάδα', href: null, tile: basicTile },
+    { icon: FaMapMarkerAlt, value: t.footer.location, href: null, tile: basicTile },
   ];
 
   const field = 'w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-paper placeholder:text-paper-muted transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-iris/60';
@@ -111,7 +115,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
           index="07"
           label={language === 'el' ? 'Ας μιλήσουμε' : language === 'fr' ? 'Parlons-en' : "Let's talk"}
           title={t.contact.title}
-          kicker={language === 'el' ? 'σήμερα' : language === 'fr' ? "aujourd'hui" : 'today'}
+          kicker={language === 'el' ? 'και δωρεάν προσφορά' : language === 'fr' ? 'et devis gratuit' : 'and a free quote'}
           align="center"
           className="mb-6"
         />
@@ -164,7 +168,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                     aria-invalid={errors.name} aria-describedby={errors.name ? 'name-error' : undefined}
                     className={`${field} ${errors.name ? fieldErr : fieldOk}`} placeholder={t.contact.form.namePlaceholder} autoComplete="name"
                   />
-                  {errors.name && <span id="name-error" className="mt-1 block text-xs text-red-400">{t.contact.form.nameRequired}</span>}
+                  {errors.name && <span id="name-error" role="alert" className="mt-1 block text-xs text-red-400">{t.contact.form.nameRequired}</span>}
                 </div>
                 <div>
                   <label htmlFor="email" className="mb-2 block text-sm font-medium text-paper-dim">
@@ -175,7 +179,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                     aria-invalid={errors.email} aria-describedby={errors.email ? 'email-error' : undefined}
                     className={`${field} ${errors.email ? fieldErr : fieldOk}`} placeholder={t.contact.form.emailPlaceholder} autoComplete="email"
                   />
-                  {errors.email && <span id="email-error" className="mt-1 block text-xs text-red-400">{t.contact.form.emailRequired}</span>}
+                  {errors.email && <span id="email-error" role="alert" className="mt-1 block text-xs text-red-400">{t.contact.form.emailRequired}</span>}
                 </div>
               </div>
 
@@ -187,7 +191,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                   aria-invalid={errors.phone} aria-describedby={errors.phone ? 'phone-error' : undefined}
                   className={`${field} ${errors.phone ? fieldErr : fieldOk}`} placeholder={t.contact.form.phonePlaceholder} autoComplete="tel"
                 />
-                {errors.phone && <span id="phone-error" className="mt-1 block text-xs text-red-400">{t.contact.form.phoneInvalid}</span>}
+                {errors.phone && <span id="phone-error" role="alert" className="mt-1 block text-xs text-red-400">{t.contact.form.phoneInvalid}</span>}
               </div>
               <div>
                 <label htmlFor="service" className="mb-2 block text-sm font-medium text-paper-dim">{t.contact.form.serviceLabel}</label>
@@ -200,7 +204,10 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                     <option value={t.contact.services.web}>{t.contact.services.web}</option>
                     <option value={t.contact.services.mobile}>{t.contact.services.mobile}</option>
                     <option value={t.contact.services.eshop}>{t.contact.services.eshop}</option>
+                    <option value={t.contact.services.booking}>{t.contact.services.booking}</option>
+                    <option value={t.contact.services.saas}>{t.contact.services.saas}</option>
                     <option value={t.contact.services.ai}>{t.contact.services.ai}</option>
+                    <option value={t.contact.services.seo}>{t.contact.services.seo}</option>
                     <option value={t.contact.services.social}>{t.contact.services.social}</option>
                     <option value={t.contact.services.other}>{t.contact.services.other}</option>
                   </select>
@@ -226,7 +233,7 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                   aria-invalid={errors.message} aria-describedby={errors.message ? 'message-error' : undefined}
                   className={`${field} resize-none ${errors.message ? fieldErr : fieldOk}`} placeholder={t.contact.form.messagePlaceholder}
                 />
-                {errors.message && <span id="message-error" className="mt-1 block text-xs text-red-400">{t.contact.form.messageRequired}</span>}
+                {errors.message && <span id="message-error" role="alert" className="mt-1 block text-xs text-red-400">{t.contact.form.messageRequired}</span>}
               </div>
 
               <motion.button
@@ -257,10 +264,20 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                 </Link>
               </p>
               {success && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-1 flex items-center justify-center gap-2 text-signal">
+                <motion.div role="status" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-1 flex items-center justify-center gap-2 text-signal">
                   <CheckCircle className="h-5 w-5" />
                   {t.contact.success}
                 </motion.div>
+              )}
+              {failed && (
+                <p role="alert" className="mt-1 text-center text-sm text-red-300">
+                  {language === 'el'
+                    ? 'Το μήνυμα δεν στάλθηκε. Στείλτε το από το email σας ή καλέστε μας:'
+                    : language === 'fr'
+                      ? "Le message n'a pas été envoyé. Envoyez-le par e-mail ou appelez-nous :"
+                      : 'The message was not sent. Send it from your email or call us:'}{' '}
+                  <a href="tel:+306971982563" className="whitespace-nowrap underline underline-offset-4">+30 697 198 2563</a>
+                </p>
               )}
             </form>
           </Reveal>

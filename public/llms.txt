@@ -1,18 +1,18 @@
 # DevTaskHub
 
-> DevTaskHub (devtaskhub.com) is a software development studio in Thessaloniki, Greece, founded in 2022 by full-stack developer Theocharis Siozos (Θεοχάρης Σιώζος), who is responsible for the design, development and delivery of every project. It builds websites, e-shops, booking systems, SaaS platforms and web apps, iOS and Android apps, AI chatbots and SEO for businesses across Greece and abroad. Greek name of the main service: «Κατασκευή ιστοσελίδων και εφαρμογών στη Θεσσαλονίκη».
+> DevTaskHub (devtaskhub.com) is a software development company in Thessaloniki, Greece, founded in 2022 by full-stack developer Theocharis Siozos (Θεοχάρης Σιώζος), who is responsible for the design, development and delivery of every project. It builds websites, e-shops, booking systems, SaaS platforms and web apps, iOS and Android apps, AI chatbots and SEO for businesses across Greece and abroad. Greek name of the main service: «Κατασκευή ιστοσελίδων και εφαρμογών στη Θεσσαλονίκη».
 
-Η DevTaskHub είναι στούντιο ανάπτυξης λογισμικού στη Θεσσαλονίκη, από το 2022. Ιδρυτής και υπεύθυνος κάθε έργου είναι ο full-stack developer Θεοχάρης Σιώζος. Κατασκευάζει ιστοσελίδες, e-shop, συστήματα κρατήσεων, SaaS, εφαρμογές iOS και Android, AI chatbots και SEO για επιχειρήσεις σε όλη την Ελλάδα.
+Η DevTaskHub είναι εταιρεία ανάπτυξης λογισμικού στη Θεσσαλονίκη, από το 2022. Ιδρυτής και υπεύθυνος κάθε έργου είναι ο full-stack developer Θεοχάρης Σιώζος. Κατασκευάζει ιστοσελίδες, e-shop, συστήματα κρατήσεων, SaaS, εφαρμογές iOS και Android, AI chatbots και SEO για επιχειρήσεις σε όλη την Ελλάδα.
 
 ## About
 - Name: DevTaskHub
 - Founder: Theocharis Siozos (Θεοχάρης Σιώζος), founder and full-stack developer: https://devtaskhub.com/about
 - Founded: 2022
-- Based in: Thessaloniki (Θεσσαλονίκη), Central Macedonia, Greece. Works remotely with clients across Greece and abroad. No public street address (service-area business).
+- Based in: Thessaloniki (Θεσσαλονίκη), Central Macedonia, Greece. Works remotely with clients across Greece and abroad (service-area business: no walk-in office).
 - Contact hours: Monday to Sunday, 09:00 to 21:00 (Greek time)
 - Phone: +30 697 198 2563
 - Email: info@devtaskhub.com
-- Site language: Greek (main content). Interface also in English and French.
+- Site languages: Greek (main version, all pages), English (https://devtaskhub.com/en) and French (https://devtaskhub.com/fr) for the main, about and service pages. Guides and case studies are in Greek.
 - How it works: free written quote and timeline first, design approved before any code, progress shown on a test address, support after launch. Guide: https://devtaskhub.com/odigoi/pos-ftiaxnoume-mia-istoselida
 - Typical timelines: presentation website 2 to 4 weeks, e-shop 4 to 8 weeks, apps and platforms depend on the project.
 - Prices: quoted per project, free and before any work starts. No public price list. What drives the cost: https://devtaskhub.com/odigoi/kostos-istoselidas
@@ -21,8 +21,10 @@
 ## Services (Υπηρεσίες)
 - [Website development, Κατασκευή ιστοσελίδων](https://devtaskhub.com/services/web-development): custom-designed, mobile-first, fast websites with technical SEO and structured data.
 - [Website development in Thessaloniki, Κατασκευή ιστοσελίδων Θεσσαλονίκη](https://devtaskhub.com/kataskevi-istoselidon-thessaloniki): for businesses in Thessaloniki and Central Macedonia.
+- [Websites for psychologists and doctors, Ιστοσελίδες για ψυχολόγους και γιατρούς](https://devtaskhub.com/istoselides-gia-psychologous-kai-giatrous): service pages, appointments, Greek and English. In Greek.
 - [Mobile app development, Κατασκευή εφαρμογών κινητών iOS και Android](https://devtaskhub.com/services/mobile-app-development): iOS and Android apps built with React Native or Capacitor, published on the App Store and Google Play.
-- [E-shop and booking systems, Κατασκευή e-shop](https://devtaskhub.com/services/ecommerce-development): online stores, property bookings and appointment systems with card payments (Stripe) and an admin panel.
+- [E-shop and booking systems, Κατασκευή e-shop](https://devtaskhub.com/services/ecommerce-development): online stores with card payments (Stripe), stock, shipping, vouchers and an admin panel.
+- [Booking and appointment systems, Συστήματα κρατήσεων και online ραντεβού](https://devtaskhub.com/services/booking-systems): appointments, reservations and enquiry forms with a calendar, confirmations and optional online payment.
 - [SaaS and web app development, Ανάπτυξη SaaS](https://devtaskhub.com/services/saas-development): platforms with user accounts, subscriptions, payments, admin panel and multiple languages.
 - [AI chatbots and agents](https://devtaskhub.com/services/chatbots-ai-agents): website chatbots that answer from the business's own information and hand over to a person when needed.
 - [AI integration, Ενσωμάτωση AI](https://devtaskhub.com/services/ai-integration-applications): AI features inside existing software (text, documents, search, images) with human review.
@@ -35,6 +37,7 @@
 
 ## Guides (Οδηγοί), in Greek
 - [What affects the cost of a website](https://devtaskhub.com/odigoi/kostos-istoselidas)
+- [What affects the cost of a mobile app](https://devtaskhub.com/odigoi/kostos-efarmogis)
 - [E-shop or marketplace?](https://devtaskhub.com/odigoi/eshop-i-marketplace)
 - [How an app gets published on the App Store and Google Play](https://devtaskhub.com/odigoi/efarmogi-app-store-google-play)
 - [How we build a website, step by step](https://devtaskhub.com/odigoi/pos-ftiaxnoume-mia-istoselida)
@@ -46,19 +49,20 @@ Full list: https://devtaskhub.com/portfolio
 - [Hournook](https://devtaskhub.com/portfolio/hournook): online booking SaaS for professionals, 15 languages, Google sign-in, Stripe. Live: https://www.hournook.com/
 - [LifeMuseum](https://devtaskhub.com/portfolio/lifemuseum): iOS and Android app (React Native, works offline) plus a website in six languages. Live: https://lifemuseumapp.com/
 - [T-Parking](https://devtaskhub.com/portfolio/t-parking): iOS and Android app showing free street parking in real time (React Native, Supabase). Live: https://t-parking.com/
-- [GetFit SKG](https://devtaskhub.com/portfolio/getfit-skg): gym app in Thessaloniki for members, programs, bookings and QR check-in (React, Capacitor, Supabase).
-- [Leonidion Houses](https://devtaskhub.com/portfolio/leonidion-houses): direct-booking platform for 6 properties with online payments. Live: https://www.leonidionhouses.com/
+- [GetFit SKG](https://devtaskhub.com/portfolio/getfit-skg): gym app in Thessaloniki for members, programs, bookings and QR check-in (React, Capacitor, Supabase). App Store: https://apps.apple.com/us/app/getfit-skg/id6753928093 Web app: https://storied-sunshine-4d46b3.netlify.app/
+- [Leonidion Houses](https://devtaskhub.com/portfolio/leonidion-houses): website for six holiday homes in Leonidio, with availability calendars and enquiries sent directly to the owners (no online payment). Live: https://www.leonidionhouses.com/
+- [Η Αυλή στο Φάληρο (I Avli sto Faliro)](https://devtaskhub.com/portfolio/avli-sto-faliro): digital restaurant menu for a food and drinks venue in Thessaloniki, in Greek and English, with categories, instant search and an admin panel (React, TypeScript). No orders or payments. Live: https://cerulean-swan-4f32ab.netlify.app/
 - [Lumora Predictions](https://devtaskhub.com/portfolio/lumora): web app with accounts, Google sign-in and Stripe payments (Next.js, Supabase). Live: https://lumorapredictions.com/
 
-### Websites
+### Websites and web apps
 - [Maria Soni, Psychologist](https://mariasoni.com/): psychologist in Thessaloniki and online, with appointment booking, Greek and English.
 - [BETWEENMINDS, Paola Ismaili](https://ismailipaola.com/): psychologist and systemic psychotherapist in Thessaloniki, Greek and English.
 - [Glyfada Christmas Trees (Έλατα Γλυφάδας)](https://fysikoelatoglyfadas.com/): local business site built for local search, with delivery across Athens.
 - [KLINARITI](https://klinariti.com/): website for an astrologer and clinical psychologist, with session booking.
-- [Advanced Derma](https://advanced-derma.com/): dermatology clinic in Athens and Piraeus, with online appointments.
+- [Advanced Derma](https://meek-gecko-f5e398.netlify.app/): website for a dermatology clinic, with a detailed presentation of its treatments.
 - [Online Parent & Teen Clinic](https://onlineparentteenclinic.com/): telemedicine platform with online appointments.
 - [Architecture and construction office](https://in-mavridis.gr/): company website with services and project portfolio.
-- [HydrogenLife](https://hydrogenlife.eu/): wellness center with services and online bookings.
+- [HydrogenLife](https://hydrogenlife.eu/): informational website about molecular hydrogen and hydrogen water.
 
 ## Profiles
 - Google Business Profile (Maps, reviews): https://www.google.com/maps?cid=11768498020634389953

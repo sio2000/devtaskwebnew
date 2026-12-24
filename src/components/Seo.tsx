@@ -1,12 +1,13 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-
-export const SITE_URL = 'https://devtaskhub.com';
+import { useLanguage } from '../hooks/useLanguage';
+import { isTranslated } from '../data/pages';
+import { LANGUAGES, OG_LOCALE, pageUrl } from '../utils/lang';
 
 type SeoProps = {
   title: string;
   description?: string;
-  /** route path, e.g. "/services/web-development". Omit for pages without a canonical (404, admin). */
+  /** route path without the language prefix, e.g. "/services/web-development". Omit for pages without a canonical (404, admin). */
   path?: string;
   noindex?: boolean;
 };
@@ -20,7 +21,8 @@ type SeoProps = {
  * block when one of its children is a falsy value from a `cond && <tag />`.
  */
 const Seo: React.FC<SeoProps> = ({ title, description, path, noindex = false }) => {
-  const url = path !== undefined ? `${SITE_URL}${path}` : undefined;
+  const { language } = useLanguage();
+  const url = path !== undefined ? pageUrl(language, path) : undefined;
   return (
     <>
       <Helmet>
@@ -30,6 +32,7 @@ const Seo: React.FC<SeoProps> = ({ title, description, path, noindex = false }) 
           content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
         />
         <meta property="og:title" content={title} />
+        <meta property="og:locale" content={OG_LOCALE[language]} />
         <meta name="twitter:title" content={title} />
       </Helmet>
       {description !== undefined && (
@@ -43,6 +46,14 @@ const Seo: React.FC<SeoProps> = ({ title, description, path, noindex = false }) 
         <Helmet>
           <link rel="canonical" href={url} />
           <meta property="og:url" content={url} />
+        </Helmet>
+      )}
+      {path !== undefined && isTranslated(path) && (
+        <Helmet>
+          {LANGUAGES.map((lang) => (
+            <link key={lang} rel="alternate" hrefLang={lang} href={pageUrl(lang, path)} />
+          ))}
+          <link rel="alternate" hrefLang="x-default" href={pageUrl('el', path)} />
         </Helmet>
       )}
     </>

@@ -11,7 +11,8 @@ const Analytics = () => {
   }, []);
 
   useEffect(() => {
-    trackPageview(location.pathname);
+    // the router's path has no language prefix, the address bar has it
+    trackPageview(window.location.pathname);
   }, [location.pathname]);
 
   return null;
