@@ -1,25 +1,21 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { Suspense, useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { lazyPage } from '../utils/lazyPage';
 
-const CHAT_SRC = 'https://app.fastbots.ai/embed/cmi3aucsu01jhqn1oj37op5mz';
+// The answers are loaded only when somebody opens the chat
+const ChatPanel = lazyPage(() => import('./ChatPanel'));
 
 /**
- * Self-controlled floating chat launcher + panel.
- * Replaces the third-party FastBots launcher (whose close button was broken on mobile).
- * The iframe is mounted on first open and kept alive (visibility toggled) to preserve the conversation.
+ * Floating chat launcher + panel. The panel keeps its conversation in the tab, so closing it loses nothing.
  * Opens on click or on a global `open-chat` event (used by the on-page chat CTA section).
  */
 const FloatingChat: React.FC = () => {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [hasOpened, setHasOpened] = useState(false);
 
-  const openChat = useCallback(() => {
-    setHasOpened(true);
-    setOpen(true);
-  }, []);
+  const openChat = useCallback(() => setOpen(true), []);
   const closeChat = useCallback(() => setOpen(false), []);
 
   // Allow other components (e.g. the chat CTA section) to open the panel
@@ -47,7 +43,7 @@ const FloatingChat: React.FC = () => {
         onClick={() => (open ? closeChat() : openChat())}
         aria-label={open ? (t.chatbot.close || 'Κλείσιμο chat') : (t.chatbot.open || 'Άνοιγμα chat')}
         aria-expanded={open}
-        // Hide on mobile while open — the X overlapped FastBots' send button (iOS/Android)
+        // Hide on mobile while open — the X would overlap the send button
         className={`fixed bottom-5 right-5 z-[60] w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-iris via-iris-bright to-signal text-white shadow-2xl items-center justify-center focus:outline-none focus-visible:ring-4 focus-visible:ring-iris/40 ${open ? 'hidden sm:flex' : 'flex'}`}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
@@ -99,7 +95,7 @@ const FloatingChat: React.FC = () => {
             exit={{ opacity: 0, y: 30, scale: 0.97 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
           >
-            {/* Slim close bar — the embedded bot provides its own title/branding */}
+            {/* Slim close bar — the chat below has its own title */}
             <div className="flex items-center justify-end px-2.5 py-2 bg-gradient-to-r from-iris via-iris-bright to-signal text-white">
               <button
                 type="button"
@@ -111,16 +107,10 @@ const FloatingChat: React.FC = () => {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            {/* Iframe (kept mounted after first open to preserve the conversation) */}
-            <div className="flex-1 bg-white">
-              {hasOpened && (
-                <iframe
-                  src={CHAT_SRC}
-                  title={t.chatbot.title}
-                  className="w-full h-full border-0"
-                  allow="microphone"
-                />
-              )}
+            <div className="min-h-0 flex-1 bg-white">
+              <Suspense fallback={null}>
+                <ChatPanel onNavigate={() => { if (window.innerWidth < 640) closeChat(); }} />
+              </Suspense>
             </div>
           </motion.div>
         )}
