@@ -5,7 +5,9 @@ import {
   MousePointerClick, RefreshCw, Scale, Share2, ShieldCheck, Timer, UserCheck, Users, type LucideIcon,
 } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
+import { sceneObjects } from '../data/decor';
 import { legal, type LegalSectionId } from '../data/legal';
+import SectionDecor from './ui/SectionDecor';
 
 const look: Record<LegalSectionId, { icon: LucideIcon; gradient: string }> = {
   company: { icon: Building2, gradient: 'from-blue-500 to-cyan-500' },
@@ -33,10 +35,8 @@ const TermsAndConditions: React.FC = () => {
   const t = legal[language];
 
   return (
-    <section className="relative min-h-screen surface-ink overflow-hidden px-4 py-24 md:py-32">
-      {/* Background glow, desktop only */}
-      <div className="pointer-events-none absolute right-0 top-0 hidden h-[600px] w-[600px] rounded-full bg-gradient-to-br from-blue-400/20 via-purple-400/15 to-cyan-400/20 blur-3xl md:block" aria-hidden="true" />
-      <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[500px] w-[500px] rounded-full bg-gradient-to-tl from-indigo-400/20 via-pink-400/15 to-purple-400/20 blur-3xl md:block" aria-hidden="true" />
+    <section className="relative min-h-screen surface-ink tint-lilac overflow-hidden px-4 py-24 md:py-32">
+      <SectionDecor name="long" objects={sceneObjects.terms} />
 
       <div className="relative z-10 mx-auto max-w-4xl">
         <motion.div

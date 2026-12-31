@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import SectionHeading from './ui/SectionHeading';
+import SectionDecor from './ui/SectionDecor';
 import Reveal from './ui/Reveal';
 import Frame from './ui/Frame';
 
@@ -12,7 +13,8 @@ const FAQ: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="surface-ink-2 relative overflow-hidden py-24 md:py-32" aria-labelledby="faq-heading">
+    <section id="faq" className="surface-ink-2 tint-lilac relative overflow-hidden py-24 md:py-32" aria-labelledby="faq-heading">
+      <SectionDecor name="faq" edge={4} />
       <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8">
         <SectionHeading index="06" label="FAQ" title={t.faq.title} align="center" className="mb-6" titleClassName="!text-[clamp(1.9rem,4.5vw,3.2rem)]" />
         <Reveal className="mb-12 text-center">

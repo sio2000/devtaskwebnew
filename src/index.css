@@ -439,8 +439,8 @@ header, nav {
   --ink-500-rgb: 220 214 247;
   --paper-rgb: 33 27 84;
   --paper-dim-rgb: 74 69 112;
-  --paper-muted-rgb: 98 93 134;
-  --iris-bright-rgb: 91 63 232;
+  --paper-muted-rgb: 78 72 116;
+  --iris-bright-rgb: 74 48 207;
   --signal-rgb: 11 114 133;
   --veil-rgb: 91 63 232;
   --line: rgba(50, 36, 140, 0.2);
@@ -451,9 +451,9 @@ header, nav {
   --frame-edge: #c3b7f3;
   --frame-shadow: 0 1px 2px rgba(50, 36, 140, 0.12), 0 10px 20px -10px rgba(50, 36, 140, 0.22), 0 30px 50px -28px rgba(62, 44, 160, 0.42);
   --frame-shadow-hover: 0 2px 4px rgba(50, 36, 140, 0.12), 0 18px 30px -12px rgba(62, 44, 160, 0.3), 0 44px 70px -30px rgba(62, 44, 160, 0.55);
-  --amber: #8f5300;
+  --amber: #744300;
   --shadow-deep: rgba(62, 44, 160, 0.4);
-  --cta: var(--iris-bright);
+  --cta: #5b3fe8;
   --cta-text: #fff;
 }
 /* Sections alternate between two tints, never white, so every white box shows its edges */
@@ -597,17 +597,6 @@ header, nav {
   background: rgb(var(--veil-rgb) / 0.02);
 }
 
-/* Film grain overlay (fixed, subtle, non-interactive) */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
 /* Faint blueprint grid for section backgrounds */
 .grid-lines {
   background-image: linear-gradient(var(--line) 1px, transparent 1px),
@@ -624,8 +613,90 @@ header, nav {
 /* Marquee track (duplicated content, 50% width each half) */
 .marquee-track { display: flex; width: max-content; will-change: transform; }
 
-/* Aurora blobs behind hero */
-.aurora-blob { position: absolute; border-radius: 999px; filter: blur(90px); will-change: transform, opacity; }
+/* Soft glow without a blur filter: filters are slow on computers without a good graphics card */
+.soft-glow { background: radial-gradient(closest-side, rgba(110, 86, 248, 0.22), transparent); }
+
+/* Background scenery (ui/SectionDecor): every section has its own tint, colour wash and line motif */
+.theme-light .tint-lilac { background: #e3dcfd; }
+.theme-light .tint-aqua { background: #dff2f8; }
+.theme-light .tint-orchid { background: #f3eafb; }
+.theme-light .tint-rose { background: #fbe7ef; }
+.decor-hero { background: radial-gradient(46rem 34rem at 88% 8%, #bfe9f3, transparent 70%), radial-gradient(44rem 34rem at 4% -4%, #cdc0ff, transparent 68%), radial-gradient(40rem 26rem at 62% 104%, #fbd3e4, transparent 70%); }
+.decor-why { background: radial-gradient(48rem 38rem at 0% 78%, #c9bbff, transparent 70%), radial-gradient(40rem 32rem at 100% 12%, #c6ebf5, transparent 70%); }
+.decor-services { background: radial-gradient(46rem 34rem at 96% 4%, #b5e4ef, transparent 70%), radial-gradient(50rem 40rem at 0% 62%, #d3c8ff, transparent 70%); }
+.decor-portfolio { background: radial-gradient(44rem 34rem at 4% 5%, #d5c9ff, transparent 70%), radial-gradient(44rem 34rem at 100% 9%, #fbcfe2, transparent 70%), radial-gradient(56rem 46rem at 100% 48%, #c4e9f3, transparent 70%), radial-gradient(56rem 46rem at 0% 78%, #d5c9ff, transparent 70%); }
+.decor-about { background: radial-gradient(48rem 38rem at 100% 90%, #d5c9ff, transparent 70%), radial-gradient(42rem 32rem at 0% 20%, #fdd3dc, transparent 70%); }
+.decor-faq { background: radial-gradient(44rem 38rem at 2% 24%, #c6b8ff, transparent 70%), radial-gradient(44rem 38rem at 100% 84%, #bfe9f3, transparent 70%); }
+.decor-contact { background: radial-gradient(46rem 36rem at 96% 12%, #cbbeff, transparent 70%), radial-gradient(44rem 36rem at 0% 86%, #b2e3ee, transparent 70%); }
+.decor-art { background: center / contain no-repeat; }
+.decor-hero .decor-art { inset: auto -6% 4% 24%; height: 34rem; background-image: url(./assets/bg/ribbon.svg); background-size: 100% 100%; opacity: 0.5; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.decor-why .decor-art { width: 54rem; height: 54rem; left: calc(50% - 60rem); top: 6rem; background-image: url(./assets/bg/orbit.svg); opacity: 0.34; }
+.decor-services .decor-art { width: 40rem; height: 40rem; right: -3rem; top: 1rem; background-image: url(./assets/bg/dots.svg); opacity: 0.42; }
+.decor-portfolio .decor-art { inset: 0; background: url(./assets/bg/ribbon.svg) 50% 3rem / max(100%, 70rem) 34rem no-repeat, url(./assets/bg/orbit.svg) calc(50% + 40rem) 52% / 60rem no-repeat, url(./assets/bg/dots.svg) calc(50% + 38rem) 94% / 34rem no-repeat; opacity: 0.36; -webkit-mask-image: radial-gradient(28rem 11rem at 50% 17rem, transparent 65%, #000); mask-image: radial-gradient(28rem 11rem at 50% 17rem, transparent 65%, #000); }
+.decor-about .decor-art { width: 66rem; height: 66rem; right: -10rem; bottom: -12rem; background-image: url(./assets/bg/contours.svg); opacity: 0.42; }
+.decor-faq .decor-art { inset: 0; background: url(./assets/bg/orbit.svg) calc(50% - 44rem) 12rem / 44rem no-repeat, url(./assets/bg/dots.svg) calc(50% + 44rem) 100% / 38rem no-repeat; opacity: 0.4; }
+.decor-contact .decor-art { inset: 5rem -4% auto; height: 36rem; background-image: url(./assets/bg/ribbon.svg); background-size: 100% 100%; transform: scaleX(-1); opacity: 0.4; -webkit-mask-image: radial-gradient(30rem 12rem at 50% 11rem, transparent 65%, #000); mask-image: radial-gradient(30rem 12rem at 50% 11rem, transparent 65%, #000); }
+@media (max-width: 767px) {
+  /* the motifs sit behind text here: smaller and fainter */
+  .decor .decor-art { opacity: 0.2; }
+  .decor-portfolio .decor-art { opacity: 0.12; }
+  .decor-services .decor-art { width: 20rem; height: 20rem; right: -4rem; top: -2rem; }
+}
+.theme-light footer { background: radial-gradient(50rem 34rem at 0% 100%, #cdc0ff, transparent 70%), radial-gradient(46rem 32rem at 100% 40%, #fbd3e4, transparent 70%), #eeeafd; }
+
+/* Inner pages. .tint-flow (service pages) colours its blocks in turn; --prev is the block above, for the curved edge */
+.tint-flow > * { background: var(--tint); }
+.tint-flow > :nth-child(4n + 1) { --tint: #e3dcfd; --prev: #fbe7ef; }
+.tint-flow > :nth-child(4n + 2) { --tint: #dff2f8; --prev: #e3dcfd; }
+.tint-flow > :nth-child(4n + 3) { --tint: #f3eafb; --prev: #dff2f8; }
+.tint-flow > :nth-child(4n) { --tint: #fbe7ef; --prev: #f3eafb; }
+.tint-flow > :last-child { --tint: #dde6fd; }
+.decor-page-hero { background: radial-gradient(48rem 36rem at 92% 6%, #bfe9f3, transparent 70%), radial-gradient(46rem 36rem at 2% 0%, #cdc0ff, transparent 68%), radial-gradient(40rem 26rem at 58% 104%, #fbd3e4, transparent 70%); }
+.decor-flow-1 { background: radial-gradient(44rem 32rem at 98% 6%, #b5e4ef, transparent 70%), radial-gradient(46rem 36rem at 0% 88%, #d3c8ff, transparent 70%); }
+.decor-flow-2 { background: radial-gradient(44rem 34rem at 2% 10%, #d5c9ff, transparent 70%), radial-gradient(46rem 36rem at 100% 90%, #fbcfe2, transparent 70%); }
+.decor-flow-3 { background: radial-gradient(44rem 34rem at 100% 10%, #d5c9ff, transparent 70%), radial-gradient(44rem 34rem at 0% 92%, #fdd3dc, transparent 70%); }
+.decor-flow-0 { background: radial-gradient(44rem 34rem at 0% 12%, #c6ebf5, transparent 70%), radial-gradient(46rem 36rem at 100% 92%, #c9bbff, transparent 70%); }
+.decor-flow-end { background: radial-gradient(44rem 32rem at 96% 10%, #cbbeff, transparent 70%), radial-gradient(44rem 32rem at 0% 90%, #b2e3ee, transparent 70%); }
+.decor-portfolio-page, .decor-long, .decor-missing { background: radial-gradient(48rem 36rem at 96% 0, #bfe9f3, transparent 70%), radial-gradient(46rem 36rem at 0 0, #cdc0ff, transparent 68%), radial-gradient(50rem 44rem at 100% 34%, #fbd3e4, transparent 70%), radial-gradient(50rem 44rem at 0% 56%, #c4e9f3, transparent 70%), radial-gradient(50rem 44rem at 100% 80%, #cdc0ff, transparent 70%), radial-gradient(46rem 36rem at 0% 100%, #fbd3e4, transparent 70%); }
+.decor-page-hero .decor-art { inset: auto -6% 0 30%; height: 30rem; background-image: url(./assets/bg/ribbon.svg); background-size: 100% 100%; opacity: 0.36; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.decor-flow-1 .decor-art { width: 34rem; height: 34rem; right: -4rem; top: -4rem; background-image: url(./assets/bg/dots.svg); opacity: 0.36; }
+.decor-flow-2 .decor-art { width: 44rem; height: 44rem; left: -20rem; top: 2rem; background-image: url(./assets/bg/orbit.svg); opacity: 0.32; }
+.decor-flow-3 .decor-art { width: 50rem; height: 50rem; right: -14rem; bottom: -14rem; background-image: url(./assets/bg/contours.svg); opacity: 0.36; }
+.decor-flow-0 .decor-art { width: 40rem; height: 40rem; right: -16rem; top: -6rem; background-image: url(./assets/bg/orbit.svg); opacity: 0.32; }
+.decor-flow-end .decor-art { width: 34rem; height: 34rem; left: -8rem; bottom: -10rem; background-image: url(./assets/bg/dots.svg); opacity: 0.36; }
+.decor-portfolio-page .decor-art, .decor-long .decor-art, .decor-missing .decor-art { inset: 0; background: url(./assets/bg/orbit.svg) calc(50% - 46rem) 12rem / 42rem no-repeat, url(./assets/bg/dots.svg) calc(50% + 46rem) 30% / 34rem no-repeat, url(./assets/bg/contours.svg) calc(50% - 50rem) 62% / 46rem no-repeat, url(./assets/bg/dots.svg) calc(50% + 46rem) 96% / 34rem no-repeat; opacity: 0.34; }
+@media (max-width: 767px) {
+  .decor[class*="decor-flow"] .decor-art { width: 20rem; height: 20rem; }
+}
+.tint-flow .decor-edge { fill: var(--prev); }
+.tint-orchid > .decor-long .decor-edge { fill: #dde6fd; }
+
+.decor-why .decor-edge { fill: var(--ink); }
+.decor-services .decor-edge { fill: #e3dcfd; }
+.decor-portfolio .decor-edge { fill: #dff2f8; }
+.decor-about .decor-edge { fill: #f3eafb; }
+.decor-faq .decor-edge { fill: #fbe7ef; }
+.decor-contact .decor-edge { fill: #e3dcfd; }
+
+/* Off screen scenery is neither drawn nor animated */
+.decor { content-visibility: auto; overflow: hidden; overflow: clip; }
+/* The objects drift while scrolling, on the compositor only: no script runs per frame. The view timeline
+   needs ancestors that clip without being scroll containers. Elsewhere, and on phones, they only float. */
+@supports (animation-timeline: view()) {
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    section:has(> .decor), article:has(> .decor), .tint-flow > * { overflow: clip; }
+    .decor-travel { animation: decor-travel linear both; animation-timeline: view(); }
+  }
+}
+@keyframes decor-travel {
+  from { transform: translate3d(0, var(--travel), 0); }
+  to { transform: translate3d(0, calc(var(--travel) * -1), 0); }
+}
+@keyframes decor-float {
+  from { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  to { transform: translate3d(0, -14px, 0) rotate(4deg); }
+}
+.decor-object { animation: decor-float 6s ease-in-out infinite alternate; }
 
 /* Custom cursor (desktop pointer devices only) */
 @media (hover: hover) and (pointer: fine) {
@@ -732,7 +803,6 @@ header, nav {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain-overlay { display: none; }
   .hero-drift, .step-ring { animation: none !important; }
   /* no movement here, the light over the wall breathes instead */
   .hero-wall-light { animation: hero-wall-breathe 7s ease-in-out infinite alternate !important; }
@@ -742,7 +812,8 @@ header, nav {
     animation-duration: calc(var(--marquee-duration, 40s) * 1.6) !important;
     animation-iteration-count: infinite !important;
   }
-  .aurora-blob { animation: none !important; }
+  /* gentler, not frozen, for the same reason */
+  .decor-object { animation: decor-float 14s ease-in-out infinite alternate !important; }
   .cursor-dot, .cursor-ring { display: none; }
 }
 

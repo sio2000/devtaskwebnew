@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Rich, Sections, FaqList, RelatedCards } from './Rich';
+import SectionDecor from '../ui/SectionDecor';
+import { guideObjects } from '../../data/decor';
 import { pageLabels } from '../../data/pages/labels';
 import type { ServiceGuide } from '../../data/pages/types';
 
@@ -21,8 +23,9 @@ const ServiceGuideSection: React.FC<{ slug: string }> = ({ slug }) => {
   if (!guide) return null;
 
   return (
-    <section lang="el" aria-labelledby={`guide-${slug}`} className="surface-ink-2 relative border-t border-[var(--line)]">
-      <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-28">
+    <section lang="el" aria-labelledby={`guide-${slug}`} className="surface-ink tint-orchid relative overflow-hidden">
+      <SectionDecor name="long" edge={0} objects={guideObjects} />
+      <div className="relative mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-28">
         <p className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-paper-muted">
           <span className="h-px w-8 bg-[var(--line-strong)]" aria-hidden="true" />
           {guide.eyebrow}

@@ -6,7 +6,7 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import WordReveal from './ui/WordReveal';
 import Marquee from './ui/Marquee';
 import MagneticButton from './ui/MagneticButton';
-import AuroraField from './ui/AuroraField';
+import SectionDecor from './ui/SectionDecor';
 import HeroVisual, { type HeroFocus } from './ui/HeroVisual';
 import heroMobile from '../assets/hero-mobile-light.webp';
 
@@ -62,7 +62,7 @@ const Hero: React.FC = () => {
     >
       {/* Ambient light */}
       {!isMobile ? (
-        <AuroraField />
+        <SectionDecor name="hero" />
       ) : (
         // Phones: a wall of our own projects, one light image, lit in the brand colours
         <div className="hero-wall pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">

@@ -3,14 +3,16 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import Seo from './Seo';
+import SectionDecor from './ui/SectionDecor';
 
 const NotFound: React.FC = () => {
   const t = useLanguage().t.meta.notFound;
 
   return (
-    <section className="surface-ink flex min-h-[70vh] items-center justify-center px-5 py-24 text-center">
+    <section className="surface-ink tint-lilac relative flex overflow-hidden min-h-[70vh] items-center justify-center px-5 py-24 text-center">
       <Seo title={t.title} noindex />
-      <div>
+      <SectionDecor name="missing" />
+      <div className="relative">
         <p className="eyebrow-num">404</p>
         <h1 className="display-hero mt-4 text-[clamp(2.2rem,6vw,4.4rem)] text-paper">{t.heading}</h1>
         <p className="mx-auto mt-5 max-w-md text-lg text-paper-dim">{t.text}</p>

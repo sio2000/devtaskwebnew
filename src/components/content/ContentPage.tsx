@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ArrowUpRight, Clock, ExternalLink } from 'lucide-react';
 import Seo from '../Seo';
+import SectionDecor from '../ui/SectionDecor';
+import { contentObjects } from '../../data/decor';
 import { Rich, Sections, FaqList, RelatedCards, sectionId } from './Rich';
 import type { ContentPage as Page } from '../../data/pages/types';
 import { contentPageJsonLd } from '../../data/pages/schema';
@@ -70,20 +72,23 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
 
   if (!page) return <div className="min-h-screen bg-ink" aria-busy="true" />;
 
+  const [first, second, third] = contentObjects[page.kind];
   const authored = page.kind === 'guide' || page.kind === 'case';
 
   return (
-    <article className="surface-ink relative overflow-hidden">
+    <article className="surface-ink tint-lilac relative overflow-hidden">
       <Seo title={page.title} description={page.description} path={page.path} />
       <Helmet>
         <script type="application/ld+json">{JSON.stringify(contentPageJsonLd(page, language))}</script>
       </Helmet>
 
-      <div className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[34rem] opacity-[0.4]" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem]"
-        aria-hidden="true"
-        style={{ background: 'radial-gradient(90% 70% at 10% 0%, rgba(110,86,248,0.22), transparent 65%)' }}
+      <SectionDecor
+        name="long"
+        objects={[
+          [first, 'w-12 right-4 top-1 md:w-20 md:right-8 md:top-3 xl:w-40 xl:right-[max(1rem,calc(50%-42rem))] xl:top-16', 40],
+          [second, 'hidden xl:block w-32 left-[max(0.5rem,calc(50%-43rem))] top-[38%]', 60],
+          [third, 'hidden xl:block w-32 right-[max(0.5rem,calc(50%-43rem))] top-[72%]', 60],
+        ]}
       />
 
       <header className="relative z-10 mx-auto max-w-5xl px-5 pb-10 pt-12 sm:px-8 md:pt-16">
@@ -152,7 +157,7 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
 
           {page.cta && (
             <section className="frame mt-14 relative isolate overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-ink-800 p-7 sm:p-10">
-              <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-iris/25 blur-[90px]" aria-hidden="true" />
+              <div className="soft-glow pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96" aria-hidden="true" />
               <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{page.cta.title}</h2>
               <p className="mt-3 max-w-xl leading-relaxed text-paper-dim">
                 <Rich text={page.cta.text} />

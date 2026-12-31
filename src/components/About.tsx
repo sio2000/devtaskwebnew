@@ -7,6 +7,7 @@ import { siteProjects, appProjects } from '../data/work';
 import Reveal from './ui/Reveal';
 import Frame from './ui/Frame';
 import SectionHeading from './ui/SectionHeading';
+import SectionDecor from './ui/SectionDecor';
 import logo from '../assets/logo.webp';
 
 const About: React.FC = () => {
@@ -22,7 +23,8 @@ const About: React.FC = () => {
   const label = language === 'el' ? 'Ποιοι είμαστε' : language === 'fr' ? 'Qui sommes-nous' : 'Who we are';
 
   return (
-    <section id="about" className="surface-ink-2 relative overflow-hidden py-16 md:py-32">
+    <section id="about" className="surface-ink-2 tint-rose relative overflow-hidden py-16 md:py-32">
+      <SectionDecor name="about" edge={3} />
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-8 px-5 sm:px-8 md:gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
         {/* Left — narrative */}
         <div>

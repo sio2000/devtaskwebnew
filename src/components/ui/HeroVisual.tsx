@@ -53,10 +53,7 @@ const HeroVisual: React.FC<HeroVisualProps> = ({ focus }) => {
   return (
     <div className="relative mx-auto h-[500px] w-full max-w-[560px]" aria-hidden="true">
       {/* Glow behind the composition */}
-      <div
-        className="absolute inset-8 rounded-full blur-3xl"
-        style={{ background: 'radial-gradient(circle, rgba(110,86,248,0.28), transparent 65%)' }}
-      />
+      <div className="soft-glow absolute -inset-4" />
 
       {/* Browser */}
       <motion.div

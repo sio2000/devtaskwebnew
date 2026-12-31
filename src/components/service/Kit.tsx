@@ -3,14 +3,16 @@
 // different glow-and-gradient look on every page. Pages keep reading their own copy from
 // t.services.pages.<key>, which scripts/prerender-meta.mjs also reads for the static HTML.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Mail, Maximize2, Phone, X } from 'lucide-react';
 import Reveal from '../ui/Reveal';
 import Frame from '../ui/Frame';
 import MobileRail from '../ui/MobileRail';
+import SectionDecor from '../ui/SectionDecor';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { useLanguage } from '../../hooks/useLanguage';
+import { closingObject, sectionObjects, serviceObject } from '../../data/decor';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -51,18 +53,9 @@ const box = 'rounded-2xl border border-[var(--line)] bg-ink-800';
 
 /* ---------------------------------------------------------------- page frame */
 
+/** Its direct children (hero, sections, closing block) take turns in colour: .tint-flow in index.css. */
 export const ServicePage: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <div className="surface-ink relative overflow-hidden">
-    <div
-      className="grid-lines pointer-events-none absolute inset-x-0 top-0 h-[42rem] opacity-50 [mask-image:linear-gradient(to_bottom,#000_30%,transparent)]"
-      aria-hidden="true"
-    />
-    <div
-      className="pointer-events-none absolute inset-x-0 top-0 h-[42rem] bg-[radial-gradient(70%_60%_at_15%_0%,rgba(110,86,248,0.20),transparent_70%)]"
-      aria-hidden="true"
-    />
-    <div className="relative">{children}</div>
-  </div>
+  <div className="surface-ink tint-flow">{children}</div>
 );
 
 /* ---------------------------------------------------------------- hero */
@@ -93,59 +86,66 @@ export const Hero: React.FC<HeroProps> = ({ eyebrow, title, subtitle, primary, s
   const u = useUi();
   const reduced = useReducedMotion();
   const list = points ?? u.points;
+  const emblem = serviceObject[useLocation().pathname.replace(/\/$/, '').split('/').pop() ?? ''];
   return (
-    <header className={`${container} grid items-center gap-12 pb-16 pt-10 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16`}>
-      <div className="min-w-0">
-        <p className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-paper-muted">
-          <span className="text-iris-bright">{u.service}</span>
-          <span className="h-px w-8 bg-[var(--line-strong)]" aria-hidden="true" />
-          <span className="truncate">{eyebrow}</span>
-        </p>
-        <h1 className="display-hero mt-6 text-balance text-[clamp(2.3rem,5.4vw,4.5rem)] text-paper">{title}</h1>
-        <p className="mt-6 max-w-[40rem] text-pretty text-lg leading-relaxed text-paper-dim md:text-xl md:leading-relaxed">{subtitle}</p>
+    <div className="relative overflow-hidden">
+      <SectionDecor
+        name="page-hero"
+        objects={emblem ? [[emblem, 'w-16 right-4 bottom-0 md:w-24 md:right-10 lg:w-32 lg:right-auto lg:left-[52%] lg:bottom-auto lg:top-6 xl:w-40', 12]] : []}
+      />
+      <header className={`${container} relative grid items-center gap-12 pb-16 pt-10 md:pb-24 md:pt-16 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16`}>
+        <div className="min-w-0">
+          <p className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-paper-muted">
+            <span className="text-iris-bright">{u.service}</span>
+            <span className="h-px w-8 bg-[var(--line-strong)]" aria-hidden="true" />
+            <span className="truncate">{eyebrow}</span>
+          </p>
+          <h1 className="display-hero mt-6 text-balance text-[clamp(2.3rem,5.4vw,4.5rem)] text-paper">{title}</h1>
+          <p className="mt-6 max-w-[40rem] text-pretty text-lg leading-relaxed text-paper-dim md:text-xl md:leading-relaxed">{subtitle}</p>
 
-        <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
-          <ActionLink action={primary} className="btn-accent group h-14 justify-center px-7 text-base active:scale-[0.98]">
-            <span>{primary.label}</span>
-            <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-          </ActionLink>
-          {secondary && (
-            <ActionLink
-              action={secondary}
-              className="group inline-flex h-12 items-center justify-center gap-2 text-base font-medium text-paper-dim transition-colors hover:text-paper sm:justify-start"
-            >
-              <span className="link-underline">{secondary.label}</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-7">
+            <ActionLink action={primary} className="btn-accent group h-14 justify-center px-7 text-base active:scale-[0.98]">
+              <span>{primary.label}</span>
+              <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
             </ActionLink>
-          )}
+            {secondary && (
+              <ActionLink
+                action={secondary}
+                className="group inline-flex h-12 items-center justify-center gap-2 text-base font-medium text-paper-dim transition-colors hover:text-paper sm:justify-start"
+              >
+                <span className="link-underline">{secondary.label}</span>
+                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+              </ActionLink>
+            )}
+          </div>
+
+          <motion.ul
+            className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-[var(--line)] pt-6 text-sm text-paper-dim"
+            initial={reduced ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
+          >
+            {list.map((p) => (
+              <li key={p} className="flex items-center gap-2">
+                <Check className="h-4 w-4 flex-shrink-0 text-signal" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </motion.ul>
         </div>
 
-        <motion.ul
-          className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-[var(--line)] pt-6 text-sm text-paper-dim"
-          initial={reduced ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
-        >
-          {list.map((p) => (
-            <li key={p} className="flex items-center gap-2">
-              <Check className="h-4 w-4 flex-shrink-0 text-signal" aria-hidden="true" />
-              {p}
-            </li>
-          ))}
-        </motion.ul>
-      </div>
-
-      {visual && (
-        <motion.div
-          className="hidden lg:block"
-          initial={reduced ? false : { opacity: 0, y: 24, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
-        >
-          {visual}
-        </motion.div>
-      )}
-    </header>
+        {visual && (
+          <motion.div
+            className="hidden lg:block"
+            initial={reduced ? false : { opacity: 0, y: 24, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: EASE }}
+          >
+            {visual}
+          </motion.div>
+        )}
+      </header>
+    </div>
   );
 };
 
@@ -187,10 +187,23 @@ type SectionProps = {
   children?: React.ReactNode;
 };
 
-/** Numbered section: index and hairline, heading on the left, intro on the right (stacked on phones). Odd ones are a tint darker. */
+/** Numbered section on its own scenery: index and hairline, heading on the left, intro on the right (stacked on phones). */
 export const Section: React.FC<SectionProps> = ({ id, index, title, intro, children }) => (
-  <section id={id} className={`scroll-mt-24 border-t border-[var(--line)] ${index % 2 ? 'surface-ink-2' : ''}`}>
-    <div className={`${container} py-16 md:py-24`}>
+  <section id={id} className="relative scroll-mt-24 overflow-hidden">
+    <SectionDecor
+      name={`flow-${index % 4}`}
+      edge={index - 1}
+      objects={
+        index % 2
+          ? [[
+              sectionObjects[((index - 1) / 2) % sectionObjects.length],
+              `${index === 1 ? 'hidden lg:block' : ''} w-12 right-5 top-3 md:w-20 md:top-4 md:right-10 xl:right-[max(3rem,calc(50%-36rem))] ${intro ? '' : 'lg:w-36 lg:top-14'}`,
+              intro ? 0 : 16,
+            ]]
+          : []
+      }
+    />
+    <div className={`${container} relative py-16 md:py-24`}>
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-6">
           <p className="flex items-center gap-3">
@@ -505,11 +518,12 @@ type FinalCtaProps = { title: string; subtitle?: string; button: string; extra?:
 export const FinalCta: React.FC<FinalCtaProps> = ({ title, subtitle, button, extra }) => {
   const u = useUi();
   return (
-    <section className="border-t border-[var(--line)]">
-      <div className={`${container} py-16 md:py-24`}>
+    <section className="relative overflow-hidden">
+      <SectionDecor name="flow-end" edge={2} objects={[[closingObject, 'w-12 right-6 top-3 md:w-20 md:right-12 md:top-4', 0]]} />
+      <div className={`${container} relative py-16 md:py-24`}>
         <Reveal className="frame relative overflow-hidden rounded-[2rem] border border-[var(--line-strong)] bg-ink-800 p-8 sm:p-12 md:p-16">
           <div className="grid-lines pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(80%_80%_at_100%_0%,#000,transparent)]" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-iris/25 blur-[100px]" aria-hidden="true" />
+          <div className="soft-glow pointer-events-none absolute -right-40 -top-40 h-[30rem] w-[30rem]" aria-hidden="true" />
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">
             <div>
               <h2 className="text-balance font-display text-[clamp(1.9rem,4vw,3.4rem)] font-bold leading-[1.05] tracking-tight text-paper">{title}</h2>

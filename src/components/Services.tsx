@@ -11,6 +11,8 @@ import Reveal from './ui/Reveal';
 import Frame from './ui/Frame';
 import TiltCard from './ui/TiltCard';
 import SectionHeading from './ui/SectionHeading';
+import SectionDecor from './ui/SectionDecor';
+import { sceneObjects } from '../data/decor';
 
 const iconMap: Record<string, React.ElementType> = {
   'web-development': FaGlobe,
@@ -50,8 +52,8 @@ const Services: React.FC<ServicesProps> = ({ standalone = false }) => {
   const label = language === 'el' ? 'Τι κάνουμε' : language === 'fr' ? 'Ce que nous faisons' : 'What we do';
 
   return (
-    <section id="services" className="surface-ink relative overflow-hidden py-16 md:py-32" aria-label={t.services.title}>
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-[0.4]" aria-hidden="true" />
+    <section id="services" className="surface-ink tint-aqua relative overflow-hidden py-16 md:py-32" aria-label={t.services.title}>
+      <SectionDecor name={standalone ? 'long' : 'services'} objects={sceneObjects.services} edge={standalone ? undefined : 1} />
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-8 md:mb-16">
           <SectionHeading as={standalone ? 'h1' : 'h2'} index="02" label={label} title={t.services.title} kicker={language === 'el' ? 'για την επιχείρησή σας' : language === 'fr' ? 'pour votre entreprise' : 'for your business'} />

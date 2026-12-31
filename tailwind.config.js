@@ -81,7 +81,6 @@ export default {
         'marquee': 'marquee var(--marquee-duration, 40s) linear infinite',
         'marquee-reverse': 'marquee-reverse var(--marquee-duration, 40s) linear infinite',
         'spin-slower': 'spin 22s linear infinite',
-        'aurora': 'aurora 18s ease-in-out infinite',
         'pulse-ring': 'pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
       },
       keyframes: {
@@ -155,11 +154,6 @@ export default {
         'marquee-reverse': {
           '0%': { transform: 'translateX(-50%)' },
           '100%': { transform: 'translateX(0)' },
-        },
-        aurora: {
-          '0%, 100%': { transform: 'translate3d(0,0,0) scale(1)', opacity: '0.5' },
-          '33%': { transform: 'translate3d(6%,-4%,0) scale(1.12)', opacity: '0.75' },
-          '66%': { transform: 'translate3d(-5%,5%,0) scale(0.95)', opacity: '0.55' },
         },
         'pulse-ring': {
           '0%': { transform: 'scale(0.9)', opacity: '0.6' },

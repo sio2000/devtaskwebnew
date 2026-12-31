@@ -10,7 +10,6 @@ import ScrollToTop from './components/ScrollToTop';
 import Breadcrumbs from './components/Breadcrumbs';
 import Analytics from './components/Analytics';
 import ScrollProgress from './components/ScrollProgress';
-import Grain from './components/ui/Grain';
 import LazyMount from './components/ui/LazyMount';
 import Seo from './components/Seo';
 import NotFound from './components/NotFound';
@@ -61,7 +60,6 @@ function AppContent() {
   return (
     <Router basename={langBase(language) || '/'}>
       <ChromeOnly><ScrollProgress /></ChromeOnly>
-      <ChromeOnly><Grain /></ChromeOnly>
       <PageTheme />
       <ScrollToTop />
       <HashScroll />

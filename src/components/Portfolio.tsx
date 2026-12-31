@@ -7,6 +7,7 @@ import Reveal from './ui/Reveal';
 import Frame from './ui/Frame';
 import TiltCard from './ui/TiltCard';
 import SectionHeading from './ui/SectionHeading';
+import SectionDecor from './ui/SectionDecor';
 import AppShowcases from './AppShowcases';
 
 const INITIAL_COUNT = 9;
@@ -43,7 +44,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
   const CardTitle = standalone ? 'h2' : 'h3';
 
   const caseBlock = language === 'el' && (
-    <div className={standalone ? 'mb-16 md:mb-24' : 'mx-auto mt-16 max-w-7xl px-5 sm:px-8 md:mt-24'}>
+    <div className={standalone ? 'mb-16 md:mb-24' : 'relative mx-auto mt-16 max-w-7xl px-5 sm:px-8 md:mt-24'}>
       <SectionHeading index="05" label={c.cases} title={c.casesTitle} align="center" className="mb-8 md:mb-12" titleClassName="!text-[clamp(1.8rem,4vw,3rem)]" />
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {caseStudies.map((cs, i) => (
@@ -67,7 +68,8 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
   );
 
   return (
-    <section id="portfolio" className={`surface-ink relative overflow-hidden pb-16 md:pb-32 ${standalone ? 'pt-16' : 'pt-24 md:pt-32'}`}>
+    <section id="portfolio" className={`surface-ink tint-orchid relative overflow-hidden pb-16 md:pb-32 ${standalone ? 'pt-16' : 'pt-24 md:pt-32'}`}>
+      <SectionDecor name={standalone ? 'portfolio-page' : 'portfolio'} edge={standalone ? undefined : 2} />
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <SectionHeading
           as={standalone ? 'h1' : 'h2'}
@@ -151,7 +153,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
       </div>
 
       {/* ===================== Mobile app showcases ===================== */}
-      <div id="getfit-app-showcase" className="mx-auto mt-16 max-w-7xl scroll-mt-24 px-5 sm:px-8 md:mt-28">
+      <div id="getfit-app-showcase" className="relative mx-auto mt-16 max-w-7xl scroll-mt-24 px-5 sm:px-8 md:mt-28">
         <SectionHeading index="04" label={c.apps} title={t.portfolio.appShowcase.title} align="center" className="mb-8 md:mb-14" />
         <AppShowcases compact={!standalone} />
       </div>

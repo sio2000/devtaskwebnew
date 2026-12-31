@@ -62,7 +62,7 @@ const Header = memo(() => {
     <motion.header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'border-b border-[var(--line)] bg-ink/[0.72] backdrop-blur-xl max-md:[.theme-light_&]:bg-ink/95'
+          ? 'border-b border-[var(--line)] bg-ink/95'
           : 'border-b border-transparent bg-gradient-to-b from-ink/80 to-transparent'
       }`}
       initial={{ y: -100 }}

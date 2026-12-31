@@ -5,6 +5,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import Reveal from './ui/Reveal';
 import Frame from './ui/Frame';
 import SectionHeading from './ui/SectionHeading';
+import SectionDecor from './ui/SectionDecor';
 import MagneticButton from './ui/MagneticButton';
 
 const icons: LucideIcon[] = [MessageSquare, PenTool, Code2, Rocket];
@@ -51,7 +52,8 @@ const HomeShowcaseSection: React.FC = () => {
   const lineScale = useSpring(scrollYProgress, { stiffness: 120, damping: 28, restDelta: 0.001 });
 
   return (
-    <section id="why" className="surface-ink-2 relative overflow-hidden py-24 md:py-32" aria-label={t.process.label}>
+    <section id="why" className="surface-ink-2 tint-lilac relative overflow-hidden py-24 md:py-32" aria-label={t.process.label}>
+      <SectionDecor name="why" edge={0} />
       <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         {/* Left: statement */}
         <div className="lg:sticky lg:top-32 lg:self-start">

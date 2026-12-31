@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom';
 import { useLanguage } from '../hooks/useLanguage';
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaInstagram, FaFacebook, FaTiktok, FaYoutube, FaPaperPlane, FaGoogle, FaLinkedin } from 'react-icons/fa';
 import SectionHeading from './ui/SectionHeading';
+import SectionDecor from './ui/SectionDecor';
 import Reveal from './ui/Reveal';
 import Frame from './ui/Frame';
 import { getAttribution, trackAction } from '../utils/analytics';
@@ -108,8 +109,8 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
   const fieldErr = 'border-red-400/70 focus:ring-red-400/60';
 
   return (
-    <section id="contact" className="surface-ink relative overflow-hidden py-24 md:py-32">
-      <div className="grid-lines pointer-events-none absolute inset-0 opacity-[0.35]" aria-hidden="true" />
+    <section id="contact" className="surface-ink tint-aqua relative overflow-hidden py-24 md:py-32">
+      <SectionDecor name="contact" edge={standalone ? undefined : 2} />
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           as={standalone ? 'h1' : 'h2'}
