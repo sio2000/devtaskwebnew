@@ -4,6 +4,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import { GRID_SIZES, siteProjects } from '../data/work';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 import TiltCard from './ui/TiltCard';
 import SectionHeading from './ui/SectionHeading';
 import AppShowcases from './AppShowcases';
@@ -45,11 +46,12 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
     <div className={standalone ? 'mb-16 md:mb-24' : 'mx-auto mt-16 max-w-7xl px-5 sm:px-8 md:mt-24'}>
       <SectionHeading index="05" label={c.cases} title={c.casesTitle} align="center" className="mb-8 md:mb-12" titleClassName="!text-[clamp(1.8rem,4vw,3rem)]" />
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {caseStudies.map((cs) => (
-          <li key={cs.to}>
+        {caseStudies.map((cs, i) => (
+          <Reveal as="li" key={cs.to} delay={(i % 3) * 0.07}>
+            <Frame className="h-full rounded-2xl border border-[var(--line)] bg-ink-800 hover:border-iris/50">
             <Link
               to={cs.to}
-              className="group flex h-full items-start justify-between gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 transition-colors hover:border-iris/50 hover:bg-white/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-iris"
+              className="group flex h-full items-start justify-between gap-4 rounded-2xl p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-iris"
             >
               <span>
                 <span className="block font-display text-lg font-semibold text-paper">{cs.name}</span>
@@ -57,7 +59,8 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
               </span>
               <ArrowUpRight aria-hidden="true" className="mt-1 h-5 w-5 flex-shrink-0 text-paper-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-iris-bright" />
             </Link>
-          </li>
+            </Frame>
+          </Reveal>
         ))}
       </ul>
     </div>
@@ -105,7 +108,7 @@ const Portfolio: React.FC<PortfolioProps> = ({ standalone = false }) => {
                       loading="lazy"
                       decoding="async"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-45" />
+                    <div className="work-shade absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent opacity-45" />
                     {url && (
                       <span className="absolute right-4 top-4 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full bg-paper text-ink opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                         <ArrowUpRight className="h-5 w-5" />

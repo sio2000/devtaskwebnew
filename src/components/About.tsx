@@ -5,6 +5,7 @@ import { useIsMobile } from '../hooks/useIsMobile';
 import { Link } from 'react-router-dom';
 import { siteProjects, appProjects } from '../data/work';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 import SectionHeading from './ui/SectionHeading';
 import logo from '../assets/logo.webp';
 
@@ -45,12 +46,12 @@ const About: React.FC = () => {
           <ul className="space-y-3">
             {t.about.experienceItems.map((item: string, i: number) => (
               <Reveal as="li" key={i} delay={0.24 + i * 0.06}>
-                <div className="group flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.015] px-5 py-4 transition-colors hover:border-iris/30 hover:bg-white/[0.03]">
+                <Frame className="flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-ink-700 px-5 py-4">
                   <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-iris/40 bg-iris/10 text-iris-bright">
                     <Check className="h-4 w-4" />
                   </span>
                   <span className="text-base font-medium text-paper">{item}</span>
-                </div>
+                </Frame>
               </Reveal>
             ))}
           </ul>
@@ -85,7 +86,7 @@ const About: React.FC = () => {
               <h3 className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-paper-muted">{t.about.experience}</h3>
               <ul className="flex flex-wrap gap-2">
                 {t.about.experienceItems.map((item: string) => (
-                  <li key={item} className="inline-flex items-center gap-1.5 rounded-full border border-iris/30 bg-iris/[0.08] px-3 py-1.5 text-sm font-medium text-paper">
+                  <li key={item} className="inline-flex items-center gap-1.5 frame rounded-full border border-iris/30 bg-iris/[0.08] px-3 py-1.5 text-sm font-medium text-paper">
                     <Check className="h-3.5 w-3.5 flex-shrink-0 text-iris-bright" aria-hidden="true" />
                     {item}
                   </li>

@@ -30,26 +30,28 @@ export default {
           surface: '#141420',
           card: '#1a1a2e',
         },
-        // — Midnight Atelier system (new radical redesign) —
+        // — Midnight Atelier system: values live in src/index.css (:root dark, .theme-light light) —
         ink: {
-          DEFAULT: '#08080B',
-          900: '#08080B',
-          800: '#0D0D12',
-          700: '#14141B',
-          600: '#1C1C25',
-          500: '#262630',
+          DEFAULT: 'rgb(var(--ink-rgb) / <alpha-value>)',
+          900: 'rgb(var(--ink-rgb) / <alpha-value>)',
+          800: 'rgb(var(--ink-800-rgb) / <alpha-value>)',
+          700: 'rgb(var(--ink-700-rgb) / <alpha-value>)',
+          600: 'rgb(var(--ink-600-rgb) / <alpha-value>)',
+          500: 'rgb(var(--ink-500-rgb) / <alpha-value>)',
         },
         paper: {
-          DEFAULT: '#F5F4EF',
-          dim: '#C9C8C2',
-          muted: '#8B8B95',
+          DEFAULT: 'rgb(var(--paper-rgb) / <alpha-value>)',
+          dim: 'rgb(var(--paper-dim-rgb) / <alpha-value>)',
+          muted: 'rgb(var(--paper-muted-rgb) / <alpha-value>)',
         },
         iris: {
           DEFAULT: '#6E56F8',
-          bright: '#8B78FF',
+          bright: 'rgb(var(--iris-bright-rgb) / <alpha-value>)',
           deep: '#4B37C4',
         },
-        signal: '#34E4EA',
+        signal: 'rgb(var(--signal-rgb) / <alpha-value>)',
+        // faint fills over the page colour: white on dark, indigo on light
+        veil: 'rgb(var(--veil-rgb) / <alpha-value>)',
         amber: {
           soft: '#E8B15A',
         },

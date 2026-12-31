@@ -11,6 +11,7 @@ import './index.css';
 import { loadTranslation } from './contexts/LanguageContext';
 import { langBase, langFromPath } from './utils/lang';
 import { preloadRoute } from './routes';
+import { applyTheme } from './utils/theme';
 
 // In the built site the app stylesheet arrives as a preload (scripts/prerender-meta.mjs), so the
 // pre-JS page paints without waiting for it. Apply it here and mount React only once it is in.
@@ -24,6 +25,7 @@ const cssReady = new Promise<void>((resolve) => {
 
 const language = langFromPath(window.location.pathname);
 const path = window.location.pathname.slice(langBase(language).length).replace(/\/+$/, '') || '/';
+applyTheme(path);
 
 Promise.all([
   loadTranslation(language),

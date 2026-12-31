@@ -73,7 +73,7 @@ const Footer = memo(() => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className={`flex h-11 w-11 items-center justify-center rounded-xl shadow-[0_6px_18px_-8px_rgba(0,0,0,0.8)] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-iris-bright ${tile}`}
+                  className={`flex h-11 w-11 items-center justify-center rounded-xl shadow-[0_6px_18px_-8px_var(--shadow-deep)] transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-iris-bright ${tile}`}
                 >
                   <Icon className="h-5 w-5" />
                 </a>

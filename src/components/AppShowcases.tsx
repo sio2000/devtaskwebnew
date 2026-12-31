@@ -95,7 +95,7 @@ const PhoneCarousel: React.FC<{ app: AppProject; onOpen: (index: number) => void
       {count > 1 && count <= 6 && (
         <div className={`absolute left-1/2 flex -translate-x-1/2 gap-1.5 ${compact ? '-bottom-1' : '-bottom-2'}`} aria-hidden="true">
           {app.screens.map((s, i) => (
-            <span key={s.src} className={`h-1 rounded-full transition-all duration-500 ${i === index ? 'w-5 bg-paper' : 'w-1.5 bg-white/20'}`} />
+            <span key={s.src} className={`h-1 rounded-full transition-all duration-500 ${i === index ? 'w-5 bg-paper' : 'w-1.5 bg-veil/20'}`} />
           ))}
         </div>
       )}
@@ -144,7 +144,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
   }, [lightbox, close, step]);
 
   const pill =
-    'flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:border-iris/40 hover:bg-iris/10';
+    'frame-sm flex items-center gap-2.5 rounded-full border border-[var(--line)] bg-veil/[0.03] px-4 py-2.5 text-sm font-medium text-paper transition-colors hover:border-iris/40 hover:bg-iris/10';
 
   return (
     <>
@@ -162,7 +162,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
           <div
             role="tablist"
             aria-label="Apps"
-            className="grid grid-cols-3 gap-1 rounded-2xl border border-[var(--line)] bg-white/[0.03] p-1"
+            className="frame grid grid-cols-3 gap-1 rounded-2xl border border-[var(--line)] bg-veil/[0.03] p-1"
             onKeyDown={(e) => {
               if (e.key === 'ArrowRight') selectApp(active + 1, true);
               else if (e.key === 'ArrowLeft') selectApp(active - 1, true);
@@ -267,7 +267,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${app.name}: ${label}`}
-                        className="flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full border border-[var(--line-strong)] bg-white/[0.04] px-3 text-sm font-medium text-paper transition-colors active:bg-iris/15 [&:nth-child(odd):last-child]:col-span-2"
+                        className="frame-sm flex min-h-[2.75rem] items-center justify-center gap-2 rounded-full border border-[var(--line-strong)] bg-veil/[0.04] px-3 text-sm font-medium text-paper transition-colors active:bg-iris/15 [&:nth-child(odd):last-child]:col-span-2"
                       >
                         <Icon className="flex-shrink-0 text-base" />
                         <span className="whitespace-nowrap">{label}</span>
@@ -281,7 +281,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
 
           <div className="mt-4 flex justify-center gap-1.5" aria-hidden="true">
             {appProjects.map((app, i) => (
-              <span key={app.key} className={`h-1 rounded-full transition-all duration-500 ${active === i ? 'w-5 bg-paper' : 'w-1.5 bg-white/25'}`} />
+              <span key={app.key} className={`h-1 rounded-full transition-all duration-500 ${active === i ? 'w-5 bg-paper' : 'w-1.5 bg-veil/25'}`} />
             ))}
           </div>
         </div>
@@ -319,7 +319,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
 
                     <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                       {app.features[language].map((feature) => (
-                        <li key={feature} className="flex items-center gap-3 rounded-xl border border-[var(--line)] bg-white/[0.02] px-4 py-3">
+                        <li key={feature} className="frame-sm flex items-center gap-3 rounded-xl border border-[var(--line)] bg-veil/[0.02] px-4 py-3">
                           <span className={`h-1.5 w-1.5 flex-shrink-0 rounded-full ${app.dot}`} />
                           <span className="text-sm text-paper">{feature}</span>
                         </li>
@@ -397,7 +397,7 @@ const AppShowcases: React.FC<AppShowcasesProps> = ({ compact = false }) => {
             >
               <X className="h-5 w-5" />
             </button>
-            <p className="mt-3 text-center text-sm text-paper-dim">
+            <p className="mt-3 text-center text-sm text-white/70">
               {lightbox.app.name} · {lightbox.index + 1}/{lightbox.app.screens.length}
             </p>
           </div>

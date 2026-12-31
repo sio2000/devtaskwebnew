@@ -21,7 +21,8 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, className = '', max = 7, 
   const glareX = useTransform(sx, [0, 1], [0, 100]);
   const glareY = useTransform(sy, [0, 1], [0, 100]);
   const glareOpacity = useSpring(hover, { stiffness: 200, damping: 24 });
-  const glareBg = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.16), transparent 50%)`;
+  const glareBg = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, var(--glare), transparent 50%)`;
+  const borderGlow = useMotionTemplate`radial-gradient(260px circle at ${glareX}% ${glareY}%, var(--frame-glow), transparent 75%)`;
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = ref.current?.getBoundingClientRect();
@@ -46,11 +47,14 @@ const TiltCard: React.FC<TiltCardProps> = ({ children, className = '', max = 7, 
     >
       {children}
       {glare && (
-        <motion.div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[inherit]"
-          style={{ background: glareBg, opacity: glareOpacity }}
-        />
+        <>
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[1.25rem]"
+            style={{ background: glareBg, opacity: glareOpacity }}
+          />
+          <motion.span aria-hidden="true" className="frame-glow !rounded-[1.25rem]" style={{ background: borderGlow }} />
+        </>
       )}
     </motion.div>
   );

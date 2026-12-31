@@ -8,6 +8,7 @@ import {
 } from 'react-icons/fa';
 import { ArrowUpRight } from 'lucide-react';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 import TiltCard from './ui/TiltCard';
 import SectionHeading from './ui/SectionHeading';
 
@@ -69,7 +70,7 @@ const Services: React.FC<ServicesProps> = ({ standalone = false }) => {
                   <li key={service.slug}>
                     <Link
                       to={`/services/${service.slug}`}
-                      className="flex items-start gap-3.5 px-4 py-4 transition-colors active:bg-white/[0.05]"
+                      className="flex items-start gap-3.5 px-4 py-4 transition-colors active:bg-veil/[0.05]"
                     >
                       <span className="mt-0.5 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-iris-bright to-iris-deep text-white shadow-[0_6px_18px_-8px_rgba(110,86,248,0.7)]">
                         <Icon className="h-5 w-5" />
@@ -98,7 +99,7 @@ const Services: React.FC<ServicesProps> = ({ standalone = false }) => {
                     style={{ transform: 'translateZ(0)' }}
                   >
                     <div className="mb-8 flex items-center justify-between">
-                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--line)] bg-white/[0.02] text-iris-bright transition-all duration-500 group-hover:border-iris/40 group-hover:bg-iris/10 group-hover:text-paper">
+                      <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--line)] bg-veil/[0.02] text-iris-bright transition-all duration-500 group-hover:border-iris/40 group-hover:bg-iris/10 group-hover:text-paper">
                         <Icon className="h-6 w-6" />
                       </span>
                       <span className="eyebrow-num text-paper-muted">{String(i + 1).padStart(2, '0')}</span>
@@ -125,16 +126,18 @@ const Services: React.FC<ServicesProps> = ({ standalone = false }) => {
           <div className="mt-20 md:mt-28">
             <h2 className="font-display text-[clamp(1.8rem,4vw,3rem)] font-bold leading-tight text-paper">{t.services.choose.title}</h2>
             <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper-dim md:text-lg">{t.services.choose.intro}</p>
-            <ul className="mt-8 divide-y divide-[var(--line)] border-y border-[var(--line)]">
+            <ul className="mt-8 space-y-4">
               {t.services.choose.items.map((item) => (
-                <li key={item.slug} className="grid gap-2 py-6 md:grid-cols-2 md:gap-10">
-                  <h3 className="font-display text-lg font-semibold leading-snug text-paper">{item.need}</h3>
-                  <div>
-                    <Link to={`/services/${item.slug}`} className="font-medium text-iris-bright underline-offset-4 hover:underline">
-                      {servicesData.find((s) => s.slug === item.slug)?.title[language]}
-                    </Link>
-                    <p className="mt-1 text-[15px] leading-relaxed text-paper-dim">{item.text}</p>
-                  </div>
+                <li key={item.slug}>
+                  <Frame className="grid gap-2 rounded-2xl border border-[var(--line)] bg-ink-800 p-5 md:grid-cols-2 md:gap-10 md:p-6">
+                    <h3 className="font-display text-lg font-semibold leading-snug text-paper">{item.need}</h3>
+                    <div>
+                      <Link to={`/services/${item.slug}`} className="font-medium text-iris-bright underline-offset-4 hover:underline">
+                        {servicesData.find((s) => s.slug === item.slug)?.title[language]}
+                      </Link>
+                      <p className="mt-1 text-[15px] leading-relaxed text-paper-dim">{item.text}</p>
+                    </div>
+                  </Frame>
                 </li>
               ))}
             </ul>

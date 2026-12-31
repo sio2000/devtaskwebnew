@@ -21,7 +21,7 @@ const ServiceGuideSection: React.FC<{ slug: string }> = ({ slug }) => {
   if (!guide) return null;
 
   return (
-    <section lang="el" aria-labelledby={`guide-${slug}`} className="surface-ink relative border-t border-[var(--line)]">
+    <section lang="el" aria-labelledby={`guide-${slug}`} className="surface-ink-2 relative border-t border-[var(--line)]">
       <div className="mx-auto max-w-3xl px-5 py-20 sm:px-8 md:py-28">
         <p className="flex items-center gap-3 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-paper-muted">
           <span className="h-px w-8 bg-[var(--line-strong)]" aria-hidden="true" />

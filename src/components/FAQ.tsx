@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 
 const FAQ: React.FC = () => {
   const { t } = useLanguage();
@@ -25,11 +26,7 @@ const FAQ: React.FC = () => {
             const buttonId = `faq-button-${index}`;
             return (
               <Reveal key={index} delay={index * 0.04}>
-                <div
-                  className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                    isOpen ? 'border-iris/40 bg-white/[0.03]' : 'border-[var(--line)] bg-white/[0.012] hover:border-[var(--line-strong)]'
-                  }`}
-                >
+                <Frame active={isOpen} className="rounded-2xl border border-[var(--line)] bg-ink-700">
                   <h3>
                     <button
                       id={buttonId}
@@ -44,7 +41,7 @@ const FAQ: React.FC = () => {
                         animate={{ rotate: isOpen ? 45 : 0 }}
                         transition={{ duration: 0.25 }}
                         className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full transition-colors ${
-                          isOpen ? 'bg-iris text-paper' : 'bg-white/5 text-paper-dim'
+                          isOpen ? 'bg-iris text-white' : 'bg-veil/5 text-paper-dim'
                         }`}
                       >
                         <Plus className="h-5 w-5" aria-hidden="true" />
@@ -67,7 +64,7 @@ const FAQ: React.FC = () => {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </Frame>
               </Reveal>
             );
           })}

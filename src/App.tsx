@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import React, { lazy, Suspense, useEffect, useLayoutEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import type { Translation } from './data/i18n/el';
@@ -17,6 +17,7 @@ import NotFound from './components/NotFound';
 import { ServiceSchema, FAQSchema } from './components/SchemaMarkup';
 import { contentRoutes } from './data/pages';
 import { scrollToId } from './utils/scrollToId';
+import { applyTheme } from './utils/theme';
 
 // Everything below the hero is its own chunk: the first paint only needs the header and the
 // hero, and each section mounts in its own task instead of one long main-thread block.
@@ -48,12 +49,20 @@ const HashScroll = () => {
   return null;
 };
 
+/** Switches between the light and the dark theme before the new page paints. */
+const PageTheme = () => {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => applyTheme(pathname), [pathname]);
+  return null;
+};
+
 function AppContent() {
   const { language, t } = useLanguage();
   return (
     <Router basename={langBase(language) || '/'}>
       <ChromeOnly><ScrollProgress /></ChromeOnly>
       <ChromeOnly><Grain /></ChromeOnly>
+      <PageTheme />
       <ScrollToTop />
       <HashScroll />
       <Analytics />

@@ -55,7 +55,7 @@ async function load(file) {
   return import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString('base64')}`);
 }
 
-const [{ el }, { en }, { fr }, lang, { siteProjects, appProjects, GRID_SIZES }, { servicesData }, { legal }, schema, pagesIndex, pagesHtml, pagesSchema] = await Promise.all([
+const [{ el }, { en }, { fr }, lang, { siteProjects, appProjects, GRID_SIZES }, { servicesData }, { legal }, schema, pagesIndex, pagesHtml, pagesSchema, theme] = await Promise.all([
   load('src/data/i18n/el.ts'),
   load('src/data/i18n/en.ts'),
   load('src/data/i18n/fr.ts'),
@@ -67,6 +67,7 @@ const [{ el }, { en }, { fr }, lang, { siteProjects, appProjects, GRID_SIZES }, 
   load('src/data/pages/index.ts'),
   load('src/data/pages/html.ts'),
   load('src/data/pages/schema.ts'),
+  load('src/utils/theme.ts'),
 ]);
 // Data-driven pages (about, guides, case studies, landing pages) and the service guide sections
 const { SITE_URL: SITE, LANGUAGES, OG_LOCALE, langBase, localPath, pageUrl } = lang;
@@ -357,7 +358,9 @@ for (const route of routes) {
   html = replaceOnce(html, /<meta property="og:description" content="[^"]*"/, `<meta property="og:description" content="${description}"`, 'og:description');
   html = replaceOnce(html, /<meta name="twitter:title" content="[^"]*"/, `<meta name="twitter:title" content="${title}"`, 'twitter:title');
   html = replaceOnce(html, /<meta name="twitter:description" content="[^"]*"/, `<meta name="twitter:description" content="${description}"`, 'twitter:description');
-  html = replaceOnce(html, /<html lang="el">/, `<html lang="${L}">`, 'html lang');
+  const light = theme.isLightPage(route.path);
+  html = replaceOnce(html, /<html lang="el">/, `<html lang="${L}"${light ? ' class="theme-light"' : ''}>`, 'html lang');
+  if (light) html = replaceOnce(html, /<meta name="theme-color" content="[^"]*"/, `<meta name="theme-color" content="${theme.THEME_COLOR.light}"`, 'theme-color');
   html = replaceOnce(html, /<meta property="og:locale" content="[^"]*"/, `<meta property="og:locale" content="${OG_LOCALE[L]}"`, 'og:locale');
   if (route.image) {
     html = replaceOnce(html, /<meta property="og:image" content="[^"]*"/, `<meta property="og:image" content="${SITE + route.image}"`, 'og:image');

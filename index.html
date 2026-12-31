@@ -68,6 +68,11 @@
       .pr a{color:#8B78FF}
       .pr nav a{display:inline-block;margin:0 1rem .4rem 0}
       .pr>header nav a{color:#C9C8C2;text-decoration:none;font-size:.95rem}
+      .theme-light,.theme-light body{background:#F3F1FD}
+      .theme-light .pr,.theme-light .pr>header nav a{color:#4A4570}
+      .theme-light .pr>header{border-color:rgba(50,36,140,.13)}
+      .theme-light .pr>header p,.theme-light .pr h1,.theme-light .pr h2,.theme-light .pr h3,.theme-light .pr strong{color:#211B54}
+      .theme-light .pr a{color:#5B3FE8}
       .pr ol,.pr ul{padding-left:1.2rem}
       .pr nav ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;font-size:.9rem}
     </style>
@@ -373,7 +378,7 @@
     }
     </script>
   </head>
-  <body style="background-color:#08080B">
+  <body>
     <!-- scripts/prerender-meta.mjs puts each route's real text (same strings as the app) in place of the
          marker below. React's createRoot clears it on mount, so it only shows before JS runs. -->
     <div id="root"><!--prerender--></div>

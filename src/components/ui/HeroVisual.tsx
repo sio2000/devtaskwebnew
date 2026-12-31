@@ -47,7 +47,7 @@ const HeroVisual: React.FC<HeroVisualProps> = ({ focus }) => {
 
   const emphasis = (piece: HeroFocus) => ({
     scale: focus === piece ? 1.04 : 0.97,
-    opacity: focus === piece ? 1 : 0.72,
+    opacity: focus === piece ? 1 : 0.9,
   });
 
   return (
@@ -66,12 +66,12 @@ const HeroVisual: React.FC<HeroVisualProps> = ({ focus }) => {
         transition={{ duration: 0.9, ease: EASE }}
         style={{ transformOrigin: '30% 40%' }}
       >
-        <div className="hero-drift overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-ink-800 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]">
+        <div className="hero-drift overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-ink-800 shadow-[0_40px_90px_-40px_var(--shadow-deep)]">
           <div className="flex items-center gap-2 border-b border-[var(--line)] px-4 py-2.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
-            <span className="ml-3 flex flex-1 items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1 text-[11px] text-paper-dim">
+            <span className="h-2.5 w-2.5 rounded-full bg-veil/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-veil/20" />
+            <span className="h-2.5 w-2.5 rounded-full bg-veil/20" />
+            <span className="ml-3 flex flex-1 items-center gap-2 rounded-full bg-veil/[0.06] px-3 py-1 text-[11px] text-paper-dim">
               <span className="relative flex h-1.5 w-1.5">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
@@ -135,7 +135,7 @@ const HeroVisual: React.FC<HeroVisualProps> = ({ focus }) => {
         transition={{ duration: 0.9, delay: 0.3, ease: EASE }}
         style={{ transformOrigin: '30% 80%' }}
       >
-        <div className="hero-drift hero-drift-fast rounded-2xl border border-[var(--line-strong)] bg-[rgba(17,17,24,0.92)] p-4 shadow-[0_30px_70px_-35px_rgba(0,0,0,0.9)] backdrop-blur-sm">
+        <div className="hero-drift hero-drift-fast rounded-2xl border border-[var(--line-strong)] bg-ink-700/95 p-4 shadow-[0_30px_70px_-35px_var(--shadow-deep)] backdrop-blur-sm">
           <div key={tick} className="space-y-2.5">
             {codeLines.map((line, li) => (
               <div key={li} className="flex gap-1.5">
@@ -159,10 +159,10 @@ const HeroVisual: React.FC<HeroVisualProps> = ({ focus }) => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 1.7, ease: 'easeOut' }}
           >
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-400/20 text-emerald-300">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-signal/20 text-signal">
               <Check className="h-3 w-3" />
             </span>
-            <span className="eyebrow-num !text-[10px] !tracking-[0.2em] !text-emerald-300">Live</span>
+            <span className="eyebrow-num !text-[10px] !tracking-[0.2em] !text-signal">Live</span>
           </motion.div>
         </div>
       </motion.div>

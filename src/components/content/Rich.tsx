@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { parseInline, isExternal, isWeb } from '../../data/pages/inline';
 import { ArrowUpRight } from 'lucide-react';
+import Frame from '../ui/Frame';
 import type { Block, Section, ContentPage as Page } from '../../data/pages/types';
 
 const linkClass = 'font-medium text-iris-bright underline decoration-iris/40 underline-offset-4 transition-colors hover:text-paper hover:decoration-paper/60';
@@ -30,7 +31,7 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
   if ('h3' in block) return <h3 className="mt-9 font-display text-xl font-semibold text-paper">{block.h3}</h3>;
   if ('note' in block)
     return (
-      <p className="mt-6 rounded-2xl border border-iris/30 bg-iris/[0.07] px-5 py-4 text-[1.0625rem] leading-relaxed text-paper">
+      <p className="frame mt-6 rounded-2xl border border-[var(--line)] bg-ink-800 px-5 py-4 text-[1.0625rem] leading-relaxed text-paper">
         <Rich text={block.note} />
       </p>
     );
@@ -44,7 +45,7 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
               aria-hidden="true"
               className={
                 block.ordered
-                  ? 'mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.06] font-mono text-xs text-iris-bright'
+                  ? 'mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-iris/30 bg-ink-800 font-mono text-xs text-iris-bright'
                   : 'mt-[0.7rem] h-1.5 w-1.5 flex-shrink-0 rounded-full bg-iris'
               }
             >
@@ -66,11 +67,11 @@ const BlockView: React.FC<{ block: Block }> = ({ block }) => {
   }
   const t = block.table;
   return (
-    <div className="mt-6 overflow-x-auto rounded-2xl border border-[var(--line)]">
+    <div className="frame mt-6 overflow-x-auto rounded-2xl border border-[var(--line)] bg-ink-800">
       <table className="w-full min-w-[34rem] border-collapse text-left text-[0.97rem]">
         {t.caption && <caption className="px-4 pt-4 text-left text-sm text-paper-muted">{t.caption}</caption>}
         <thead>
-          <tr className="border-b border-[var(--line)] bg-white/[0.03]">
+          <tr className="border-b border-[var(--line)] bg-veil/[0.07]">
             {t.head.map((h) => (
               <th key={h} scope="col" className="px-4 py-3 font-semibold text-paper">{h}</th>
             ))}
@@ -112,14 +113,14 @@ export const FaqList: React.FC<{ items: Page['faq']; title: string }> = ({ items
   items && items.length ? (
     <section className="pt-14">
       <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{title}</h2>
-      <div className="mt-6 divide-y divide-[var(--line)] rounded-2xl border border-[var(--line)] bg-white/[0.015]">
+      <div className="mt-6 space-y-4">
         {items.map((f) => (
-          <div key={f.q} className="px-5 py-5 sm:px-6">
+          <Frame key={f.q} className="rounded-2xl border border-[var(--line)] bg-ink-800 p-5 sm:p-6">
             <h3 className="text-lg font-semibold text-paper">{f.q}</h3>
             <p className="mt-2 leading-relaxed text-paper-dim">
               <Rich text={f.a} />
             </p>
-          </div>
+          </Frame>
         ))}
       </div>
     </section>
@@ -129,19 +130,21 @@ export const RelatedCards: React.FC<{ items: Page['related']; title: string }> =
   items && items.length ? (
     <section className="pt-14">
       <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{title}</h2>
-      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
         {items.map((r) => (
           <li key={r.href}>
-            <Link
-              to={r.href}
-              className="group flex h-full flex-col rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 transition-colors hover:border-iris/50 hover:bg-white/[0.04] focus:outline-none focus-visible:ring-2 focus-visible:ring-iris"
-            >
-              <span className="flex items-start justify-between gap-3 font-semibold text-paper">
-                {r.label}
-                <ArrowUpRight aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-paper-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-iris-bright" />
-              </span>
-              {r.desc && <span className="mt-2 text-sm leading-relaxed text-paper-dim">{r.desc}</span>}
-            </Link>
+            <Frame className="rounded-2xl border border-[var(--line)] bg-ink-800 h-full">
+              <Link
+                to={r.href}
+                className="group flex h-full flex-col rounded-2xl p-5 focus:outline-none focus-visible:ring-2 focus-visible:ring-iris"
+              >
+                <span className="flex items-start justify-between gap-3 font-semibold text-paper">
+                  {r.label}
+                  <ArrowUpRight aria-hidden="true" className="h-5 w-5 flex-shrink-0 text-paper-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-iris-bright" />
+                </span>
+                {r.desc && <span className="mt-2 text-sm leading-relaxed text-paper-dim">{r.desc}</span>}
+              </Link>
+            </Frame>
           </li>
         ))}
       </ul>

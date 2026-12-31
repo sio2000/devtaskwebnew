@@ -3,7 +3,7 @@ import { ServicePage, Hero, Section, IndexList, Tiles, Steps, FinalCta } from '.
 
 /** Right column of the hero: what the work looks at, as a plain checklist card (no invented numbers). */
 const AuditCard: React.FC<{ items: readonly { title: string }[] }> = ({ items }) => (
-  <div className="rounded-[1.75rem] border border-[var(--line-strong)] bg-ink-800 p-7 shadow-[0_40px_90px_-45px_rgba(110,86,248,0.55)]">
+  <div className="frame rounded-[1.75rem] border border-[var(--line-strong)] bg-ink-800 p-7">
     <p className="font-mono text-xs uppercase tracking-[0.2em] text-paper-muted">SEO audit</p>
     <ul className="mt-6 divide-y divide-[var(--line)]">
       {items.map((it, i) => (

@@ -400,21 +400,95 @@ header, nav {
    ============================================================ */
 
 :root {
-  --ink: #08080b;
-  --ink-2: #0d0d12;
-  --ink-3: #14141b;
-  --ink-4: #1c1c25;
-  --paper: #f5f4ef;
-  --paper-dim: #c9c8c2;
-  --muted: #8b8b95;
+  --ink-rgb: 8 8 11;
+  --ink-800-rgb: 13 13 18;
+  --ink-700-rgb: 20 20 27;
+  --ink-600-rgb: 28 28 37;
+  --ink-500-rgb: 38 38 48;
+  --paper-rgb: 245 244 239;
+  --paper-dim-rgb: 201 200 194;
+  --paper-muted-rgb: 139 139 149;
+  --iris-bright-rgb: 139 120 255;
+  --signal-rgb: 52 228 234;
+  --veil-rgb: 255 255 255;
+  --ink: rgb(var(--ink-rgb));
+  --ink-2: rgb(var(--ink-800-rgb));
+  --paper: rgb(var(--paper-rgb));
+  --paper-dim: rgb(var(--paper-dim-rgb));
   --line: rgba(245, 244, 239, 0.09);
   --line-strong: rgba(245, 244, 239, 0.16);
   --iris: #6e56f8;
-  --iris-bright: #8b78ff;
-  --signal: #34e4ea;
+  --iris-bright: rgb(var(--iris-bright-rgb));
+  --signal: rgb(var(--signal-rgb));
   --amber: #e8b15a;
-  --shadow-ink: 0 30px 80px -40px rgba(0, 0, 0, 0.9);
+  --shadow-deep: rgba(0, 0, 0, 0.9);
+  --field: var(--line);
+  --glare: rgba(255, 255, 255, 0.16);
+  --frame-glow: transparent;
+  --cta: var(--paper);
+  --cta-text: var(--ink);
 }
+
+/* Light theme: same tokens, light values. On <html>; isLightPage in src/utils/theme.ts says where. */
+.theme-light {
+  color-scheme: light;
+  --ink-rgb: 243 241 253;
+  --ink-800-rgb: 255 255 255;
+  --ink-700-rgb: 255 255 255;
+  --ink-600-rgb: 233 229 251;
+  --ink-500-rgb: 220 214 247;
+  --paper-rgb: 33 27 84;
+  --paper-dim-rgb: 74 69 112;
+  --paper-muted-rgb: 98 93 134;
+  --iris-bright-rgb: 91 63 232;
+  --signal-rgb: 11 114 133;
+  --veil-rgb: 91 63 232;
+  --line: rgba(50, 36, 140, 0.2);
+  --line-strong: rgba(50, 36, 140, 0.34);
+  --field: rgba(50, 36, 140, 0.5);
+  --glare: rgba(110, 86, 248, 0.1);
+  --frame-glow: #6e56f8;
+  --frame-edge: #c3b7f3;
+  --frame-shadow: 0 1px 2px rgba(50, 36, 140, 0.12), 0 10px 20px -10px rgba(50, 36, 140, 0.22), 0 30px 50px -28px rgba(62, 44, 160, 0.42);
+  --frame-shadow-hover: 0 2px 4px rgba(50, 36, 140, 0.12), 0 18px 30px -12px rgba(62, 44, 160, 0.3), 0 44px 70px -30px rgba(62, 44, 160, 0.55);
+  --amber: #8f5300;
+  --shadow-deep: rgba(62, 44, 160, 0.4);
+  --cta: var(--iris-bright);
+  --cta-text: #fff;
+}
+/* Sections alternate between two tints, never white, so every white box shows its edges */
+.theme-light .surface-ink-2 { background: #e7e1fc; }
+.theme-light .grid-lines { opacity: 0.3; }
+.theme-light .card-ink,
+.theme-light .frame {
+  background: #fff;
+  border-color: var(--frame-edge);
+  box-shadow: var(--frame-shadow);
+}
+.theme-light .card-ink:hover,
+.theme-light .frame:hover,
+.theme-light .frame[data-active='true'] {
+  border-color: #8f7bf5;
+  box-shadow: var(--frame-shadow-hover);
+}
+/* short brand line on the top edge, runs the full width on hover */
+.theme-light .card-ink {
+  background: linear-gradient(90deg, #6e56f8, #12a5b8) 1.75rem 0 / 3.5rem 3px no-repeat, #fff;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1), background-position 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s ease, box-shadow 0.4s ease;
+}
+.theme-light .card-ink:hover { background: linear-gradient(90deg, #6e56f8, #12a5b8) 0 0 / 100% 3px no-repeat, #fff; }
+/* small boxes inside a white card */
+.theme-light .frame-sm {
+  background: #f7f5ff;
+  border-color: var(--frame-edge);
+  box-shadow: 0 1px 2px rgba(50, 36, 140, 0.1), 0 6px 12px -8px rgba(50, 36, 140, 0.25);
+}
+.theme-light .btn-ghost { background: #fff; }
+.theme-light .btn-ghost:hover { border-color: var(--iris-bright); background: #fff; }
+.theme-light .work-shade { display: none; }
+.theme-light .hero-wall-img { opacity: 0.6; }
+.theme-light .text-red-400, .theme-light .text-red-300 { color: #c02626; }
 
 /* Editorial display + accent type helpers */
 .font-display { font-family: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Inter Variable', Inter, system-ui, sans-serif; }
@@ -468,14 +542,30 @@ header, nav {
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 60px -30px rgba(110, 86, 248, 0.5);
 }
 
+/* Light that follows the pointer along the border of a box (Frame, TiltCard) */
+.frame { transition: border-color 0.3s ease, box-shadow 0.4s ease; }
+.frame-glow {
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:hover > .frame-glow { opacity: 1; }
+
 /* Accent CTA */
 .btn-accent {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--cta);
+  color: var(--cta-text);
   border-radius: 999px;
   font-weight: 600;
   overflow: hidden;
@@ -504,7 +594,7 @@ header, nav {
   color: var(--paper-dim);
   font-size: 0.78rem;
   font-weight: 500;
-  background: rgba(255, 255, 255, 0.02);
+  background: rgb(var(--veil-rgb) / 0.02);
 }
 
 /* Film grain overlay (fixed, subtle, non-interactive) */
@@ -594,15 +684,15 @@ header, nav {
 }
 .hero-wall-light {
   background:
-    linear-gradient(to bottom, rgba(8, 8, 11, 0.72), transparent 22%),
+    linear-gradient(to bottom, rgb(var(--ink-rgb) / 0.72), transparent 22%),
     radial-gradient(90% 38% at 100% 16%, rgba(139, 120, 255, 0.26), transparent),
     radial-gradient(90% 34% at 0% 92%, rgba(110, 86, 248, 0.34), transparent);
 }
 .hero-wall-scrim {
   inset: -4.5rem -2rem -2.5rem;
   background:
-    linear-gradient(to bottom, transparent, rgba(8, 8, 11, 0.88) 5rem, rgba(8, 8, 11, 0.88) 56%, rgba(8, 8, 11, 0.4) 76%, transparent),
-    radial-gradient(75% 24% at 10% 75%, rgba(8, 8, 11, 0.93) 40%, transparent);
+    linear-gradient(to bottom, transparent, rgb(var(--ink-rgb) / 0.88) 5rem, rgb(var(--ink-rgb) / 0.88) 56%, rgb(var(--ink-rgb) / 0.4) 76%, transparent),
+    radial-gradient(75% 24% at 10% 75%, rgb(var(--ink-rgb) / 0.93) 40%, transparent);
 }
 @keyframes hero-wall-in { from { opacity: 0; } }
 @keyframes hero-wall-breathe { to { opacity: 0.55; } }

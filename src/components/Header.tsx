@@ -56,13 +56,13 @@ const Header = memo(() => {
   const desktopLink = ({ isActive }: { isActive: boolean }) =>
     `link-underline px-3 py-2 text-sm font-medium transition-colors hover:text-paper ${isActive ? 'text-paper' : 'text-paper-dim'}`;
   const mobileLink = ({ isActive }: { isActive: boolean }) =>
-    `block w-full rounded-xl px-4 py-3 text-left text-base font-medium transition-colors hover:bg-white/5 hover:text-paper ${isActive ? 'bg-white/5 text-paper' : 'text-paper-dim'}`;
+    `block w-full rounded-xl px-4 py-3 text-left text-base font-medium transition-colors hover:bg-veil/5 hover:text-paper ${isActive ? 'bg-veil/5 text-paper' : 'text-paper-dim'}`;
 
   return (
     <motion.header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'border-b border-[var(--line)] bg-[rgba(8,8,11,0.72)] backdrop-blur-xl'
+          ? 'border-b border-[var(--line)] bg-ink/[0.72] backdrop-blur-xl max-md:[.theme-light_&]:bg-ink/95'
           : 'border-b border-transparent bg-gradient-to-b from-ink/80 to-transparent'
       }`}
       initial={{ y: -100 }}
@@ -101,7 +101,7 @@ const Header = memo(() => {
             <div className="language-dropdown relative hidden lg:block">
               <motion.button
                 onClick={() => setIsLangMenuOpen((v) => !v)}
-                className="flex h-10 items-center gap-2 rounded-full border border-[var(--line)] bg-white/[0.03] px-3 text-paper-dim transition-colors hover:border-[var(--line-strong)] hover:text-paper"
+                className="flex h-10 items-center gap-2 rounded-full border border-[var(--line)] bg-veil/[0.03] px-3 text-paper-dim transition-colors hover:border-[var(--line-strong)] hover:text-paper"
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 aria-expanded={isLangMenuOpen}
@@ -127,7 +127,7 @@ const Header = memo(() => {
                         hrefLang={lang.code}
                         lang={lang.code}
                         aria-current={language === lang.code ? 'true' : undefined}
-                        className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-white/5 ${
+                        className={`flex w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-veil/5 ${
                           language === lang.code ? 'border-l-2 border-iris text-paper' : 'text-paper-dim'
                         }`}
                       >

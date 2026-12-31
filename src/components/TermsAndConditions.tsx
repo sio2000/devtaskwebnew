@@ -33,7 +33,7 @@ const TermsAndConditions: React.FC = () => {
   const t = legal[language];
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-ink via-ink-800 to-ink-800/40 px-4 py-24 md:py-32">
+    <section className="relative min-h-screen surface-ink overflow-hidden px-4 py-24 md:py-32">
       {/* Background glow, desktop only */}
       <div className="pointer-events-none absolute right-0 top-0 hidden h-[600px] w-[600px] rounded-full bg-gradient-to-br from-blue-400/20 via-purple-400/15 to-cyan-400/20 blur-3xl md:block" aria-hidden="true" />
       <div className="pointer-events-none absolute bottom-0 left-0 hidden h-[500px] w-[500px] rounded-full bg-gradient-to-tl from-indigo-400/20 via-pink-400/15 to-purple-400/20 blur-3xl md:block" aria-hidden="true" />
@@ -48,7 +48,7 @@ const TermsAndConditions: React.FC = () => {
           <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-500 via-purple-500 to-cyan-500 shadow-2xl md:h-20 md:w-20">
             <FileText className="h-8 w-8 text-white md:h-10 md:w-10" />
           </div>
-          <h1 className="gradient-text-premium mb-6 text-3xl font-extrabold [overflow-wrap:anywhere] sm:text-4xl md:text-5xl">
+          <h1 className="mb-6 text-3xl text-paper font-extrabold [overflow-wrap:anywhere] sm:text-4xl md:text-5xl">
             {t.title}
           </h1>
           <div className="mx-auto mb-6 h-1.5 w-32 rounded-full bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500" />
@@ -62,7 +62,7 @@ const TermsAndConditions: React.FC = () => {
               <motion.article
                 key={section.id}
                 id={section.id}
-                className="scroll-mt-28 rounded-3xl border border-white/10 bg-white/[0.045] p-5 shadow-xl sm:p-8 md:p-10"
+                className="frame scroll-mt-28 rounded-3xl border border-[var(--line)] bg-ink-800 p-5 sm:p-8 md:p-10"
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
@@ -73,7 +73,7 @@ const TermsAndConditions: React.FC = () => {
                     <Icon className="h-5 w-5 text-white md:h-8 md:w-8" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h2 className={`bg-gradient-to-r ${gradient} bg-clip-text text-xl font-bold leading-snug text-transparent [overflow-wrap:anywhere] md:text-3xl`}>
+                    <h2 className="text-xl font-bold leading-snug text-paper [overflow-wrap:anywhere] md:text-3xl">
                       {section.title}
                     </h2>
                     <div className={`mt-2 h-1 w-16 rounded-full bg-gradient-to-r ${gradient} md:mt-3 md:w-24`} />
@@ -94,7 +94,7 @@ const TermsAndConditions: React.FC = () => {
           })}
         </div>
 
-        <div className="relative mt-12 overflow-hidden rounded-3xl border border-iris/30 bg-ink-800 p-6 text-center shadow-xl sm:p-8 md:mt-16 md:p-12">
+        <div className="frame relative mt-12 overflow-hidden rounded-3xl border border-[var(--line)] bg-ink-800 p-6 text-center sm:p-8 md:mt-16 md:p-12">
           <div className="mb-6 inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-green-500 to-emerald-500 shadow-lg md:h-16 md:w-16">
             <CheckCircle className="h-7 w-7 text-white md:h-8 md:w-8" />
           </div>

@@ -8,7 +8,7 @@ import Marquee from './ui/Marquee';
 import MagneticButton from './ui/MagneticButton';
 import AuroraField from './ui/AuroraField';
 import HeroVisual, { type HeroFocus } from './ui/HeroVisual';
-import heroMobile from '../assets/hero-mobile.webp';
+import heroMobile from '../assets/hero-mobile-light.webp';
 
 const SLIDE_INTERVAL = 6500;
 
@@ -136,7 +136,7 @@ const Hero: React.FC = () => {
         {/* Slide progress */}
         <div className="mt-10 flex items-center gap-4">
           <span className="eyebrow-num text-paper-muted">
-            {String(current + 1).padStart(2, '0')} <span className="text-paper-muted/50">/ {String(slides.length).padStart(2, '0')}</span>
+            {String(current + 1).padStart(2, '0')} <span className="opacity-80">/ {String(slides.length).padStart(2, '0')}</span>
           </span>
           <div className="flex flex-1 max-w-[220px] gap-2">
             {slides.map((_, i) => (
@@ -147,7 +147,7 @@ const Hero: React.FC = () => {
                 aria-current={i === current}
                 className="group flex h-8 flex-1 items-center"
               >
-                <span className="relative block h-1 w-full overflow-hidden rounded-full bg-white/12">
+                <span className="relative block h-1 w-full overflow-hidden rounded-full bg-veil/[0.12]">
                   {i === current && (
                     <motion.span
                       key={`bar-${current}`}

@@ -63,7 +63,7 @@ const MobileRail: React.FC<MobileRailProps> = ({
   }, [count]);
 
   const btn =
-    'flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] bg-white/[0.04] text-paper transition-colors active:bg-iris/20 disabled:opacity-30';
+    'flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line-strong)] bg-ink-800 text-paper transition-colors active:bg-iris/20 disabled:opacity-30';
 
   return (
     <div className={className} role="region" aria-roledescription="carousel" aria-label={label}>
@@ -92,7 +92,7 @@ const MobileRail: React.FC<MobileRailProps> = ({
           {count <= 8 ? (
             <div className="flex items-center gap-1.5" aria-hidden="true">
               {items.map((_, i) => (
-                <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-5 bg-paper' : 'w-1.5 bg-white/25'}`} />
+                <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === index ? 'w-5 bg-paper' : 'w-1.5 bg-veil/40'}`} />
               ))}
             </div>
           ) : (

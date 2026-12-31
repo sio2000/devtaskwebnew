@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import AppShowcases from './AppShowcases';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 import phoneImg from '../assets/phone.webp';
 import smartphoneImg from '../assets/smartphone.webp';
 import UIBookReadingApp from '../assets/UIBookReadingApp.webp';
@@ -52,19 +53,21 @@ export default function MobileAppDevelopmentPage() {
       </Section>
 
       <Section index={2} title={p.appTypes.title} intro={p.appTypes.description}>
-        <ul className="grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] md:grid-cols-3">
+        <ul className="grid gap-4 md:grid-cols-3 md:gap-5">
           {appTypes.map(({ Icon, card }, i) => (
-            <Reveal as="li" key={card.title} delay={i * 0.06} className="flex flex-col bg-ink p-6 md:p-8">
-              <div className="flex items-center justify-between gap-3">
-                <Icon className="h-7 w-7 text-paper" aria-hidden="true" />
-                <span className="rounded-md border border-[var(--line-strong)] px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-paper-muted">{card.badge}</span>
-              </div>
-              <h3 className="mt-8 font-display text-xl font-semibold text-paper md:text-2xl">{card.title}</h3>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-paper-dim">{card.description}</p>
-              <p className="mt-6 flex items-start gap-2 border-t border-[var(--line)] pt-5 text-sm text-paper">
-                <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-signal" aria-hidden="true" />
-                {card.detail}
-              </p>
+            <Reveal as="li" key={card.title} delay={i * 0.06}>
+              <Frame className="rounded-2xl border border-[var(--line)] bg-ink-800 flex h-full flex-col p-6 md:p-8">
+                <div className="flex items-center justify-between gap-3">
+                  <Icon className="h-7 w-7 text-paper" aria-hidden="true" />
+                  <span className="rounded-md border border-[var(--line-strong)] px-2 py-1 font-mono text-[11px] uppercase tracking-wider text-paper-muted">{card.badge}</span>
+                </div>
+                <h3 className="mt-8 font-display text-xl font-semibold text-paper md:text-2xl">{card.title}</h3>
+                <p className="mt-3 flex-1 text-[15px] leading-relaxed text-paper-dim">{card.description}</p>
+                <p className="mt-6 flex items-start gap-2 border-t border-[var(--line)] pt-5 text-sm text-paper">
+                  <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-signal" aria-hidden="true" />
+                  {card.detail}
+                </p>
+              </Frame>
             </Reveal>
           ))}
         </ul>

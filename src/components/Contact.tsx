@@ -6,6 +6,7 @@ import { useLanguage } from '../hooks/useLanguage';
 import { FaEnvelope, FaMapMarkerAlt, FaPhoneAlt, FaInstagram, FaFacebook, FaTiktok, FaYoutube, FaPaperPlane, FaGoogle, FaLinkedin } from 'react-icons/fa';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 import { getAttribution, trackAction } from '../utils/analytics';
 
 // Optional field: empty is fine, otherwise 7 to 15 digits with the usual separators (same rule as send-contact.ts)
@@ -102,8 +103,8 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
     { icon: FaMapMarkerAlt, value: t.footer.location, href: null, tile: basicTile },
   ];
 
-  const field = 'w-full rounded-xl border bg-white/[0.03] px-4 py-3 text-paper placeholder:text-paper-muted transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-iris/60';
-  const fieldOk = 'border-[var(--line)] focus:border-iris/60';
+  const field = 'w-full rounded-xl border bg-veil/[0.03] px-4 py-3 text-paper placeholder:text-paper-muted transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-iris/60';
+  const fieldOk = 'border-[var(--field)] focus:border-iris/60';
   const fieldErr = 'border-red-400/70 focus:ring-red-400/60';
 
   return (
@@ -124,12 +125,12 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
         </Reveal>
 
         {standalone && (
-          <Reveal className="mx-auto mb-14 max-w-3xl rounded-2xl border border-[var(--line)] bg-white/[0.02] p-6 sm:p-8">
+          <Reveal className="frame mx-auto mb-14 max-w-3xl rounded-2xl border border-[var(--line)] bg-ink-800 p-6 sm:p-8">
             <h2 className="font-display text-xl font-semibold text-paper">{t.contact.next.title}</h2>
             <ol className="mt-4 space-y-3">
               {t.contact.next.items.map((item, i) => (
                 <li key={i} className="flex gap-3 leading-relaxed text-paper-dim">
-                  <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-white/[0.06] font-mono text-xs text-iris-bright">{i + 1}</span>
+                  <span aria-hidden="true" className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-veil/[0.06] font-mono text-xs text-iris-bright">{i + 1}</span>
                   <span>{item}</span>
                 </li>
               ))}
@@ -283,22 +284,24 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
           </Reveal>
 
           {/* Contact links */}
-          <Reveal delay={0.1} className="flex flex-col gap-3">
+          <div className="flex flex-col gap-3">
             {contactLinks.map((link, index) => {
               const Icon = link.icon;
-              const cls = 'group flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-white/[0.015] p-4 transition-colors hover:border-iris/30 hover:bg-white/[0.03]';
+              const cls = 'group flex items-center gap-4 rounded-2xl p-4';
               const inner = (
                 <>
-                  <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl shadow-[0_6px_18px_-8px_rgba(0,0,0,0.8)] ${link.tile}`}>
+                  <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl shadow-[0_6px_18px_-8px_var(--shadow-deep)] ${link.tile}`}>
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="break-words text-base font-medium text-paper">{link.value}</span>
                   {link.href && <ArrowUpRight className="ml-auto h-4 w-4 text-paper-muted opacity-0 transition-opacity group-hover:opacity-100" />}
                 </>
               );
-              return link.href ? (
+              return (
+                <Reveal key={index} delay={index * 0.05}>
+                <Frame className="rounded-2xl border border-[var(--line)] bg-ink-800 hover:border-iris/30">
+                {link.href ? (
                 <a
-                  key={index}
                   href={link.href}
                   target={link.href.startsWith('http') ? '_blank' : undefined}
                   rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
@@ -307,11 +310,14 @@ const Contact: React.FC<ContactProps> = ({ standalone = false }) => {
                 >
                   {inner}
                 </a>
-              ) : (
-                <div key={index} className={cls}>{inner}</div>
+                ) : (
+                <div className={cls}>{inner}</div>
+                )}
+                </Frame>
+                </Reveal>
               );
             })}
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

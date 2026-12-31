@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Check, Mail, Maximize2, Phone, X } from 'lucide-react';
 import Reveal from '../ui/Reveal';
+import Frame from '../ui/Frame';
 import MobileRail from '../ui/MobileRail';
 import { useIsMobile } from '../../hooks/useIsMobile';
 import { useLanguage } from '../../hooks/useLanguage';
@@ -46,6 +47,7 @@ export const PHONE = { href: 'tel:+306971982563', label: '+30 697 198 2563' };
 export const EMAIL = { href: 'mailto:info@devtaskhub.com', label: 'info@devtaskhub.com' };
 
 const container = 'mx-auto w-full max-w-7xl px-5 sm:px-8';
+const box = 'rounded-2xl border border-[var(--line)] bg-ink-800';
 
 /* ---------------------------------------------------------------- page frame */
 
@@ -185,9 +187,9 @@ type SectionProps = {
   children?: React.ReactNode;
 };
 
-/** Numbered section: index and hairline, heading on the left, intro on the right (stacked on phones). */
+/** Numbered section: index and hairline, heading on the left, intro on the right (stacked on phones). Odd ones are a tint darker. */
 export const Section: React.FC<SectionProps> = ({ id, index, title, intro, children }) => (
-  <section id={id} className="scroll-mt-24 border-t border-[var(--line)]">
+  <section id={id} className={`scroll-mt-24 border-t border-[var(--line)] ${index % 2 ? 'surface-ink-2' : ''}`}>
     <div className={`${container} py-16 md:py-24`}>
       <div className="grid gap-5 lg:grid-cols-12 lg:gap-10">
         <Reveal className="lg:col-span-6">
@@ -214,12 +216,12 @@ export const Section: React.FC<SectionProps> = ({ id, index, title, intro, child
 
 export type Item = { title: string; desc?: string };
 
-/** Numbered two-column list with hairlines: the default way to show what a service includes. */
+/** Numbered boxes in two columns: the default way to show what a service includes. */
 export const IndexList: React.FC<{ items: readonly Item[] }> = ({ items }) => (
-  <ol className="grid border-t border-[var(--line)] md:grid-cols-2 md:gap-x-12">
+  <ol className="grid gap-4 md:grid-cols-2 md:gap-5">
     {items.map((it, i) => (
-      <Reveal as="li" key={it.title} delay={(i % 2) * 0.06} className="group border-b border-[var(--line)]">
-        <div className="flex gap-5 py-6 md:py-7">
+      <Reveal as="li" key={it.title} delay={(i % 2) * 0.06} className="group">
+        <Frame className={`${box} flex h-full gap-4 p-5 md:gap-5 md:p-7`}>
           <span className="eyebrow-num w-8 flex-shrink-0 pt-1 text-paper-muted transition-colors duration-300 group-hover:text-iris-bright">
             {String(i + 1).padStart(2, '0')}
           </span>
@@ -227,27 +229,25 @@ export const IndexList: React.FC<{ items: readonly Item[] }> = ({ items }) => (
             <h3 className="font-display text-xl font-semibold leading-snug text-paper md:text-[1.35rem]">{it.title}</h3>
             {it.desc && <p className="mt-2 max-w-md text-[15px] leading-relaxed text-paper-dim md:text-base">{it.desc}</p>}
           </div>
-        </div>
+        </Frame>
       </Reveal>
     ))}
   </ol>
 );
 
-/** Bordered tiles for short items (use cases, audiences). Two columns on tablets, up to four on desktop. */
+/** Boxes for short items (use cases, audiences). Two columns on tablets, up to four on desktop. */
 export const Tiles: React.FC<{ items: readonly (Item & { meta?: string })[]; cols?: 2 | 3 | 4 }> = ({ items, cols = 3 }) => {
   const lg = { 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3', 4: 'lg:grid-cols-4' }[cols];
   return (
-    <ul className={`grid gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-2 ${lg}`}>
+    <ul className={`grid gap-4 sm:grid-cols-2 md:gap-5 ${lg}`}>
       {items.map((it, i) => (
-        <Reveal as="li" key={it.title} delay={(i % cols) * 0.05} className="group relative bg-ink p-6 transition-colors duration-300 hover:bg-ink-700 md:p-7">
-          <span className="eyebrow-num text-paper-muted">{String(i + 1).padStart(2, '0')}</span>
-          <h3 className="mt-6 font-display text-lg font-semibold leading-snug text-paper md:text-xl">{it.title}</h3>
-          {it.desc && <p className="mt-2 text-[15px] leading-relaxed text-paper-dim">{it.desc}</p>}
-          {it.meta && <p className="mt-4 font-mono text-xs text-iris-bright">{it.meta}</p>}
-          <span
-            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-iris transition-transform duration-500 group-hover:scale-x-100"
-            aria-hidden="true"
-          />
+        <Reveal as="li" key={it.title} delay={(i % cols) * 0.05} className="group">
+          <Frame className={`${box} h-full p-6 md:p-7`}>
+            <span className="eyebrow-num text-paper-muted">{String(i + 1).padStart(2, '0')}</span>
+            <h3 className="mt-6 font-display text-lg font-semibold leading-snug text-paper md:text-xl">{it.title}</h3>
+            {it.desc && <p className="mt-2 text-[15px] leading-relaxed text-paper-dim">{it.desc}</p>}
+            {it.meta && <p className="mt-4 font-mono text-xs text-iris-bright">{it.meta}</p>}
+          </Frame>
         </Reveal>
       ))}
     </ul>
@@ -275,7 +275,7 @@ export const Chips: React.FC<{ names?: readonly string[]; groups?: readonly { la
       {list.map((n) => (
         <li
           key={n}
-          className="rounded-full border border-[var(--line-strong)] bg-white/[0.025] px-4 py-2 text-sm font-medium text-paper transition-colors duration-300 hover:border-iris/50 hover:bg-iris/10"
+          className="frame rounded-full border border-[var(--line-strong)] bg-ink-800 px-4 py-2 text-sm font-medium text-paper"
         >
           {n}
         </li>
@@ -314,17 +314,17 @@ export const Steps: React.FC<{ items: readonly Item[] }> = ({ items }) => {
           aria-hidden="true"
         />
       )}
-      <ol className={`relative grid gap-0 lg:gap-8 ${lg} ${n === 6 ? 'lg:gap-y-12' : ''}`}>
+      <ol className={`relative grid gap-0 lg:gap-5 ${lg} ${n === 6 ? 'lg:gap-y-10' : ''}`}>
         {items.map((s, i) => (
-          <Reveal as="li" key={s.title} delay={i * 0.07} className="relative flex gap-5 pb-8 last:pb-0 lg:block lg:pb-0">
+          <Reveal as="li" key={s.title} delay={i * 0.07} className="relative flex gap-4 pb-5 last:pb-0 lg:flex-col lg:gap-5 lg:pb-0">
             {i < n - 1 && <span className="absolute bottom-0 left-[1.15rem] top-10 w-px bg-[var(--line-strong)] lg:hidden" aria-hidden="true" />}
-            <span className="relative z-10 flex h-[2.3rem] w-[2.3rem] flex-shrink-0 items-center justify-center rounded-full border border-iris/50 bg-ink font-mono text-xs text-iris-bright">
+            <span className="relative z-10 flex h-[2.3rem] w-[2.3rem] flex-shrink-0 items-center justify-center rounded-full border border-iris/50 bg-ink-800 font-mono text-xs text-iris-bright">
               {i + 1}
             </span>
-            <div className="min-w-0 pt-1 lg:pt-6">
+            <Frame className={`${box} min-w-0 flex-1 p-5`}>
               <h3 className="font-display text-lg font-semibold leading-snug text-paper">{s.title}</h3>
               {s.desc && <p className="mt-1.5 text-[15px] leading-relaxed text-paper-dim">{s.desc}</p>}
-            </div>
+            </Frame>
           </Reveal>
         ))}
       </ol>
@@ -349,14 +349,16 @@ export const MediaGrid: React.FC<{ items: readonly Media[]; zoom?: boolean; feat
   const [open, setOpen] = useState<number | null>(null);
 
   const card = (m: Media, i: number, wide = false) => {
+    // next to the tall first card: the box stretches, the picture stays whole
+    const beside = feature && i === 1;
     const image = (
-      <div className={`relative overflow-hidden rounded-2xl border border-[var(--line)] bg-ink-700 ${wide ? 'aspect-[16/9]' : aspect}`}>
+      <div className={`relative overflow-hidden rounded-t-[0.95rem] border-b border-[var(--line)] bg-ink-700 ${wide ? 'aspect-[16/9]' : aspect} ${beside ? 'lg:flex-1 lg:bg-ink-600' : ''}`}>
         <img
           src={m.img}
           srcSet={m.imgSmall && `${m.imgSmall} 800w, ${m.img} 1200w`}
           sizes={m.imgSmall && (wide ? '(min-width: 1024px) 66vw, 92vw' : '(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw')}
           alt={m.alt ?? m.title}
-          className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          className={`h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] ${beside ? 'lg:absolute lg:inset-0 lg:object-contain lg:object-center' : ''}`}
           loading="lazy"
           decoding="async"
         />
@@ -368,7 +370,7 @@ export const MediaGrid: React.FC<{ items: readonly Media[]; zoom?: boolean; feat
       </div>
     );
     const text = (
-      <div className="mt-4 flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 p-5">
         <div className="min-w-0">
           <h3 className="font-display text-lg font-semibold leading-snug text-paper md:text-xl">{m.title}</h3>
           {m.desc && <p className="mt-1.5 text-[15px] leading-relaxed text-paper-dim">{m.desc}</p>}
@@ -376,24 +378,27 @@ export const MediaGrid: React.FC<{ items: readonly Media[]; zoom?: boolean; feat
         {m.href && <ArrowUpRight className="mt-1 h-5 w-5 flex-shrink-0 text-paper-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-iris-bright" aria-hidden="true" />}
       </div>
     );
+    const media = (
+      <Frame className={`${box} flex h-full flex-col`}>
+        {image}
+        {text}
+      </Frame>
+    );
     if (m.href)
       return (
-        <a href={m.href} target="_blank" rel="noopener noreferrer" aria-label={`${u.view}: ${m.title}`} className="group block rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-iris focus-visible:ring-offset-4 focus-visible:ring-offset-ink">
-          {image}
-          {text}
+        <a href={m.href} target="_blank" rel="noopener noreferrer" aria-label={`${u.view}: ${m.title}`} className="group block h-full rounded-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-iris focus-visible:ring-offset-4 focus-visible:ring-offset-ink">
+          {media}
         </a>
       );
     if (zoom)
       return (
-        <button type="button" onClick={() => setOpen(i)} aria-label={`${u.enlarge}: ${m.title}`} className="group block w-full rounded-2xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-iris focus-visible:ring-offset-4 focus-visible:ring-offset-ink">
-          {image}
-          {text}
+        <button type="button" onClick={() => setOpen(i)} aria-label={`${u.enlarge}: ${m.title}`} className="group block h-full w-full rounded-2xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-iris focus-visible:ring-offset-4 focus-visible:ring-offset-ink">
+          {media}
         </button>
       );
     return (
       <div className="group">
-        {image}
-        {text}
+        {media}
       </div>
     );
   };
@@ -405,7 +410,7 @@ export const MediaGrid: React.FC<{ items: readonly Media[]; zoom?: boolean; feat
           {items.map((m, i) => <div key={m.title}>{card(m, i)}</div>)}
         </MobileRail>
       ) : (
-        <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {items.map((m, i) => {
             const wide = feature && i === 0;
             return (
@@ -440,7 +445,7 @@ const Lightbox: React.FC<{ item: Media; onClose: () => void }> = ({ item, onClos
   }, [close]);
 
   return (
-    <div role="dialog" aria-modal="true" aria-label={item.title} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm" onClick={close}>
+    <div role="dialog" aria-modal="true" aria-label={item.title} className="fixed inset-0 z-[70] flex items-center justify-center bg-[#211b54]/90 p-4 backdrop-blur-sm" onClick={close}>
       <button
         ref={closeRef}
         type="button"
@@ -452,7 +457,7 @@ const Lightbox: React.FC<{ item: Media; onClose: () => void }> = ({ item, onClos
       </button>
       <figure className="max-h-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
         <img src={item.img} alt={item.alt ?? item.title} className="max-h-[80vh] w-auto rounded-2xl object-contain" />
-        <figcaption className="mt-3 text-center text-sm text-paper-dim">{item.title}</figcaption>
+        <figcaption className="mt-3 text-center text-sm text-white">{item.title}</figcaption>
       </figure>
     </div>
   );
@@ -473,17 +478,19 @@ export const Mark: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 /** A bordered note, used for honest promises (no guarantees, real numbers). */
 export const Note: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <Reveal className="rounded-2xl border border-iris/30 bg-iris/[0.06] p-6 md:p-8">
-    <h3 className="font-display text-lg font-semibold text-paper md:text-xl">{title}</h3>
-    <p className="mt-2 leading-relaxed text-paper-dim">{children}</p>
+  <Reveal>
+    <Frame className={`${box} p-6 md:p-8`}>
+      <h3 className="font-display text-lg font-semibold text-paper md:text-xl">{title}</h3>
+      <p className="mt-2 leading-relaxed text-paper-dim">{children}</p>
+    </Frame>
   </Reveal>
 );
 
 /** Facts in a row: value on top, label below. */
 export const Facts: React.FC<{ items: readonly { value: React.ReactNode; label: string }[] }> = ({ items }) => (
-  <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3">
+  <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 md:gap-5">
     {items.map((f, i) => (
-      <Reveal key={f.label} delay={i * 0.06} className="flex flex-col-reverse bg-ink p-6 md:p-8">
+      <Reveal key={f.label} delay={i * 0.06} className={`frame ${box} flex flex-col-reverse justify-end p-6 md:p-8`}>
         <dt className="mt-2 text-sm leading-snug text-paper-dim">{f.label}</dt>
         <dd className="font-display text-4xl font-bold tabular-nums text-paper md:text-5xl">{f.value}</dd>
       </Reveal>
@@ -500,7 +507,7 @@ export const FinalCta: React.FC<FinalCtaProps> = ({ title, subtitle, button, ext
   return (
     <section className="border-t border-[var(--line)]">
       <div className={`${container} py-16 md:py-24`}>
-        <Reveal className="relative overflow-hidden rounded-[2rem] border border-[var(--line-strong)] bg-ink-800 p-8 sm:p-12 md:p-16">
+        <Reveal className="frame relative overflow-hidden rounded-[2rem] border border-[var(--line-strong)] bg-ink-800 p-8 sm:p-12 md:p-16">
           <div className="grid-lines pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(80%_80%_at_100%_0%,#000,transparent)]" aria-hidden="true" />
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-iris/25 blur-[100px]" aria-hidden="true" />
           <div className="relative grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:items-end">

@@ -32,7 +32,7 @@ const Toc: React.FC<{ sections: Page['sections']; label: string }> = ({ sections
   }, [sections]);
 
   return (
-    <nav aria-label={label} className="hidden rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5 lg:block">
+    <nav aria-label={label} className="frame hidden rounded-2xl border border-[var(--line)] bg-ink-800 p-5 lg:block">
       <p className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">{label}</p>
       <ol className="mt-3 space-y-0.5 border-l border-[var(--line)]">
         {sections.map((s, i) => (
@@ -139,7 +139,7 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
             width={1200}
             height={630}
             decoding="async"
-            className="mt-10 h-auto w-full rounded-2xl border border-[var(--line)]"
+            className="frame mt-10 h-auto w-full rounded-2xl border border-[var(--line)]"
           />
         )}
       </header>
@@ -151,7 +151,7 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
           <RelatedCards items={page.related} title={labels.related} />
 
           {page.cta && (
-            <section className="mt-14 relative isolate overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-ink-800 p-7 sm:p-10">
+            <section className="frame mt-14 relative isolate overflow-hidden rounded-3xl border border-[var(--line-strong)] bg-ink-800 p-7 sm:p-10">
               <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-iris/25 blur-[90px]" aria-hidden="true" />
               <h2 className="font-display text-[clamp(1.6rem,3.4vw,2.2rem)] font-bold leading-tight text-paper">{page.cta.title}</h2>
               <p className="mt-3 max-w-xl leading-relaxed text-paper-dim">
@@ -167,10 +167,10 @@ const ContentPage: React.FC<{ file: string }> = ({ file }) => {
 
         {((page.facts && page.facts.length > 0) || page.sections.length >= 3) && (
           <aside className="order-first lg:order-none" aria-label={labels.facts}>
-            <div className="space-y-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:[scrollbar-width:thin]">
+            <div className="space-y-5 lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:-mx-5 lg:overflow-y-auto lg:px-5 lg:pb-10 lg:[scrollbar-width:thin]">
             {page.sections.length >= 3 && <Toc sections={page.sections} label={labels.toc} />}
             {page.facts && page.facts.length > 0 && (
-            <dl className="rounded-2xl border border-[var(--line)] bg-white/[0.02] p-5">
+            <dl className="frame rounded-2xl border border-[var(--line)] bg-ink-800 p-5">
               {page.facts.map((f) => (
                 <div key={f.k} className="border-b border-[var(--line)] py-3 first:pt-0 last:border-0 last:pb-0">
                   <dt className="text-xs font-medium uppercase tracking-[0.16em] text-paper-muted">{f.k}</dt>

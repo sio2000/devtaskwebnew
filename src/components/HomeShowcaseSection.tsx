@@ -3,6 +3,7 @@ import { motion, useInView, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, MessageSquare, PenTool, Code2, Rocket, type LucideIcon } from 'lucide-react';
 import { useLanguage } from '../hooks/useLanguage';
 import Reveal from './ui/Reveal';
+import Frame from './ui/Frame';
 import SectionHeading from './ui/SectionHeading';
 import MagneticButton from './ui/MagneticButton';
 
@@ -17,10 +18,10 @@ const ProcessStep: React.FC<{ step: Step; index: number; Icon: LucideIcon }> = (
   const seen = useInView(ref, { once: true, margin: '-25% 0px' });
 
   return (
-    <li ref={ref} className="relative pb-12 pl-20 last:pb-0">
+    <li ref={ref} className="relative pb-7 pl-[4.5rem] last:pb-0 sm:pl-20">
       <span
         className={`absolute left-0 top-0 flex h-14 w-14 items-center justify-center rounded-2xl border transition-colors duration-500 ${
-          seen ? 'border-iris/50 bg-iris/15 text-paper' : 'border-[var(--line)] bg-ink-800 text-paper-muted'
+          seen ? 'border-iris/50 bg-ink-700 text-iris-bright' : 'border-[var(--line)] bg-ink-800 text-paper-muted'
         }`}
       >
         {active && <span className="step-ring absolute inset-0 rounded-2xl border border-iris" aria-hidden="true" />}
@@ -31,9 +32,11 @@ const ProcessStep: React.FC<{ step: Step; index: number; Icon: LucideIcon }> = (
         animate={seen ? { opacity: 1, x: 0 } : undefined}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       >
-        <span className="eyebrow-num">{String(index + 1).padStart(2, '0')}</span>
-        <h3 className="mt-1.5 font-display text-2xl font-semibold text-paper">{step.title}</h3>
-        <p className="mt-2 max-w-md text-[17px] leading-relaxed text-paper-dim">{step.text}</p>
+        <Frame active={active} className="rounded-2xl border border-[var(--line)] bg-ink-700 p-5 sm:p-6">
+          <span className="eyebrow-num">{String(index + 1).padStart(2, '0')}</span>
+          <h3 className="mt-1.5 font-display text-2xl font-semibold text-paper">{step.title}</h3>
+          <p className="mt-2 max-w-md text-[17px] leading-relaxed text-paper-dim">{step.text}</p>
+        </Frame>
       </motion.div>
     </li>
   );
